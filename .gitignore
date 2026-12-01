@@ -1,0 +1,12 @@
+# macOS system files
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# Office temporary lock files
+~$*.doc
+~$*.docx
+~$*.xlsx
+~$*.pptx
+*.tmp

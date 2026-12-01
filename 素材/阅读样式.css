@@ -1,0 +1,41 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #20252c;
+  background: #fff;
+  line-height: 1.65;
+}
+body { margin: 0 auto; padding: 0 clamp(16px, 5vw, 48px) 56px; max-width: 1000px; }
+nav { display: flex; gap: 24px; padding: 16px 0; border-bottom: 1px solid #e3e7ee; font-size: .9rem; }
+main { margin-top: 24px; overflow-wrap: anywhere; }
+a { color: #1757a1; text-underline-offset: .18em; }
+h1, h2, h3, h4, h5, h6 { line-height: 1.35; margin: 1.25em 0 .5em; }
+h1 { font-size: clamp(1.65rem, 4vw, 2.3rem); margin-top: 0; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.25rem; }
+h4, h5, h6 { font-size: 1.05rem; }
+p, ul, ol, blockquote { margin: .55em 0 .85em; }
+li { margin: .25em 0; }
+li p { margin: .2em 0; }
+section { padding-top: .5rem; margin-bottom: 1.5rem; border-top: 1px solid #e3e7ee; }
+.note, .attachment { margin: .8em 0; border: 1px solid #dce5f3; border-radius: 6px; background: #f5f8fc; padding: .5em .85em; }
+.muted { color: #55616f; font-size: .9rem; }
+figure { margin: 1rem 0; }
+.image.center { text-align: center; }
+.image.right { text-align: right; }
+.image img { display: inline-block; vertical-align: middle; max-width: 100%; height: auto; }
+.image a { cursor: zoom-in; }
+.table-wrap { overflow-x: auto; margin: 1rem 0; }
+table { border-collapse: collapse; }
+td, th { border: 1px solid #d5dbe3; padding: .35em .7em; vertical-align: top; min-width: 4em; }
+blockquote { padding-left: .9em; border-left: 3px solid #bdccde; }
+pre, code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .93em; }
+pre { background: #f4f6f8; padding: .75em; overflow-x: auto; }
+pre.wrap, code.math { white-space: pre-wrap; }
+hr { border: 0; border-top: 1px solid #e3e7ee; }
+@media print {
+  body { max-width: none; padding: 0; }
+  nav { display: none; }
+  .image { break-inside: avoid; }
+  .image img { max-height: 21cm; width: auto; }
+}
