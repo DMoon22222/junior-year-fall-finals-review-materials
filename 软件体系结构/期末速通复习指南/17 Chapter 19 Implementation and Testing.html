@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ch 19 · 架构、实现与测试 — 软件体系结构期末速通复习指南</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">📚 软件体系结构 · 速通索引</a>
+<div class="part-label">Part I · 软件体系结构导论</div><ul>
+<li><a href="01%20Chapter%2001%20What%20Is%20Software%20Architecture.html">Ch 01 · 什么是软件体系结构？</a>
+</li>
+<li><a href="02%20Chapter%2002%20Why%20Is%20Software%20Architecture%20Important.html">Ch 02 · 为什么软件体系结构重要？</a>
+</li>
+</ul>
+<div class="part-label">Part II · 质量属性（考试最核心）</div><ul>
+<li><a href="03%20Chapter%2004%20Understanding%20Quality%20Attributes.html">Ch 04 · 理解质量属性</a>
+</li>
+<li><a href="04%20Chapter%2005%20Availability.html">Ch 05 · 可用性 Availability</a>
+</li>
+<li><a href="05%20Chapter%2006%20Interoperability.html">Ch 06 · 互操作性 Interoperability</a>
+</li>
+<li><a href="06%20Chapter%2007%20Modifiability%20%26%20Pub-Sub.html">Ch 07 · 可修改性与发布订阅</a>
+</li>
+<li><a href="07%20Chapter%2008%20Performance%20%26%20Scheduling.html">Ch 08 · 性能与任务调度</a>
+</li>
+<li><a href="08%20Chapter%2009%20Security.html">Ch 09 · 安全性 Security</a>
+</li>
+<li><a href="09%20Chapter%2010%20Testability.html">Ch 10 · 可测试性 Testability</a>
+</li>
+<li><a href="10%20Chapter%2011%20Usability.html">Ch 11 · 易用性 Usability</a>
+</li>
+<li><a href="11%20Chapter%2012%20Other%20Quality%20Attributes.html">Ch 12 · 其他质量属性 &amp; ISO 25010</a>
+</li>
+</ul>
+<div class="part-label">Part III · 架构模式、策略与建模分析</div><ul>
+<li><a href="12%20Chapter%2013%20Patterns%20and%20Tactics.html">Ch 13 · 架构模式与策略</a>
+</li>
+<li><a href="13%20Chapter%2014%20Modeling%20and%20Analysis.html">Ch 14 · 质量属性建模与分析</a>
+</li>
+</ul>
+<div class="part-label">Part IV · 生命周期中的软件架构</div><ul>
+<li><a href="14%20Chapter%2015%20Architectures%20in%20Agile%20Projects.html">Ch 15 · 敏捷项目中的架构</a>
+</li>
+<li><a href="15%20Chapter%2016%20Architecture%20and%20Requirements.html">Ch 16 · 架构与需求（ASR / QAW / Utility Tree）</a>
+</li>
+<li><a href="16%20Chapter%2017%20Designing%20an%20Architecture%20%28ADD%29.html">Ch 17 · 设计架构（ADD）</a>
+</li>
+<li><a href="17%20Chapter%2019%20Implementation%20and%20Testing.html" class="active">Ch 19 · 架构、实现与测试</a>
+<ul class="sub-toc">
+<li><a href="#sec-1">19.1 Architecture &amp; Implementation — Preventing Erosion（架构与实现）</a></li>
+<li><a href="#sec-2">19.2 Architecture &amp; Testing（架构与测试）</a></li>
+<li><a href="#sec-3">19.3 Chapter 19 Real Examples &amp; Solutions（本章资料真题与解析）</a></li>
+</ul>
+</li>
+<li><a href="18%20Chapter%2021%20Architecture%20Evaluation%20%28ATAM%29.html">Ch 21 · 架构评估（ATAM）</a>
+</li>
+</ul>
+<div class="part-label">Part V · 综合大题实战与考前急救</div><ul>
+<li><a href="19%20%E7%BB%BC%E5%90%88%E5%A4%A7%E9%A2%98%E5%AE%9E%E6%88%98%202025%20mHealth%20%26%20%E6%94%BF%E5%8A%A1%E5%A4%A7%E6%95%B0%E6%8D%AE%E5%B9%B3%E5%8F%B0.html">综合大题实战（2025 mHealth &amp; 政务大数据）</a>
+</li>
+<li><a href="20%20%E8%80%83%E5%89%8D%E6%80%A5%E6%95%91%E9%80%9F%E8%AE%B0%E8%A1%A8%E4%B8%8E%E4%B8%87%E8%83%BD%E5%8F%A5%E5%BC%8F.html">考前急救速记表与万能英文句式</a>
+</li>
+</ul>
+  </aside>
+  <div class="content-wrap">
+    
+<nav class="topbar">
+  <a href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">📖 本指南索引目录</a>
+  <a href="../00%20%E8%AF%BE%E7%A8%8B%E6%A6%82%E8%A7%88.html">课程概览</a>
+  <a href="../%E8%BD%AF%E4%BB%B6%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84%E6%9C%9F%E6%9C%AB%E9%80%9F%E9%80%9A%E5%A4%8D%E4%B9%A0%E6%8C%87%E5%8D%97.html">整本单页版</a>
+  <a href="../../%E8%AF%BE%E7%A8%8B%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html">总资料索引</a>
+  <button class="print-btn" onclick="window.print()">打印 / 导出本页 PDF</button>
+</nav>
+
+    <main>
+      <div style="font-size:0.84rem;color:#64748b;margin-bottom:6px;">Part IV · 生命周期中的软件架构 &nbsp;·&nbsp; 重要度 ★★★</div>
+      <h1 class="chapter-title">Chapter 19 — Architecture, Implementation, and Testing（架构、实现与测试）★★★</h1>
+<div class="callout"><p><strong>小白通俗理解</strong>：架构图画得再漂亮，如果程序员写代码时随便乱调接口，架构就会腐化——这叫<strong>架构侵蚀（Architecture Erosion）</strong>。第 19 章讲怎么让代码“听架构的话”：① 把架构知识嵌入代码注释并用工具做一致性检查；② 使用<strong>框架（Frameworks）</strong>和<strong>代码模板（Code Templates）</strong>（把复杂的容错/切换逻辑写进模板，新手只填业务代码）；③ 架构师深度参与单元测试、集成测试和 5 大测试活动。</p></div>
+<h2 id="sec-1">19.1 Architecture &amp; Implementation — Preventing Erosion（架构与实现）</h2>
+<ul><li><strong>Architecture as a blueprint &amp; Embedding Design in Code:</strong><ul><li>Implementers must know what architectural structure they are implementing (Layer, Pub/Sub, MVC, Broker).</li><li>Document architectural constraints in code comments and use <strong>automated conformance tools</strong>, <strong>frameworks</strong>, and <strong>management processes</strong> to enforce architectural constraints and prevent <strong>architecture erosion</strong>（架构侵蚀：代码修改不断违反架构设计导致的退化）.</li></ul></li><li><strong>Frameworks vs. Code Templates:</strong><ul><li><strong>Framework（框架）:</strong> A reusable set of libraries or classes organized around a particular theme; programmers use services provided by the framework (e.g., Spring, Django).</li><li><strong>Code Template（代码模板）:</strong> A collection of code implementing recurring critical architectural mechanisms (e.g., primary-backup failover logic) with fixed slots where programmers fill in application-specific code.</li><li><strong>Three Benefits of Code Templates（代码模板三大优点）:</strong><ol><li>Components with similar properties behave consistently.（具有相似属性的组件行为一致。）</li><li>The template only needs to be debugged once.（模板只需调试一次。）</li><li>Complex parts can be written by senior experts and handed over to less-skilled developers.（复杂底层逻辑由高手写好，新手只需填空。）</li></ol></li></ul></li></ul>
+<figure class="image"><a href="../素材/09%20SA%20讲义（五）Chapter%2019,%2021/原图/图片%20005.png" target="_blank" rel="noopener" title="点击查看高清原图"><img src="../素材/09%20SA%20讲义（五）Chapter%2019,%2021/原图/图片%20005.png" alt="Code Template" loading="lazy" decoding="async"></a><figcaption>图 19.1 Code Template（在代码模板固定槽位中嵌入业务特定代码）</figcaption></figure>
+<h2 id="sec-2">19.2 Architecture &amp; Testing（架构与测试）</h2>
+<ul><li><strong>Two Levels of Testing:</strong><ol><li><strong>Unit Testing（单元测试）:</strong> Tests a specific module/component for: <em>Responsibilities</em> (functional correctness), <em>Performance</em> (synthetic load testing), <em>Availability</em> (fault injection), <em>Modifiability</em> (assigning changes to test team), and <em>Security</em> (executing attack scenarios).</li><li><strong>Integration Testing（集成测试）:</strong> Tests what happens when independent units work together—verifying functionality, performance, availability, and security. <em>(Note: Network effects are hard to detect when deployed at a scale much smaller than production!)</em></li></ol></li><li><strong>Five Testing Activities Architects Should Actively Participate In:</strong><ol><li><strong>Test planning</strong>（测试规划：分配时间、人力、工具、硬件资源）</li><li><strong>Test development</strong>（测试开发：编写用例、测试驱动开发 TDD）</li><li><strong>Test execution</strong>（测试执行：运行并捕获错误）</li><li><strong>Test reporting and defect analysis</strong>（测试报告与缺陷分析）</li><li><strong>Test harness creation</strong>（创建测试工具/测试框架：测试引擎 + 脚本库，旨在自动化测试）</li></ol></li></ul>
+<h2 id="sec-3">19.3 Chapter 19 Real Examples &amp; Solutions（本章资料真题与解析）</h2>
+<h3>Example 19.1 <code>[2025 期末选择真题]</code>（选择题）</h3>
+<p><strong>Question:</strong> Which of the following practices best enhances conformance between the software architecture and the implementation code (preventing architecture erosion)?<span class="cn-line">以下哪种做法最能增强软件架构与实现代码之间的一致性（防止架构侵蚀）？</span></p>
+<ul><li>A. Writing architecture documents only after coding is finished.（仅在编码完成后补写架构文档。）</li><li>B. Enforcing architectural constraints through frameworks, code templates, and automated dependency-checking tools.（通过框架、代码模板和自动化依赖检查工具强制执行架构约束。）</li><li>C. Allowing every developer to choose any communication pattern freely.（允许每个开发者自由选择任意通信模式。）</li><li>D. Skipping integration testing when unit tests pass.（单元测试通过后跳过集成测试。）</li></ul>
+<p><strong>Answer &amp; Explanation / 答案与解析：</strong> <strong>B.</strong><span class="cn-line">Frameworks, code templates, embedded architectural annotations, and automated static/dependency checking tools actively <strong>enforce architectural constraints</strong> in code and prevent architecture erosion.</span><span class="cn-line">框架、代码模板与自动化检查工具能够在编码阶段强制落实架构约束，是防止架构侵蚀的核心手段。</span></p>
+<hr>
+      <div class="pager">
+        <a href="16%20Chapter%2017%20Designing%20an%20Architecture%20%28ADD%29.html">← 上一章：Ch 17 · 设计架构（ADD）</a>
+        <a href="18%20Chapter%2021%20Architecture%20Evaluation%20%28ATAM%29.html">下一章：Ch 21 · 架构评估（ATAM） →</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

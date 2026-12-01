@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>综合大题实战（2025 mHealth &amp; 政务大数据） — 软件体系结构期末速通复习指南</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">📚 软件体系结构 · 速通索引</a>
+<div class="part-label">Part I · 软件体系结构导论</div><ul>
+<li><a href="01%20Chapter%2001%20What%20Is%20Software%20Architecture.html">Ch 01 · 什么是软件体系结构？</a>
+</li>
+<li><a href="02%20Chapter%2002%20Why%20Is%20Software%20Architecture%20Important.html">Ch 02 · 为什么软件体系结构重要？</a>
+</li>
+</ul>
+<div class="part-label">Part II · 质量属性（考试最核心）</div><ul>
+<li><a href="03%20Chapter%2004%20Understanding%20Quality%20Attributes.html">Ch 04 · 理解质量属性</a>
+</li>
+<li><a href="04%20Chapter%2005%20Availability.html">Ch 05 · 可用性 Availability</a>
+</li>
+<li><a href="05%20Chapter%2006%20Interoperability.html">Ch 06 · 互操作性 Interoperability</a>
+</li>
+<li><a href="06%20Chapter%2007%20Modifiability%20%26%20Pub-Sub.html">Ch 07 · 可修改性与发布订阅</a>
+</li>
+<li><a href="07%20Chapter%2008%20Performance%20%26%20Scheduling.html">Ch 08 · 性能与任务调度</a>
+</li>
+<li><a href="08%20Chapter%2009%20Security.html">Ch 09 · 安全性 Security</a>
+</li>
+<li><a href="09%20Chapter%2010%20Testability.html">Ch 10 · 可测试性 Testability</a>
+</li>
+<li><a href="10%20Chapter%2011%20Usability.html">Ch 11 · 易用性 Usability</a>
+</li>
+<li><a href="11%20Chapter%2012%20Other%20Quality%20Attributes.html">Ch 12 · 其他质量属性 &amp; ISO 25010</a>
+</li>
+</ul>
+<div class="part-label">Part III · 架构模式、策略与建模分析</div><ul>
+<li><a href="12%20Chapter%2013%20Patterns%20and%20Tactics.html">Ch 13 · 架构模式与策略</a>
+</li>
+<li><a href="13%20Chapter%2014%20Modeling%20and%20Analysis.html">Ch 14 · 质量属性建模与分析</a>
+</li>
+</ul>
+<div class="part-label">Part IV · 生命周期中的软件架构</div><ul>
+<li><a href="14%20Chapter%2015%20Architectures%20in%20Agile%20Projects.html">Ch 15 · 敏捷项目中的架构</a>
+</li>
+<li><a href="15%20Chapter%2016%20Architecture%20and%20Requirements.html">Ch 16 · 架构与需求（ASR / QAW / Utility Tree）</a>
+</li>
+<li><a href="16%20Chapter%2017%20Designing%20an%20Architecture%20%28ADD%29.html">Ch 17 · 设计架构（ADD）</a>
+</li>
+<li><a href="17%20Chapter%2019%20Implementation%20and%20Testing.html">Ch 19 · 架构、实现与测试</a>
+</li>
+<li><a href="18%20Chapter%2021%20Architecture%20Evaluation%20%28ATAM%29.html">Ch 21 · 架构评估（ATAM）</a>
+</li>
+</ul>
+<div class="part-label">Part V · 综合大题实战与考前急救</div><ul>
+<li><a href="19%20%E7%BB%BC%E5%90%88%E5%A4%A7%E9%A2%98%E5%AE%9E%E6%88%98%202025%20mHealth%20%26%20%E6%94%BF%E5%8A%A1%E5%A4%A7%E6%95%B0%E6%8D%AE%E5%B9%B3%E5%8F%B0.html" class="active">综合大题实战（2025 mHealth &amp; 政务大数据）</a>
+<ul class="sub-toc">
+<li><a href="#sec-1">Questions（英文原题与中文翻译）</a></li>
+<li><a href="#sec-2">Bilingual Reference Solution（中英逐句参考答案）</a></li>
+<li><a href="#sec-3">Background Summary（背景摘要）</a></li>
+<li><a href="#sec-4">Bilingual Reference Framework（四连问满分答题框架）</a></li>
+</ul>
+</li>
+<li><a href="20%20%E8%80%83%E5%89%8D%E6%80%A5%E6%95%91%E9%80%9F%E8%AE%B0%E8%A1%A8%E4%B8%8E%E4%B8%87%E8%83%BD%E5%8F%A5%E5%BC%8F.html">考前急救速记表与万能英文句式</a>
+</li>
+</ul>
+  </aside>
+  <div class="content-wrap">
+    
+<nav class="topbar">
+  <a href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">📖 本指南索引目录</a>
+  <a href="../00%20%E8%AF%BE%E7%A8%8B%E6%A6%82%E8%A7%88.html">课程概览</a>
+  <a href="../%E8%BD%AF%E4%BB%B6%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84%E6%9C%9F%E6%9C%AB%E9%80%9F%E9%80%9A%E5%A4%8D%E4%B9%A0%E6%8C%87%E5%8D%97.html">整本单页版</a>
+  <a href="../../%E8%AF%BE%E7%A8%8B%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html">总资料索引</a>
+  <button class="print-btn" onclick="window.print()">打印 / 导出本页 PDF</button>
+</nav>
+
+    <main>
+      <div style="font-size:0.84rem;color:#64748b;margin-bottom:6px;">Part V · 综合大题实战与考前急救 &nbsp;·&nbsp; 重要度 ★★★★★</div>
+      <h1 class="chapter-title">Case Study 1 — 2025 Final Exam: mHealth System（2025 真题大题一 · 20 分）</h1>
+<div class="callout"><p><strong>真题来源</strong>：<code>01 SA 2025 真题 回忆版.html</code> 第一大题（完整英文原题 + 原图 + 逐句中英满分参考答案）。</p></div>
+<figure class="image"><a href="../素材/01%20SA%202025%20真题%20回忆版/原图/图片%20001.png" target="_blank" rel="noopener" title="点击查看高清原图"><img src="../素材/01%20SA%202025%20真题%20回忆版/原图/图片%20001.png" alt="2025 Exam mHealth System Architecture" loading="lazy" decoding="async"></a><figcaption>图 V.1 2025 期末真题原图：mHealth 移动健康监测系统架构（Mobile → Edge Gateway → DB → Cloud Cluster → Doctor Portal / Integration）</figcaption></figure>
+<h2 id="sec-1">Questions（英文原题与中文翻译）</h2>
+<ul><li><strong>(1) <code>[4&#x27;]</code></strong> Suppose <strong>latency</strong> is the primary quality goal of the system. Please define one concrete Quality Attribute scenario that explicitly describes the latency requirement (from detecting a patient&#x27;s abnormal vital signs on Mobile to notifying the Doctor Portal).<span class="cn-line">假设<strong>延迟（性能）</strong>是系统首要质量目标。请定义一个具体的质量属性场景，明确描述从移动端监测到病人异常体征到通知医生门户的延迟需求。</span></li><li><strong>(2) <code>[4&#x27;]</code></strong> Based on the latency Quality Attribute scenario defined in (1), identify all the <strong>key factors</strong> that could impact the system&#x27;s latency.<span class="cn-line">基于（1）中定义的延迟场景，识别所有可能影响系统延迟的<strong>关键因素</strong>。</span></li><li><strong>(3) <code>[6&#x27;]</code></strong> For the latency scenario, propose <strong>three specific tactics</strong> to reduce system latency. Briefly explain how each tactic addresses the latency challenge.<span class="cn-line">针对该延迟场景，提出 <strong>3 种具体的性能策略</strong>来降低系统延迟，并简要解释每种策略如何解决延迟挑战。</span></li><li><strong>(4) <code>[3&#x27;]</code></strong> Suppose <strong>patient data confidentiality</strong> is another non-negotiable quality requirement. Please define one concrete Quality Attribute scenario specifying this requirement.<span class="cn-line">假设<strong>病人数据保密性（安全）</strong>是另一项不可妥协的需求。请定义一个具体的质量属性场景来描述该保密性需求。</span></li><li><strong>(5) <code>[3&#x27;]</code></strong> For the scenario in (4), suggest <strong>two effective tactics</strong> to ensure confidentiality and briefly explain why.<span class="cn-line">针对（4）中的场景，提出 <strong>2 种有效策略</strong>来确保保密性并简述原因。</span></li></ul>
+<h2 id="sec-2">Bilingual Reference Solution（中英逐句参考答案）</h2>
+<h3>(1) Concrete Latency (Performance) Scenario（具体延迟场景 — SSEARR 表格作答最清晰！）</h3>
+<div class="table-wrap"><table><thead><tr><th>Part（要素）</th><th>English Answer（英文答案）</th><th>中文翻译</th></tr></thead><tbody><tr><td><strong>Source</strong></td><td>Patient&#x27;s wearable sensor / Mobile device.</td><td>病人的穿戴传感器 / 移动设备。</td></tr><tr><td><strong>Stimulus</strong></td><td>An abnormal physiological event (e.g., sudden heart-rate spike) is detected and an alert is triggered.</td><td>检测到异常生理体征（如心率骤升）并触发告警事件。</td></tr><tr><td><strong>Environment</strong></td><td>Under peak hospital monitoring load (e.g., thousands of concurrent active patients).</td><td>在医院监控高峰负载下（如数千名活跃病人并发上报）。</td></tr><tr><td><strong>Artifact</strong></td><td>The mHealth end-to-end alert pipeline (Mobile → Edge Gateway → DB → Cloud Cluster → Doctor Portal).</td><td>mHealth 端到端告警链路（移动端→边缘网关→数据库→云集群→医生门户）。</td></tr><tr><td><strong>Response</strong></td><td>The system transmits, stores, analyzes the abnormal data, and pushes an emergency alert to the Doctor Portal.</td><td>系统传输、存储、分析异常数据并将紧急告警推送到医生端。</td></tr><tr><td><strong>Response Measure</strong></td><td>99% of emergency alerts are delivered to the Doctor Portal with an end-to-end latency of <strong>less than 2 seconds</strong>.</td><td>99% 的紧急告警在<strong>2 秒以内</strong>的端到端延迟送达医生门户。</td></tr></tbody></table></div>
+<h3>(2) Key Factors Impacting System Latency（影响延迟的关键因素 — 结合架构图逐段排查！）</h3>
+<ol><li><strong>Network transmission delays:</strong> Wireless latency from Mobile to Edge Gateway, and WAN latency between Edge Gateway, DB, Cloud Cluster, and Doctor Portal.<span class="cn-line">网络传输延迟：移动端到边缘网关的无线延迟，以及网关、数据库、云集群和医生端之间的网络传输延迟。</span></li><li><strong>Database I/O bottleneck &amp; contention:</strong> Every signal synchronously writes to and reads from the central <strong>DB</strong> before reaching the Cloud Cluster, causing disk I/O latency and lock/resource contention.<span class="cn-line">数据库 I/O 瓶颈与资源争用：数据必须先经过中心 DB 读写才能到达云集群，容易造成磁盘 I/O 延迟和并发争用。</span></li><li><strong>Processing &amp; queuing delays at Edge Gateway and Cloud Cluster:</strong> Parsing, anomaly analysis algorithms, and request queue waiting times under high concurrent patient load.<span class="cn-line">边缘网关与云集群的处理与排队延迟：高并发下的数据解析、异常分析算法耗时以及任务排队等待时间。</span></li><li><strong>Sequential multi-hop overhead:</strong> Passing through 4 sequential intermediaries (Mobile → Edge Gateway → DB → Cloud Cluster → Doctor Portal) accumulates serial latency and serialization overhead.<span class="cn-line">多跳串行开销：请求依次穿越多个中间环节，串行处理与序列化开销不断累加。</span></li></ol>
+<h3>(3) Three Specific Performance Tactics to Reduce Latency（降低延迟的三种性能策略）</h3>
+<ol><li><strong>Prioritize Events（事件优先级排序 — Control Resource Demand）:</strong> Tag abnormal emergency alerts as highest priority at the Edge Gateway and Cloud Cluster so life-critical alerts bypass normal routine telemetry queues and are processed immediately.<span class="cn-line">在边缘网关和云集群将异常紧急告警设为最高优先级，使其跳过常规监测数据队列优先处理。</span></li><li><strong>Reduce Overhead（减少开销 — Control Resource Demand）:</strong> Allow critical alerts detected at the Edge Gateway to be sent directly (or via a fast path) to the Cloud Cluster / Doctor Portal while asynchronously persisting to the DB, removing the synchronous DB hop from the critical alert path.<span class="cn-line">在边缘网关识别到紧急告警后走快速通道直接推给云集群/医生门户，同时异步落库，消除关键路径上的同步数据库等待开销。</span></li><li><strong>Maintain Multiple Copies of Data / Caching &amp; Introduce Concurrency（缓存/多副本与引入并发 — Manage Resources）:</strong> Cache hot patient baselines in memory (e.g., Redis) at the Edge/Cloud to avoid slow disk reads, and use multithreaded/parallel worker nodes in the Cloud Cluster to process concurrent patient streams simultaneously.<span class="cn-line">在边缘/云端内存缓存常用病人基线数据以减少慢速磁盘读写，并在云集群采用多线程与多实例并行处理并发数据流。</span></li></ol>
+<h3>(4) Concrete Confidentiality (Security) Scenario（具体保密性场景）</h3>
+<div class="table-wrap"><table><thead><tr><th>Part（要素）</th><th>English Answer（英文答案）</th><th>中文翻译</th></tr></thead><tbody><tr><td><strong>Source</strong></td><td>An unauthorized external attacker (or unauthorized internal staff member).</td><td>未经授权的外部攻击者（或越权内部人员）。</td></tr><tr><td><strong>Stimulus</strong></td><td>Attempts to eavesdrop on patient vital-sign transmissions or directly query private patient records in the DB / Doctor Portal.</td><td>试图窃听传输中的体征数据，或直接查询数据库/医生端中的隐私病历。</td></tr><tr><td><strong>Environment</strong></td><td>During normal online operation over public cellular/Internet networks.</td><td>在通过公网正常在线运行期间。</td></tr><tr><td><strong>Artifact</strong></td><td>Patient health data in transit (Mobile–Gateway–Cloud) and at rest in the DB.</td><td>传输中及存储在数据库中的病人健康隐私数据。</td></tr><tr><td><strong>Response</strong></td><td>The system prevents unauthorized disclosure, rejects unauthorized access requests, and logs the security incident.</td><td>系统防止数据泄露、拒绝未授权访问请求并记录安全审计日志。</td></tr><tr><td><strong>Response Measure</strong></td><td>100% of unauthorized access attempts are blocked and logged; 0% of intercepted patient data is readable in plaintext.</td><td>100% 阻断并记录未授权访问，0% 截获数据以明文暴露。</td></tr></tbody></table></div>
+<h3>(5) Two Effective Tactics to Ensure Confidentiality（保障保密性的两种策略）</h3>
+<ol><li><strong>Encrypt Data（数据加密 — Resist Attacks）:</strong> Apply end-to-end TLS/HTTPS encryption for data in transit (Mobile → Edge Gateway → DB → Cloud → Doctor Portal) and AES encryption for sensitive medical records at rest in the DB, ensuring intercepted data cannot be read.<span class="cn-line">对全链路传输数据使用 TLS 加密、对数据库静态病历使用 AES 加密，确保即使被截获也无法读取明文。</span></li><li><strong>Authenticate Actors &amp; Authorize Actors（身份认证与授权 — Resist Attacks）:</strong> Verify user/device identity (e.g., strong MFA/digital certificates for doctors and devices) and enforce role-based access control (RBAC) so doctors can only view records of their assigned patients.<span class="cn-line">通过强认证（如多因素认证/数字证书）确认身份，并用基于角色的访问控制（RBAC）确保医生只能查看自己负责病人的记录。</span></li></ol>
+<hr>
+<hr>
+<h1 class="chapter-title">Case Study 2 — Municipal Government X Big Data Platform（样卷综合大题 · 40 分）</h1>
+<div class="callout"><p><strong>真题来源</strong>：<code>02 真题解析.html</code> Q1.14–Q1.17（极其经典的标准四连问模板：<strong>① 通用场景表 → ② 效用树 + 具体场景 → ③ 架构模式与策略 → ④ C&amp;C 视图</strong>）。</p></div>
+<h2 id="sec-3">Background Summary（背景摘要）</h2>
+<p>Municipal Government X has over 300 scattered legacy databases of complex DBMS types, some nearing <strong>1000 TB</strong>. Citizens must repeatedly register and log into separate systems and want a <strong>unified mobile-ready platform</strong>. Maintainers suffer from severe data redundancy and hard cross-database interaction. Leaders want <strong>automated reports, analytics, and intelligent decision suggestions</strong>.<span class="cn-line">X 市政府下属有 300 多个分散异构数据库（部分近 1000 TB）；市民需反复注册登录多套系统，希望有统一移动端平台；运维面临严重数据冗余与跨库交互困难；领导希望自动生成报表与智能决策建议。</span></p>
+<h2 id="sec-4">Bilingual Reference Framework（四连问满分答题框架）</h2>
+<ol><li><strong>Q1.14 — Five Quality Attributes &amp; General Scenarios（选 5 个质量属性填通用场景表）：</strong><span class="cn-line">Pick the 5 most relevant QAs from the prompt: <strong>Interoperability</strong>（300+ 异构库互通）, <strong>Performance</strong>（1000 TB 大数据分析与移动端响应）, <strong>Usability</strong>（市民一站式移动办理免重复填表）, <strong>Availability</strong>（政务统一平台持续可用）, <strong>Security</strong>（保护市民社保与个人隐私数据）<em>(or Modifiability for maintaining 300+ systems)</em>. Fill in the standard SSEARR General Scenario table from Chapters 5–11.</span></li><li><strong>Q1.15 — Utility Tree with Concrete Scenarios（四级效用树，从左往右画）：</strong><span class="cn-line">```text</span><span class="cn-line">Utility</span><span class="cn-line">├── Interoperability</span><span class="cn-line">│   └── Cross-DBMS Data Exchange</span><span class="cn-line">│       └── Unified platform integrates records from 300+ heterogeneous legacy DBs with 99.9% accuracy. (H, H)</span><span class="cn-line">├── Performance</span><span class="cn-line">│   ├── Big Data Analytics Latency</span><span class="cn-line">│   │   └── Leaders generate city-wide statistical reports over 1000 TB data within 30 seconds. (H, H)</span><span class="cn-line">│   └── Citizen Portal Response Time</span><span class="cn-line">│       └── Mobile portal responds to citizen service queries within 2 seconds at peak load. (H, M)</span><span class="cn-line">├── Usability</span><span class="cn-line">│   └── One-Stop Citizen Service</span><span class="cn-line">│       └── First-time citizens complete unified mobile registration &amp; service application in 3 minutes without re-entering personal info. (H, M)</span><span class="cn-line">├── Security</span><span class="cn-line">│   └── Citizen Privacy Confidentiality</span><span class="cn-line">│       └── Unauthorized attempts to access citizen social security data are 100% blocked and logged in an audit trail. (H, H)</span><span class="cn-line">└── Availability</span><span class="cn-line">└── Service Continuity</span><span class="cn-line">└── If a primary portal server crashes during peak hours, failover completes within 5 seconds (99.99% availability). (H, M)</span><span class="cn-line">```</span></li><li><strong>Q1.16 — Architectural Approaches (Patterns + Tactics)（架构模式与策略组合）：</strong><ul><li><strong>Patterns:</strong> ① <strong>SOA / Microservices with ESB / API Gateway</strong> (integrating 300+ heterogeneous systems via standardized REST/SOAP APIs); ② <strong>Map-Reduce / Distributed Data Lake</strong> (batch/parallel analytics over 1000 TB data for leadership decision support); ③ <strong>Layered / Multi-Tier Architecture</strong> (separating Mobile/Web presentation tier, unified service tier, and shared data tier).</li><li><strong>Tactics:</strong> <em>Interoperability:</em> <strong>Discover Service (Registry)</strong>, <strong>Tailor Interface (Adapters for legacy DBMS)</strong>, <strong>Orchestrate</strong>; <em>Performance:</em> <strong>Maintain Multiple Copies of Data (Caching)</strong>, <strong>Introduce Concurrency</strong>, <strong>Data Locality</strong>; <em>Security:</em> <strong>Authenticate/Authorize Actors (Unified SSO)</strong>, <strong>Encrypt Data</strong>, <strong>Maintain Audit Trail</strong>; <em>Availability:</em> <strong>Heartbeat</strong>, <strong>Active/Passive Redundancy</strong>, <strong>Automatic Failover</strong>; <em>Usability:</em> <strong>Maintain User Model</strong> (auto-fill citizen profile).</li></ul></li><li><strong>Q1.17 — C&amp;C Architectural View（绘制 C&amp;C 视图）：</strong><span class="cn-line">```text</span><span class="cn-line">[Citizen Mobile App / Leader Web Portal]</span><span class="cn-line">│  (HTTPS / REST)</span><span class="cn-line">▼</span><span class="cn-line">[Unified API Gateway (SSO Auth / Routing)]</span><span class="cn-line">│                      │</span><span class="cn-line">▼                      ▼</span><span class="cn-line">[One-Stop Citizen Service]  [Analytics &amp; AI Report Engine (MapReduce)]</span><span class="cn-line">│                      │</span><span class="cn-line">▼                      ▼</span><span class="cn-line">[ESB / Data Integration &amp; Adapter Layer (Tailor Interface)]</span><span class="cn-line">│                      │</span><span class="cn-line">▼                      ▼</span><span class="cn-line">[Unified Shared Data Lake / Cache] &lt;──(ETL/Sync)──&gt; [300+ Legacy Dept DBs]</span><span class="cn-line">```</span><span class="cn-line"><em>(Remember to draw a <strong>Key/Legend</strong> explaining boxes = runtime components, arrows = connectors such as HTTPS/REST, JDBC, ETL, Async Message Bus!)</em></span></li></ol>
+<hr>
+      <div class="pager">
+        <a href="18%20Chapter%2021%20Architecture%20Evaluation%20%28ATAM%29.html">← 上一章：Ch 21 · 架构评估（ATAM）</a>
+        <a href="20%20%E8%80%83%E5%89%8D%E6%80%A5%E6%95%91%E9%80%9F%E8%AE%B0%E8%A1%A8%E4%B8%8E%E4%B8%87%E8%83%BD%E5%8F%A5%E5%BC%8F.html">下一章：考前急救速记表与万能英文句式 →</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

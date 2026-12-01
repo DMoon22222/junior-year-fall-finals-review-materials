@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ch 06 · 互操作性 Interoperability — 软件体系结构期末速通复习指南</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">📚 软件体系结构 · 速通索引</a>
+<div class="part-label">Part I · 软件体系结构导论</div><ul>
+<li><a href="01%20Chapter%2001%20What%20Is%20Software%20Architecture.html">Ch 01 · 什么是软件体系结构？</a>
+</li>
+<li><a href="02%20Chapter%2002%20Why%20Is%20Software%20Architecture%20Important.html">Ch 02 · 为什么软件体系结构重要？</a>
+</li>
+</ul>
+<div class="part-label">Part II · 质量属性（考试最核心）</div><ul>
+<li><a href="03%20Chapter%2004%20Understanding%20Quality%20Attributes.html">Ch 04 · 理解质量属性</a>
+</li>
+<li><a href="04%20Chapter%2005%20Availability.html">Ch 05 · 可用性 Availability</a>
+</li>
+<li><a href="05%20Chapter%2006%20Interoperability.html" class="active">Ch 06 · 互操作性 Interoperability</a>
+<ul class="sub-toc">
+<li><a href="#sec-1">6.1 Definition &amp; Types of Interoperability（定义与分类）</a></li>
+<li><a href="#sec-2">6.2 Interoperability General &amp; Sample Concrete Scenario（通用场景与示例）</a></li>
+<li><a href="#sec-3">6.3 Interoperability Tactics &amp; Service Discovery（互操作性策略与服务发现 — 必考！）</a></li>
+<li><a href="#sec-4">6.4 Chapter 06 Real Examples &amp; Solutions（本章资料真题与解析）</a></li>
+</ul>
+</li>
+<li><a href="06%20Chapter%2007%20Modifiability%20%26%20Pub-Sub.html">Ch 07 · 可修改性与发布订阅</a>
+</li>
+<li><a href="07%20Chapter%2008%20Performance%20%26%20Scheduling.html">Ch 08 · 性能与任务调度</a>
+</li>
+<li><a href="08%20Chapter%2009%20Security.html">Ch 09 · 安全性 Security</a>
+</li>
+<li><a href="09%20Chapter%2010%20Testability.html">Ch 10 · 可测试性 Testability</a>
+</li>
+<li><a href="10%20Chapter%2011%20Usability.html">Ch 11 · 易用性 Usability</a>
+</li>
+<li><a href="11%20Chapter%2012%20Other%20Quality%20Attributes.html">Ch 12 · 其他质量属性 &amp; ISO 25010</a>
+</li>
+</ul>
+<div class="part-label">Part III · 架构模式、策略与建模分析</div><ul>
+<li><a href="12%20Chapter%2013%20Patterns%20and%20Tactics.html">Ch 13 · 架构模式与策略</a>
+</li>
+<li><a href="13%20Chapter%2014%20Modeling%20and%20Analysis.html">Ch 14 · 质量属性建模与分析</a>
+</li>
+</ul>
+<div class="part-label">Part IV · 生命周期中的软件架构</div><ul>
+<li><a href="14%20Chapter%2015%20Architectures%20in%20Agile%20Projects.html">Ch 15 · 敏捷项目中的架构</a>
+</li>
+<li><a href="15%20Chapter%2016%20Architecture%20and%20Requirements.html">Ch 16 · 架构与需求（ASR / QAW / Utility Tree）</a>
+</li>
+<li><a href="16%20Chapter%2017%20Designing%20an%20Architecture%20%28ADD%29.html">Ch 17 · 设计架构（ADD）</a>
+</li>
+<li><a href="17%20Chapter%2019%20Implementation%20and%20Testing.html">Ch 19 · 架构、实现与测试</a>
+</li>
+<li><a href="18%20Chapter%2021%20Architecture%20Evaluation%20%28ATAM%29.html">Ch 21 · 架构评估（ATAM）</a>
+</li>
+</ul>
+<div class="part-label">Part V · 综合大题实战与考前急救</div><ul>
+<li><a href="19%20%E7%BB%BC%E5%90%88%E5%A4%A7%E9%A2%98%E5%AE%9E%E6%88%98%202025%20mHealth%20%26%20%E6%94%BF%E5%8A%A1%E5%A4%A7%E6%95%B0%E6%8D%AE%E5%B9%B3%E5%8F%B0.html">综合大题实战（2025 mHealth &amp; 政务大数据）</a>
+</li>
+<li><a href="20%20%E8%80%83%E5%89%8D%E6%80%A5%E6%95%91%E9%80%9F%E8%AE%B0%E8%A1%A8%E4%B8%8E%E4%B8%87%E8%83%BD%E5%8F%A5%E5%BC%8F.html">考前急救速记表与万能英文句式</a>
+</li>
+</ul>
+  </aside>
+  <div class="content-wrap">
+    
+<nav class="topbar">
+  <a href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">📖 本指南索引目录</a>
+  <a href="../00%20%E8%AF%BE%E7%A8%8B%E6%A6%82%E8%A7%88.html">课程概览</a>
+  <a href="../%E8%BD%AF%E4%BB%B6%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84%E6%9C%9F%E6%9C%AB%E9%80%9F%E9%80%9A%E5%A4%8D%E4%B9%A0%E6%8C%87%E5%8D%97.html">整本单页版</a>
+  <a href="../../%E8%AF%BE%E7%A8%8B%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html">总资料索引</a>
+  <button class="print-btn" onclick="window.print()">打印 / 导出本页 PDF</button>
+</nav>
+
+    <main>
+      <div style="font-size:0.84rem;color:#64748b;margin-bottom:6px;">Part II · 质量属性（考试最核心） &nbsp;·&nbsp; 重要度 ★★★★</div>
+      <h1 class="chapter-title">Chapter 06 — Interoperability（互操作性）★★★★</h1>
+<div class="callout"><p><strong>小白通俗理解</strong>：互操作性就是<strong>“两个不同的软件系统能不能顺利对话、互相听懂对方的话”</strong>（比如你的导航 App 把位置发给高德地图，或者用微信登录第三方网站）。它分两步：① <strong>先找到对方</strong>（Locate — 服务发现，如广播、轮询、注册中心 UDDI）；② <strong>再对好暗号和流程</strong>（Manage Interfaces — 服务编排 Orchestrate、接口适配 Tailor Interface）。</p></div>
+<h2 id="sec-1">6.1 Definition &amp; Types of Interoperability（定义与分类）</h2>
+<ul><li><strong>Interoperability is the degree to which two or more systems can usefully exchange meaningful information via interfaces in a particular context.</strong><span class="cn-line">互操作性是指两个或多个系统在特定上下文中，通过接口有效地交换有意义信息的程度。</span></li><li><strong>Two types of interoperability:</strong><ul><li><strong>Syntactic interoperability:</strong> The ability to exchange data (compatible data formats and communication protocols, e.g., JSON/XML over HTTP).<span class="cn-line">语法互操作性：能够交换数据的能力（数据格式与通信协议兼容）。</span></li><li><strong>Semantic interoperability:</strong> The ability to correctly interpret the meaning of the data being exchanged (e.g., agreeing whether a price is in dollars or cents).<span class="cn-line">语义互操作性：能够正确理解所交换数据含义的能力（例如双方对金额单位达成一致）。</span></li></ul></li><li><strong>Two perspectives:</strong> (1) With knowledge of external interfaces, design that knowledge into the system; (2) Without knowledge of other systems, design to interoperate generally (e.g., open APIs like Google Maps).<span class="cn-line">两种视角：已知外部接口时直接针对性设计；未知外部系统时采用通用开放接口设计。</span></li><li><strong>Handling the Response (3 possibilities):</strong> Report back to the requester; send response to another system; or broadcast response to interested parties.<span class="cn-line">响应处理的三种方式：返回给请求者、转发给第三个系统、或广播给所有感兴趣方。</span></li><li><strong>SOAP vs. REST:</strong><ul><li><strong>SOAP:</strong> Used in SOA with a full protocol stack (WSDL for service description, UDDI for discovery, service composition); more complex, suited for structured enterprise messages.<span class="cn-line">SOAP：常用于 SOA，配套完整协议栈（服务描述、发现、组合），较复杂，适合结构化消息。</span></li><li><strong>REST:</strong> Simpler, relies directly on HTTP request/reply methods, suited for lightweight/small messages.<span class="cn-line">REST：更轻量简洁，直接基于 HTTP 请求/应答，适合轻量消息交互。</span></li></ul></li></ul>
+<h2 id="sec-2">6.2 Interoperability General &amp; Sample Concrete Scenario（通用场景与示例）</h2>
+<ul><li><strong>General Scenario Summary:</strong><ul><li><strong>Source:</strong> A system（一个系统） | <strong>Stimulus:</strong> A request to exchange information among systems（系统间交换信息的请求） | <strong>Artifact:</strong> Systems wishing to interoperate（参与互操作的系统） | <strong>Environment:</strong> Systems discovered at runtime or known prior to runtime（运行时发现或运行前已知） | <strong>Response:</strong> Request appropriately accepted and info exchanged / appropriately rejected and entities notified / logged（请求被正确接受并交换信息，或被正确拒绝并通知相关方，或被记录日志） | <strong>Response Measure:</strong> Percentage of information exchanges correctly processed / rejected（正确处理或正确拒绝的信息交换百分比）。</li></ul></li><li><strong>Sample Concrete Scenario (教材必背示例):</strong><span class="cn-line"><em>Our vehicle information system sends our current location to the traffic monitoring system. The traffic monitoring system combines our location with other information, overlays it on a Google Map, and broadcasts it. Our location information is correctly included with a probability of 99.9%.</em></span><span class="cn-line">我们的车辆信息系统将当前位置发送给交通监控系统。交通监控系统将其与其他信息整合、叠加到 Google 地图上并广播。我们的位置信息被正确包含的概率为 99.9%。</span></li></ul>
+<h2 id="sec-3">6.3 Interoperability Tactics &amp; Service Discovery（互操作性策略与服务发现 — 必考！）</h2>
+<figure class="image"><a href="../素材/03%20SA%202024%20真题知识点复习（纯英文，AB%20卷）/原图/图片%20130.png" target="_blank" rel="noopener" title="点击查看高清原图"><img src="../素材/03%20SA%202024%20真题知识点复习（纯英文，AB%20卷）/原图/图片%20130.png" alt="Interoperability Tactics Tree" loading="lazy" decoding="async"></a><figcaption>图 6.1 Interoperability Tactics Tree（互操作性策略树）</figcaption></figure>
+<h3>① Locate — Discover Service（服务发现 — 2024 期末重点！）</h3>
+<ul><li><strong>Necessary Conditions for Service Discovery:</strong><span class="cn-line">服务发现的三个必要条件：</span><ol><li>The searcher wants to find the searched entity, and the searched entity wants to be found.（搜索者想找，被搜索者也愿意被找到。）</li><li>The searched entity must have identifiers.（被搜索实体必须具有标识符。）</li><li>The searcher must acquire sufficient identifiers to identify the searched entity.（搜索者必须获取足够的标识符来识别目标。）</li></ol></li><li><strong>Three Mechanisms of Service Discovery (五种具体搜索方式对比):</strong></li></ul>
+<div class="table-wrap"><table><thead><tr><th>Category（类别）</th><th>Method（具体方式）</th><th>Mechanism &amp; Tradeoff（机制与优缺点）</th></tr></thead><tbody><tr><td><strong>Searcher&#x27;s Initiative</strong>（搜索者主动）</td><td><strong>Flood / Broadcast Request</strong>（洪泛/广播）</td><td>Ask every entity at once. Efficient for searcher &amp; searched, <strong>but disturbing and resource-consuming for the environment</strong>.（向所有实体广播；双方省事但严重消耗并干扰网络环境。）</td></tr><tr><td><strong>Searcher&#x27;s Initiative</strong>（搜索者主动）</td><td><strong>Successive Request</strong>（轮询/连续请求）</td><td>Ask one entity at a time until matched. Less disturbing to environment, <strong>but slow and resource-consuming for the searcher</strong>.（逐个询问；对环境干扰小但搜索者效率低、耗资源。）</td></tr><tr><td><strong>Searched&#x27;s Initiative</strong>（被搜索者主动）</td><td><strong>Continuous / Periodical Advertisement</strong>（持续/定期广播广告）</td><td>Periodically broadcast availability. Low demand on searcher, <strong>but high cost for searched &amp; disturbing to environment</strong>.（定期发广告；搜索者轻松但被搜索者和环境开销大。）</td></tr><tr><td><strong>Searched&#x27;s Initiative</strong>（被搜索者主动）</td><td><strong>Advertisement Upon Arrival</strong>（新实体到达时主动通告）</td><td>Announce presence only when a new entity arrives (requires arrival detection). Low cost for both sides and environment.（仅当新成员加入时展示自己，需到达检测机制；各方开销均较低。）</td></tr><tr><td><strong>Registration</strong>（中介注册机制）</td><td><strong>Registry (e.g., UDDI)</strong>（注册中心）</td><td>Providers publish service descriptions to a central <strong>Registry</strong>; clients query the Registry to discover services and then invoke them. Low cost &amp; low disturbance, <strong>but the registry must be available, reliable, and correct</strong>.（引入注册表中介；低开销低干扰，但注册表本身必须高可用、可靠且正确。）</td></tr></tbody></table></div>
+<figure class="image"><a href="../素材/06.03%20Chapter%2006%20Interoperability%20－%20第六章：互操作性/原图/图片%20003.png" target="_blank" rel="noopener" title="点击查看高清原图"><img src="../素材/06.03%20Chapter%2006%20Interoperability%20－%20第六章：互操作性/原图/图片%20003.png" alt="Web Service Architecture" loading="lazy" decoding="async"></a><figcaption>图 6.2 Web Service Architecture（基于 Registry / UDDI 的发布—发现—调用三角架构）</figcaption></figure>
+<h3>② Manage Interfaces（管理接口）</h3>
+<ul><li><strong>Orchestrate（服务编排）:</strong> Uses a control mechanism (e.g., workflow engine, Kubernetes) to coordinate, manage, and sequence the invocation of multiple services to accomplish a complex task.<span class="cn-line">服务编排：使用控制机制（如工作流引擎、K8s）来协调、管理并按正确顺序调用多个服务，以完成复杂业务任务。</span></li><li><strong>Tailor Interface（接口定制/适配）:</strong> Adds or removes capabilities on an interface—such as data translation, buffering, or data smoothing—so one actor&#x27;s output becomes acceptable to another actor (e.g., Adapter / Wrapper).<span class="cn-line">定制接口：向接口添加或移除功能（如格式翻译、缓冲、数据平滑），将一个参与者的输出转换为另一个参与者可接受的形式（如适配器）。</span></li></ul>
+<h2 id="sec-4">6.4 Chapter 06 Real Examples &amp; Solutions（本章资料真题与解析）</h2>
+<h3>Example 6.1 <code>[2024 期末真题知识点]</code>（简答题 — 必背）</h3>
+<p><strong>Question:</strong> How does <strong>Service Discovery</strong> work? State its necessary conditions and compare the three main discovery approaches.<span class="cn-line"><strong>服务发现</strong>是如何工作的？请说明其必要条件，并比较三种主要的发现方式。</span></p>
+<p><strong>Answer &amp; Explanation / 答案与解析：</strong></p>
+<ul><li><strong>Necessary Conditions:</strong> (1) Mutual willingness (searcher wants to find, searched wants to be found); (2) The searched entity has identifiers; (3) The searcher acquires sufficient identifiers.<span class="cn-line">必要条件：双向意愿；被搜索实体具备标识符；搜索者获取足够标识符。</span></li><li><strong>Approach 1 — Searcher&#x27;s Initiative:</strong> <em>Flood/Broadcast</em> (fast for searcher, disturbs environment) vs. <em>Successive Request</em> (gentle on environment, slow/costly for searcher).<span class="cn-line">方式一（搜索者主动）：洪泛广播（搜索快但干扰环境）vs 连续轮询（对环境友好但搜索慢）。</span></li><li><strong>Approach 2 — Searched&#x27;s Initiative:</strong> <em>Periodical Advertisement</em> (high cost for searched &amp; environment) vs. <em>Advertisement Upon Arrival</em> (low cost, requires arrival detection).<span class="cn-line">方式二（被搜索者主动）：周期性广告（被搜索者与环境负担重）vs 新实体到达时通告（开销低但需检测机制）。</span></li><li><strong>Approach 3 — Registration (Middleman Registry, e.g., UDDI):</strong> Searched entities register at a Registry; searchers query the Registry. It minimizes cost and network disturbance, though the Registry itself becomes a critical component that must be available, reliable, and accurate.<span class="cn-line">方式三（注册中心中介，如 UDDI）：服务向注册表发布描述，请求方查询注册表再调用服务。各方开销与干扰最小，但注册表本身必须保证高可用、可靠与准确。</span></li></ul>
+<h3>Example 6.2 <code>[课后作业 Ch06]</code>（简答题）</h3>
+<p><strong>Question:</strong> Why has commercial support for <strong>UDDI</strong> declined, and why has <strong>Orchestration</strong> grown in importance?<span class="cn-line">为什么商业界对 <strong>UDDI</strong> 的支持逐渐撤回？而<strong>服务编排（Orchestration）</strong>为何越来越重要？</span></p>
+<p><strong>Answer &amp; Explanation / 答案与解析：</strong></p>
+<ul><li><strong>Why UDDI declined:</strong> Public UDDI registries were overly complex (low usability), lacked security/trust guarantees when dynamically binding unknown providers, and were often redundant for internal enterprise SOA behind firewalls where service endpoints are already known.<span class="cn-line">UDDI 衰落原因：公共 UDDI 注册表过于复杂（易用性差）、动态绑定陌生服务商存在安全信任隐患，且在企业内网防火墙后通常已知 API 地址，UDDI 显得多余。</span></li><li><strong>Why Orchestration grew:</strong> Modern enterprise systems compose many independent web services/microservices to execute complex business workflows; orchestration provides centralized sequencing, coordination, and error/exception compensation without tightly coupling individual services.<span class="cn-line">编排兴起原因：现代系统需要将大量独立服务组合以完成复杂业务流程；编排提供集中式的调用顺序控制、协调及异常补偿，避免服务间紧耦合。</span></li></ul>
+<hr>
+      <div class="pager">
+        <a href="04%20Chapter%2005%20Availability.html">← 上一章：Ch 05 · 可用性 Availability</a>
+        <a href="06%20Chapter%2007%20Modifiability%20%26%20Pub-Sub.html">下一章：Ch 07 · 可修改性与发布订阅 →</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

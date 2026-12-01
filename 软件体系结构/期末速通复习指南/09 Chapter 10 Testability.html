@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ch 10 · 可测试性 Testability — 软件体系结构期末速通复习指南</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">📚 软件体系结构 · 速通索引</a>
+<div class="part-label">Part I · 软件体系结构导论</div><ul>
+<li><a href="01%20Chapter%2001%20What%20Is%20Software%20Architecture.html">Ch 01 · 什么是软件体系结构？</a>
+</li>
+<li><a href="02%20Chapter%2002%20Why%20Is%20Software%20Architecture%20Important.html">Ch 02 · 为什么软件体系结构重要？</a>
+</li>
+</ul>
+<div class="part-label">Part II · 质量属性（考试最核心）</div><ul>
+<li><a href="03%20Chapter%2004%20Understanding%20Quality%20Attributes.html">Ch 04 · 理解质量属性</a>
+</li>
+<li><a href="04%20Chapter%2005%20Availability.html">Ch 05 · 可用性 Availability</a>
+</li>
+<li><a href="05%20Chapter%2006%20Interoperability.html">Ch 06 · 互操作性 Interoperability</a>
+</li>
+<li><a href="06%20Chapter%2007%20Modifiability%20%26%20Pub-Sub.html">Ch 07 · 可修改性与发布订阅</a>
+</li>
+<li><a href="07%20Chapter%2008%20Performance%20%26%20Scheduling.html">Ch 08 · 性能与任务调度</a>
+</li>
+<li><a href="08%20Chapter%2009%20Security.html">Ch 09 · 安全性 Security</a>
+</li>
+<li><a href="09%20Chapter%2010%20Testability.html" class="active">Ch 10 · 可测试性 Testability</a>
+<ul class="sub-toc">
+<li><a href="#sec-1">10.1 Definition, Controllability &amp; Observability（定义与两大核心能力）</a></li>
+<li><a href="#sec-2">10.2 Testability Tactics Tree（可测试性策略树 — 必考！）</a></li>
+<li><a href="#sec-3">10.3 Chapter 10 Real Examples &amp; Solutions（本章资料真题与解析）</a></li>
+</ul>
+</li>
+<li><a href="10%20Chapter%2011%20Usability.html">Ch 11 · 易用性 Usability</a>
+</li>
+<li><a href="11%20Chapter%2012%20Other%20Quality%20Attributes.html">Ch 12 · 其他质量属性 &amp; ISO 25010</a>
+</li>
+</ul>
+<div class="part-label">Part III · 架构模式、策略与建模分析</div><ul>
+<li><a href="12%20Chapter%2013%20Patterns%20and%20Tactics.html">Ch 13 · 架构模式与策略</a>
+</li>
+<li><a href="13%20Chapter%2014%20Modeling%20and%20Analysis.html">Ch 14 · 质量属性建模与分析</a>
+</li>
+</ul>
+<div class="part-label">Part IV · 生命周期中的软件架构</div><ul>
+<li><a href="14%20Chapter%2015%20Architectures%20in%20Agile%20Projects.html">Ch 15 · 敏捷项目中的架构</a>
+</li>
+<li><a href="15%20Chapter%2016%20Architecture%20and%20Requirements.html">Ch 16 · 架构与需求（ASR / QAW / Utility Tree）</a>
+</li>
+<li><a href="16%20Chapter%2017%20Designing%20an%20Architecture%20%28ADD%29.html">Ch 17 · 设计架构（ADD）</a>
+</li>
+<li><a href="17%20Chapter%2019%20Implementation%20and%20Testing.html">Ch 19 · 架构、实现与测试</a>
+</li>
+<li><a href="18%20Chapter%2021%20Architecture%20Evaluation%20%28ATAM%29.html">Ch 21 · 架构评估（ATAM）</a>
+</li>
+</ul>
+<div class="part-label">Part V · 综合大题实战与考前急救</div><ul>
+<li><a href="19%20%E7%BB%BC%E5%90%88%E5%A4%A7%E9%A2%98%E5%AE%9E%E6%88%98%202025%20mHealth%20%26%20%E6%94%BF%E5%8A%A1%E5%A4%A7%E6%95%B0%E6%8D%AE%E5%B9%B3%E5%8F%B0.html">综合大题实战（2025 mHealth &amp; 政务大数据）</a>
+</li>
+<li><a href="20%20%E8%80%83%E5%89%8D%E6%80%A5%E6%95%91%E9%80%9F%E8%AE%B0%E8%A1%A8%E4%B8%8E%E4%B8%87%E8%83%BD%E5%8F%A5%E5%BC%8F.html">考前急救速记表与万能英文句式</a>
+</li>
+</ul>
+  </aside>
+  <div class="content-wrap">
+    
+<nav class="topbar">
+  <a href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">📖 本指南索引目录</a>
+  <a href="../00%20%E8%AF%BE%E7%A8%8B%E6%A6%82%E8%A7%88.html">课程概览</a>
+  <a href="../%E8%BD%AF%E4%BB%B6%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84%E6%9C%9F%E6%9C%AB%E9%80%9F%E9%80%9A%E5%A4%8D%E4%B9%A0%E6%8C%87%E5%8D%97.html">整本单页版</a>
+  <a href="../../%E8%AF%BE%E7%A8%8B%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html">总资料索引</a>
+  <button class="print-btn" onclick="window.print()">打印 / 导出本页 PDF</button>
+</nav>
+
+    <main>
+      <div style="font-size:0.84rem;color:#64748b;margin-bottom:6px;">Part II · 质量属性（考试最核心） &nbsp;·&nbsp; 重要度 ★★★★</div>
+      <h1 class="chapter-title">Chapter 10 — Testability（可测试性）★★★★</h1>
+<div class="callout"><p><strong>小白通俗理解</strong>：可测试性就是<strong>“如果程序里有 Bug，测试人员多容易把它抓出来”</strong>。想抓住 Bug 必须做到两件事：① <strong>能控能看</strong>（Controllability 可控制性 + Observability 可观察性：给测试留专用接口、用 Mock 模拟数据源、放进沙箱、加断言）；② <strong>别写太乱</strong>（Limit Complexity：降低结构复杂度和不确定性）。本章有一道<strong>绝对必背的经典辨析真题</strong>：<em>高可测试性（暴露错误）与高容错性（隐藏错误）是否水火不容？</em></p></div>
+<h2 id="sec-1">10.1 Definition, Controllability &amp; Observability（定义与两大核心能力）</h2>
+<ul><li><strong>Software testability refers to the ease with which software can be made to demonstrate its faults through (typically execution-based) testing.</strong><span class="cn-line">软件可测试性是指软件通过（通常基于执行的）测试暴露其缺陷的容易程度。</span></li><li><strong>Specifically, testability refers to the probability that a system will fail on its next test execution if a fault is present—we want faults to show up as quickly as possible during testing.</strong><span class="cn-line">具体来说，它指如果存在缺陷，系统在下一次测试执行时暴露失败的概率——我们希望 Bug 在测试期间尽早暴露。</span></li><li><strong>Two essential capabilities for testability:</strong><ol><li><strong>Controllability（可控制性）:</strong> Ability to control each component&#x27;s inputs and manipulate its internal state during testing.（控制输入和内部状态的能力。）</li><li><strong>Observability（可观察性）:</strong> Ability to observe each component&#x27;s outputs and internal state during testing.（观察输出和内部状态的能力。）</li></ol></li><li><strong>Sample Concrete Scenario (教材必背示例):</strong><span class="cn-line"><em>The unit tester completes a code unit during development and performs a test sequence whose results are captured and that gives 85% path coverage within 3 hours of testing.</em></span><span class="cn-line">单元测试员在开发期间完成一个代码单元并执行测试序列，捕获测试结果，并在 3 小时内达到 85% 的路径覆盖率。</span></li></ul>
+<h2 id="sec-2">10.2 Testability Tactics Tree（可测试性策略树 — 必考！）</h2>
+<figure class="image"><a href="../素材/06.07%20Chapter%2010%20Testability%20－%20第十章：可测试性/原图/图片%20008.png" target="_blank" rel="noopener" title="点击查看高清原图"><img src="../素材/06.07%20Chapter%2010%20Testability%20－%20第十章：可测试性/原图/图片%20008.png" alt="Testability Tactics Tree" loading="lazy" decoding="async"></a><figcaption>图 10.1 Testability Tactics Tree（可测试性策略树：控制与观测状态 · 限制复杂度）</figcaption></figure>
+<ol><li><strong>Control and Observe System State（控制与观测系统状态）:</strong><ul><li><strong>Specialized Interfaces（专用接口）:</strong> Provide testing interfaces (e.g., getters/setters, state report methods, reset methods) to control or capture variable values via a test harness or normal execution.（提供专用测试接口以读取、设置或重置内部状态。）</li><li><strong>Record/Playback（录制/回放）:</strong> Capture information crossing an interface and replay it as deterministic input for further testing.（录制跨接口交互数据并回放用于复现测试。）</li><li><strong>Localize State Storage（本地化状态存储）:</strong> Store system state in a single place so tests can easily initialize the system to any arbitrary state.（集中存放状态，便于测试时快速初始化任意状态。）</li><li><strong>Abstract Data Sources（抽象数据源）:</strong> Decouple components from real databases/sensors via interfaces so testers can substitute mock/test data.（通过抽象接口解耦真实数据源，测试时可替换为 Mock 数据。）</li><li><strong>Sandbox（沙箱）:</strong> Isolate an instance of the system from the real world to enable unconstrained experimentation without worrying about undoing real-world consequences.（将测试实例与真实环境隔离，放心实验而无后顾之忧。）</li><li><strong>Executable Assertions（可执行断言）:</strong> Hand-coded assertions placed in code to immediately signal when and where the program enters a faulty state.（在代码中嵌入断言，一旦状态非法立即报警。）</li></ul></li><li><strong>Limit Complexity（限制复杂度）:</strong><ul><li><strong>Limit Structural Complexity（限制结构复杂度）:</strong> Avoid cyclic dependencies, deep inheritance hierarchies, and tight coupling to keep state space small and manageable.（减少循环依赖与紧耦合，缩小状态空间。）</li><li><strong>Limit Non-determinism（限制非确定性）:</strong> Control randomness, timing races, and unconstrained concurrency so test results are reproducible.（减少并发竞态与随机性，保证测试结果可复现。）</li></ul></li></ol>
+<h2 id="sec-3">10.3 Chapter 10 Real Examples &amp; Solutions（本章资料真题与解析）</h2>
+<h3>Example 10.1 <code>[样卷真题 1.5 &amp; 冲刺卷 Q8]</code>（选择题）</h3>
+<p><strong>Question (a):</strong> Having ( ) for testing allows one to control or capture variable values for a component either through a test harness or through normal execution.<span class="cn-line">A. Specialized interfaces | B. Localized state storage | C. Abstract data sources | D. Executable assertions</span><span class="cn-line"><strong>Answer:</strong> <strong>A (Specialized interfaces / 专用接口).</strong></span></p>
+<p><strong>Question (b):</strong> The testability tactic of &quot;( )&quot; refers to isolating an instance of the system from the real world to enable experimentation without worrying about undoing consequences.<span class="cn-line">A. Sandbox | B. Executable Assertions | C. Abstract Data Sources | D. Localized State Storage</span><span class="cn-line"><strong>Answer:</strong> <strong>A (Sandbox / 沙箱).</strong></span></p>
+<h3>Example 10.2 <code>[样卷简答真题 1.11 &amp; 课后作业 Ch10 Q1]</code>（辨析题 — 高频必背！）</h3>
+<p><strong>Question:</strong> A testable system gives up its faults easily, whereas a fault-tolerant system jealously hides its faults. Is it possible to design a system that is <strong>both highly testable and highly fault tolerant</strong>, or are these two goals inherently incompatible? Discuss.<span class="cn-line">可测试性高的系统容易暴露故障，而高容错性系统则极力隐藏故障。是否可能设计出一个<strong>同时具有高可测试性和高容错性</strong>的系统？这两个目标本质上是否不相容？请讨论。</span></p>
+<p><strong>Answer &amp; Explanation / 答案与解析：</strong></p>
+<ul><li><strong>Stance（表明观点）:</strong> <strong>Yes, it is possible</strong> to design a system that achieves both high testability and high fault tolerance; they are not inherently incompatible, though they require deliberate architectural balance.<span class="cn-line">可以兼得：高可测试性与高容错性并非本质上互斥，通过合理的架构设计可以兼顾二者。</span></li><li><strong>Conceptual Analysis（理论剖析）:</strong><ul><li><strong>Testability (Ch 10)</strong> aims to make internal faults easy to trigger, observe, and diagnose (primarily for developers/testers).<span class="cn-line">可测试性旨在让内部故障易于触发、观测和定位（面向开发与测试者）。</span></li><li><strong>Fault Tolerance / Availability (Ch 05)</strong> aims to mask or recover from faults so they do not become externally visible failures (primarily for end users).<span class="cn-line">容错性旨在屏蔽或修复故障，避免其演变为外部用户可见的失效（面向终端用户）。</span></li></ul></li><li><strong>How to Achieve Both（实现方法）:</strong><ol><li><strong>Separate internal visibility from external masking:</strong> Mask failures for end users using redundancy/failover/degradation, while simultaneously exposing internal faults to testers/operators via <strong>specialized interfaces, audit/error logging, monitoring, and executable assertions</strong>.<span class="cn-line">区分内部可见性与外部屏蔽：对终端用户通过冗余/降级隐藏失效，同时通过专用接口、日志、监控和断言将内部故障清晰暴露给测试与运维人员。</span></li><li><strong>Use Sandboxes &amp; Fault Injection during testing:</strong> Isolate components in a sandbox and intentionally inject simulated faults (or temporarily toggle fault-masking switches) to verify both bug detection and recovery mechanisms.<span class="cn-line">测试期使用沙箱与故障注入：在沙箱中主动注入故障，既能暴露潜在缺陷，也能验证容错恢复逻辑是否可靠。</span></li></ol></li></ul>
+<hr>
+      <div class="pager">
+        <a href="08%20Chapter%2009%20Security.html">← 上一章：Ch 09 · 安全性 Security</a>
+        <a href="10%20Chapter%2011%20Usability.html">下一章：Ch 11 · 易用性 Usability →</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

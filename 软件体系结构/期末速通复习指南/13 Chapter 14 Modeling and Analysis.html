@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ch 14 · 质量属性建模与分析 — 软件体系结构期末速通复习指南</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">📚 软件体系结构 · 速通索引</a>
+<div class="part-label">Part I · 软件体系结构导论</div><ul>
+<li><a href="01%20Chapter%2001%20What%20Is%20Software%20Architecture.html">Ch 01 · 什么是软件体系结构？</a>
+</li>
+<li><a href="02%20Chapter%2002%20Why%20Is%20Software%20Architecture%20Important.html">Ch 02 · 为什么软件体系结构重要？</a>
+</li>
+</ul>
+<div class="part-label">Part II · 质量属性（考试最核心）</div><ul>
+<li><a href="03%20Chapter%2004%20Understanding%20Quality%20Attributes.html">Ch 04 · 理解质量属性</a>
+</li>
+<li><a href="04%20Chapter%2005%20Availability.html">Ch 05 · 可用性 Availability</a>
+</li>
+<li><a href="05%20Chapter%2006%20Interoperability.html">Ch 06 · 互操作性 Interoperability</a>
+</li>
+<li><a href="06%20Chapter%2007%20Modifiability%20%26%20Pub-Sub.html">Ch 07 · 可修改性与发布订阅</a>
+</li>
+<li><a href="07%20Chapter%2008%20Performance%20%26%20Scheduling.html">Ch 08 · 性能与任务调度</a>
+</li>
+<li><a href="08%20Chapter%2009%20Security.html">Ch 09 · 安全性 Security</a>
+</li>
+<li><a href="09%20Chapter%2010%20Testability.html">Ch 10 · 可测试性 Testability</a>
+</li>
+<li><a href="10%20Chapter%2011%20Usability.html">Ch 11 · 易用性 Usability</a>
+</li>
+<li><a href="11%20Chapter%2012%20Other%20Quality%20Attributes.html">Ch 12 · 其他质量属性 &amp; ISO 25010</a>
+</li>
+</ul>
+<div class="part-label">Part III · 架构模式、策略与建模分析</div><ul>
+<li><a href="12%20Chapter%2013%20Patterns%20and%20Tactics.html">Ch 13 · 架构模式与策略</a>
+</li>
+<li><a href="13%20Chapter%2014%20Modeling%20and%20Analysis.html" class="active">Ch 14 · 质量属性建模与分析</a>
+<ul class="sub-toc">
+<li><a href="#sec-1">14.1 Methods to Analyze Quality Attributes &amp; Cost/Benefit（分析方法与成本收益）</a></li>
+<li><a href="#sec-2">14.2 Performance Modeling — Queuing Model（性能排队建模）</a></li>
+<li><a href="#sec-3">14.3 Availability Modeling &amp; Experiments/Prototypes（可用性建模与原型实验）</a></li>
+<li><a href="#sec-4">14.4 Chapter 14 Real Examples &amp; Solutions（本章计算与分析例题）</a></li>
+</ul>
+</li>
+</ul>
+<div class="part-label">Part IV · 生命周期中的软件架构</div><ul>
+<li><a href="14%20Chapter%2015%20Architectures%20in%20Agile%20Projects.html">Ch 15 · 敏捷项目中的架构</a>
+</li>
+<li><a href="15%20Chapter%2016%20Architecture%20and%20Requirements.html">Ch 16 · 架构与需求（ASR / QAW / Utility Tree）</a>
+</li>
+<li><a href="16%20Chapter%2017%20Designing%20an%20Architecture%20%28ADD%29.html">Ch 17 · 设计架构（ADD）</a>
+</li>
+<li><a href="17%20Chapter%2019%20Implementation%20and%20Testing.html">Ch 19 · 架构、实现与测试</a>
+</li>
+<li><a href="18%20Chapter%2021%20Architecture%20Evaluation%20%28ATAM%29.html">Ch 21 · 架构评估（ATAM）</a>
+</li>
+</ul>
+<div class="part-label">Part V · 综合大题实战与考前急救</div><ul>
+<li><a href="19%20%E7%BB%BC%E5%90%88%E5%A4%A7%E9%A2%98%E5%AE%9E%E6%88%98%202025%20mHealth%20%26%20%E6%94%BF%E5%8A%A1%E5%A4%A7%E6%95%B0%E6%8D%AE%E5%B9%B3%E5%8F%B0.html">综合大题实战（2025 mHealth &amp; 政务大数据）</a>
+</li>
+<li><a href="20%20%E8%80%83%E5%89%8D%E6%80%A5%E6%95%91%E9%80%9F%E8%AE%B0%E8%A1%A8%E4%B8%8E%E4%B8%87%E8%83%BD%E5%8F%A5%E5%BC%8F.html">考前急救速记表与万能英文句式</a>
+</li>
+</ul>
+  </aside>
+  <div class="content-wrap">
+    
+<nav class="topbar">
+  <a href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">📖 本指南索引目录</a>
+  <a href="../00%20%E8%AF%BE%E7%A8%8B%E6%A6%82%E8%A7%88.html">课程概览</a>
+  <a href="../%E8%BD%AF%E4%BB%B6%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84%E6%9C%9F%E6%9C%AB%E9%80%9F%E9%80%9A%E5%A4%8D%E4%B9%A0%E6%8C%87%E5%8D%97.html">整本单页版</a>
+  <a href="../../%E8%AF%BE%E7%A8%8B%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html">总资料索引</a>
+  <button class="print-btn" onclick="window.print()">打印 / 导出本页 PDF</button>
+</nav>
+
+    <main>
+      <div style="font-size:0.84rem;color:#64748b;margin-bottom:6px;">Part III · 架构模式、策略与建模分析 &nbsp;·&nbsp; 重要度 ★★★★</div>
+      <h1 class="chapter-title">Chapter 14 — Quality Attribute Modeling and Analysis（质量属性建模与分析）★★★★</h1>
+<div class="callout"><p><strong>小白通俗理解</strong>：在系统还没完全写出来之前，怎么科学地预测它到底快不快、稳不稳？第 14 章讲了 5 种方法：<strong>解析数学模型（Analytic Model，如排队论和 MTBF 公式）、测量（Measurement）、思想实验（Thought Experiment）、仿真（Simulation）和原型（Prototype）</strong>。核心必考内容是：<strong>性能排队建模的 7 个参数 + MVC 排队图</strong>，以及 <strong>可用率公式 <span class="math-inline">A = \frac{MTBF}{MTBF+MTTR}</span> 与串/并联计算</strong>。</p></div>
+<h2 id="sec-1">14.1 Methods to Analyze Quality Attributes &amp; Cost/Benefit（分析方法与成本收益）</h2>
+<ul><li><strong>Five ways to analyze quality attributes:</strong> ① Analytic Models（解析模型 — 支持定量计算，最成熟的是性能与可用性）; ② Experiments &amp; Measurement（实验与度量）; ③ Thought Experiments（思想实验）; ④ Simulations（仿真）; ⑤ Prototypes（原型）.</li><li><strong>Analysis is always a cost/benefit activity:</strong><ul><li><em>Cost:</em> Effort to determine parameters and build/execute models or tools.（建模、确定参数与运行的成本。）</li><li><em>Benefit:</em> Accuracy of prediction × Importance of the analyzed quality.（预测精度 × 关注质量的重要性。）</li><li>Worthwhile when latency/availability is <strong>critical and uncertain</strong>; <strong>NOT worthwhile</strong> when capacity is obviously abundant.（当指标关键且不确定时值得建模；当资源明显绰绰有余时不值得费力建模。）</li></ul></li></ul>
+<h2 id="sec-2">14.2 Performance Modeling — Queuing Model（性能排队建模）</h2>
+<ul><li><strong>Seven key parameters required for quantitative performance queuing models:</strong><span class="cn-line">定量性能分析所需的 7 个核心参数：</span><ol><li><strong>Arrival rate of events</strong>（事件到达率 <span class="math-inline">λ</span>）</li><li><strong>Chosen queuing discipline</strong>（排队规则，如 FIFO、优先级队列）</li><li><strong>Chosen scheduling algorithm</strong>（调度算法）</li><li><strong>Network topology</strong>（网络拓扑）</li><li><strong>Network bandwidth</strong>（网络带宽）</li><li><strong>Routing algorithm chosen</strong>（路由算法）</li><li><strong>Service time for events</strong>（事件服务时间）</li></ol></li></ul>
+<figure class="image"><a href="../素材/07%20SA%20讲义（三）%20Chapter%2013%20~%2014/原图/图片%20045.png" target="_blank" rel="noopener" title="点击查看高清原图"><img src="../素材/07%20SA%20讲义（三）%20Chapter%2013%20~%2014/原图/图片%20045.png" alt="Queuing Model for MVC" loading="lazy" decoding="async"></a><figcaption>图 14.1 Queuing Model for MVC（MVC 架构排队网络性能分析模型）</figcaption></figure>
+<ul><li><strong>Key Performance Formulas（基础性能计算）:</strong><ul><li><strong>Throughput（吞吐量）:</strong> <span class="math-inline">Throughput = \frac{Completed Requests}{Total Time}</span></li><li><strong>Sequential End-to-End Latency（串行端到端延迟）:</strong> <span class="math-inline">T<sub>total</sub> = ∑ (T<sub>processing</sub> + T<sub>waiting</sub> + T<sub>network</sub>)</span></li><li><strong>System Max Throughput（木桶瓶颈）:</strong> Determined by the component with the <strong>lowest</strong> processing capacity along the critical path.</li></ul></li></ul>
+<h2 id="sec-3">14.3 Availability Modeling &amp; Experiments/Prototypes（可用性建模与原型实验）</h2>
+<ul><li><strong>Availability Formula（可用率核心公式 — 必背！）:</strong><div class="math-block">A = \frac{MTBF}{MTBF + MTTR}  &nbsp;&nbsp;(或  \frac{MTTF}{MTTF + MTTR} )</div><ul><li><strong>MTBF (Mean Time Between Failures) / MTTF:</strong> Average operational time between/before failures.（平均故障间隔时间 / 平均失效前时间。）</li><li><strong>MTTR (Mean Time To Repair):</strong> Average time to repair and restore service.（平均故障修复时间。<strong>缩短 MTTR 是 Active/Passive Redundancy 提升可用率的关键！</strong>）</li></ul></li></ul>
+<figure class="image"><a href="../素材/07%20SA%20讲义（三）%20Chapter%2013%20~%2014/原图/图片%20049.png" target="_blank" rel="noopener" title="点击查看高清原图"><img src="../素材/07%20SA%20讲义（三）%20Chapter%2013%20~%2014/原图/图片%20049.png" alt="Availability Modeling MTBF MTTR" loading="lazy" decoding="async"></a><figcaption>图 14.2 Availability Modeling（MTBF 与 MTTR 公式及 Broker 冗余策略）</figcaption></figure>
+<ul><li><strong>Series &amp; Parallel System Availability（串联与理想并联可用率公式）:</strong><ul><li><strong>Series（串联 — 任一挂则系统挂）:</strong> <span class="math-inline">A<sub>series</sub> = A<sub>1</sub> × A<sub>2</sub> × … × A<sub>n</sub></span></li><li><strong>Parallel Redundant（理想并联 — 全挂系统才挂）:</strong> <span class="math-inline">A<sub>parallel</sub> = 1 - (1 - A<sub>1</sub>)(1 - A<sub>2</sub>)…(1 - A<sub>n</sub>)</span></li></ul></li><li><strong>Experiments &amp; Prototypes（实验与原型）:</strong><ul><li><strong>Request generators</strong> create synthetic loads to test scalability/performance.（请求生成器产生合成负载测性能。）</li><li><strong>Monitors</strong> perform non-intrusive resource usage detection.（监控器无侵入式采集资源占用。）</li><li><strong>Fault injection tools</strong> induce artificial faults to observe failure recovery.（故障注入工具人为制造故障验证容错。）</li><li>Prototype only the most important/risky decisions, and reuse prototype code where possible.（仅针对最关键决策做原型，尽量复用。）</li></ul></li></ul>
+<figure class="image"><a href="../素材/07%20SA%20讲义（三）%20Chapter%2013%20~%2014/原图/图片%20052.png" target="_blank" rel="noopener" title="点击查看高清原图"><img src="../素材/07%20SA%20讲义（三）%20Chapter%2013%20~%2014/原图/图片%20052.png" alt="Experiments and Prototypes" loading="lazy" decoding="async"></a><figcaption>图 14.3 Experiments and Prototypes（合成负载、监控、故障注入与原型验证）</figcaption></figure>
+<h2 id="sec-4">14.4 Chapter 14 Real Examples &amp; Solutions（本章计算与分析例题）</h2>
+<h3>Example 14.1 <code>[综合计算例题]</code>（可用率与性能计算）</h3>
+<p><strong>Question (a):</strong> A broker has an MTBF of 990 hours and an MTTR of 10 hours. (i) What is its single-node availability? (ii) If two independent identical brokers run in parallel with perfect failover, what is the system availability?<span class="cn-line">一个 Broker 的平均故障间隔时间为 990 小时，平均修复时间为 10 小时。（i）单节点可用率是多少？（ii）若两台独立相同的 Broker 并联冗余且切换完美，系统可用率是多少？</span><span class="cn-line"><strong>Answer:</strong></span></p>
+<ul><li>(i) <span class="math-inline">A = <span class="frac"><span class="num">990</span><span class="den">990 + 10</span></span> = 0.99 = 99\%</span></li><li>(ii) <span class="math-inline">A<sub>parallel</sub> = 1 - (1 - 0.99)<sup>2</sup> = 1 - 0.0001 = 99.99\%</span></li></ul>
+<p><strong>Question (b):</strong> A request passes sequentially through a Gateway (20 ms), Business Service (80 ms), and Database (50 ms) with 30 ms total network delay and no extra queuing. What is the end-to-end latency? If their max capacities are 5000, 2000, and 1000 req/s respectively, what is the system&#x27;s max throughput?<span class="cn-line">一个请求串行经过网关（20 ms）、业务服务（80 ms）、数据库（50 ms），总网络延迟 30 ms 且无额外排队，求端到端延迟。若三者最大处理能力分别为 5000、2000、1000 req/s，系统最大吞吐量是多少？</span><span class="cn-line"><strong>Answer:</strong></span></p>
+<ul><li>End-to-end latency = <span class="math-inline">20 + 80 + 50 + 30 = 180 ms</span>.</li><li>Max throughput = <span class="math-inline">min(5000, 2000, 1000) = 1000 req/s</span> (the <strong>Database</strong> is the bottleneck).</li></ul>
+<hr>
+      <div class="pager">
+        <a href="12%20Chapter%2013%20Patterns%20and%20Tactics.html">← 上一章：Ch 13 · 架构模式与策略</a>
+        <a href="14%20Chapter%2015%20Architectures%20in%20Agile%20Projects.html">下一章：Ch 15 · 敏捷项目中的架构 →</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ch 07 · 可修改性与发布订阅 — 软件体系结构期末速通复习指南</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">📚 软件体系结构 · 速通索引</a>
+<div class="part-label">Part I · 软件体系结构导论</div><ul>
+<li><a href="01%20Chapter%2001%20What%20Is%20Software%20Architecture.html">Ch 01 · 什么是软件体系结构？</a>
+</li>
+<li><a href="02%20Chapter%2002%20Why%20Is%20Software%20Architecture%20Important.html">Ch 02 · 为什么软件体系结构重要？</a>
+</li>
+</ul>
+<div class="part-label">Part II · 质量属性（考试最核心）</div><ul>
+<li><a href="03%20Chapter%2004%20Understanding%20Quality%20Attributes.html">Ch 04 · 理解质量属性</a>
+</li>
+<li><a href="04%20Chapter%2005%20Availability.html">Ch 05 · 可用性 Availability</a>
+</li>
+<li><a href="05%20Chapter%2006%20Interoperability.html">Ch 06 · 互操作性 Interoperability</a>
+</li>
+<li><a href="06%20Chapter%2007%20Modifiability%20%26%20Pub-Sub.html" class="active">Ch 07 · 可修改性与发布订阅</a>
+<ul class="sub-toc">
+<li><a href="#sec-1">7.1 Definition &amp; Four Planning Questions（定义与四个规划问题）</a></li>
+<li><a href="#sec-2">7.2 Modifiability General &amp; Sample Concrete Scenario（通用场景与示例）</a></li>
+<li><a href="#sec-3">7.3 Modifiability Tactics Tree（可修改性策略树 — 老师标红“必考！”）</a></li>
+<li><a href="#sec-4">7.4 Deep Dive: Publish/Subscribe System（发布/订阅系统专题 — 2024/2025 必考！）</a></li>
+<li><a href="#sec-5">7.5 Chapter 07 Real Examples &amp; Solutions（本章资料真题与解析）</a></li>
+</ul>
+</li>
+<li><a href="07%20Chapter%2008%20Performance%20%26%20Scheduling.html">Ch 08 · 性能与任务调度</a>
+</li>
+<li><a href="08%20Chapter%2009%20Security.html">Ch 09 · 安全性 Security</a>
+</li>
+<li><a href="09%20Chapter%2010%20Testability.html">Ch 10 · 可测试性 Testability</a>
+</li>
+<li><a href="10%20Chapter%2011%20Usability.html">Ch 11 · 易用性 Usability</a>
+</li>
+<li><a href="11%20Chapter%2012%20Other%20Quality%20Attributes.html">Ch 12 · 其他质量属性 &amp; ISO 25010</a>
+</li>
+</ul>
+<div class="part-label">Part III · 架构模式、策略与建模分析</div><ul>
+<li><a href="12%20Chapter%2013%20Patterns%20and%20Tactics.html">Ch 13 · 架构模式与策略</a>
+</li>
+<li><a href="13%20Chapter%2014%20Modeling%20and%20Analysis.html">Ch 14 · 质量属性建模与分析</a>
+</li>
+</ul>
+<div class="part-label">Part IV · 生命周期中的软件架构</div><ul>
+<li><a href="14%20Chapter%2015%20Architectures%20in%20Agile%20Projects.html">Ch 15 · 敏捷项目中的架构</a>
+</li>
+<li><a href="15%20Chapter%2016%20Architecture%20and%20Requirements.html">Ch 16 · 架构与需求（ASR / QAW / Utility Tree）</a>
+</li>
+<li><a href="16%20Chapter%2017%20Designing%20an%20Architecture%20%28ADD%29.html">Ch 17 · 设计架构（ADD）</a>
+</li>
+<li><a href="17%20Chapter%2019%20Implementation%20and%20Testing.html">Ch 19 · 架构、实现与测试</a>
+</li>
+<li><a href="18%20Chapter%2021%20Architecture%20Evaluation%20%28ATAM%29.html">Ch 21 · 架构评估（ATAM）</a>
+</li>
+</ul>
+<div class="part-label">Part V · 综合大题实战与考前急救</div><ul>
+<li><a href="19%20%E7%BB%BC%E5%90%88%E5%A4%A7%E9%A2%98%E5%AE%9E%E6%88%98%202025%20mHealth%20%26%20%E6%94%BF%E5%8A%A1%E5%A4%A7%E6%95%B0%E6%8D%AE%E5%B9%B3%E5%8F%B0.html">综合大题实战（2025 mHealth &amp; 政务大数据）</a>
+</li>
+<li><a href="20%20%E8%80%83%E5%89%8D%E6%80%A5%E6%95%91%E9%80%9F%E8%AE%B0%E8%A1%A8%E4%B8%8E%E4%B8%87%E8%83%BD%E5%8F%A5%E5%BC%8F.html">考前急救速记表与万能英文句式</a>
+</li>
+</ul>
+  </aside>
+  <div class="content-wrap">
+    
+<nav class="topbar">
+  <a href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">📖 本指南索引目录</a>
+  <a href="../00%20%E8%AF%BE%E7%A8%8B%E6%A6%82%E8%A7%88.html">课程概览</a>
+  <a href="../%E8%BD%AF%E4%BB%B6%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84%E6%9C%9F%E6%9C%AB%E9%80%9F%E9%80%9A%E5%A4%8D%E4%B9%A0%E6%8C%87%E5%8D%97.html">整本单页版</a>
+  <a href="../../%E8%AF%BE%E7%A8%8B%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html">总资料索引</a>
+  <button class="print-btn" onclick="window.print()">打印 / 导出本页 PDF</button>
+</nav>
+
+    <main>
+      <div style="font-size:0.84rem;color:#64748b;margin-bottom:6px;">Part II · 质量属性（考试最核心） &nbsp;·&nbsp; 重要度 ★★★★★</div>
+      <h1 class="chapter-title">Chapter 07 — Modifiability &amp; Publish/Subscribe（可修改性与发布订阅）★★★★★</h1>
+<div class="callout"><p><strong>小白通俗理解</strong>：可修改性关注<strong>“改代码/加功能要花多少时间和风险”</strong>。策略树口诀：<strong>分而治之（Split Module）、高内聚（Increase Cohesion）、低耦合（Reduce Coupling：封装、中介、限依赖、重构、抽象公共服务）、延迟绑定（Defer Binding：把配置推迟到运行时）</strong>。本章还专门深入讲了<strong>发布/订阅（Pub/Sub）系统</strong>——它是解耦神器，2024 和 2025 连续考到大题！</p></div>
+<h2 id="sec-1">7.1 Definition &amp; Four Planning Questions（定义与四个规划问题）</h2>
+<ul><li><strong>Modifiability is about change, and our interest in it is in the cost and risk of making changes.</strong><span class="cn-line">可修改性关注变更，我们关心的是实施变更所需的成本和风险。</span></li><li><strong>Four questions an architect must consider when planning for modifiability:</strong><span class="cn-line">架构师规划可修改性必须考虑的 4 个问题：</span><ol><li><strong>What can change?</strong> ① Functions of the system（功能）; ② Platforms — hardware, OS, middleware（平台）; ③ Environment — interoperating systems, communication protocols（运行环境）; ④ Capacity — number of users or simultaneous operations（容量）.</li><li><strong>What is the likelihood of the change?</strong>（变更发生的可能性有多大？）</li><li><strong>When is the change made and who makes it?</strong><ul><li><em>When:</em> Implementation (modifying source code), Build (choosing libraries), or Execution (parameter settings, plug-ins).（何时：编码时、构建时或运行时。）</li><li><em>Who:</em> Developer, End User, or System Administrator.（由谁：开发者、终端用户或系统管理员。）</li></ul></li><li><strong>What is the cost of the change? (2 types of cost)</strong><ul><li>Cost of introducing mechanisms to make the system more modifiable;（引入可修改性机制的前期成本；）</li><li>Cost of making the modification using those mechanisms.（使用该机制实施单次修改的成本。）</li></ul></li></ol></li></ul>
+<h2 id="sec-2">7.2 Modifiability General &amp; Sample Concrete Scenario（通用场景与示例）</h2>
+<ul><li><strong>Sample Concrete Scenario (教材必背示例):</strong><span class="cn-line"><em>The developer wishes to change the user interface by modifying the code at design time. The modifications are made with no side effects within three hours.</em></span><span class="cn-line">开发者希望在设计时通过修改代码来更改用户界面。修改在三小时内完成且无副作用。</span><ul><li><strong>Source:</strong> Developer（开发者） | <strong>Stimulus:</strong> Wishes to change UI（希望修改 UI） | <strong>Artifact:</strong> Code（代码） | <strong>Environment:</strong> Design time（设计时） | <strong>Response:</strong> Change made（完成修改） | <strong>Response Measure:</strong> No side effects within 3 hours（3 小时内无副作用）。</li></ul></li></ul>
+<h2 id="sec-3">7.3 Modifiability Tactics Tree（可修改性策略树 — 老师标红“必考！”）</h2>
+<figure class="image"><a href="../素材/06.04%20Chapter%2007%20Modifiability%20－%20第七章：可修改性/原图/图片%20005.png" target="_blank" rel="noopener" title="点击查看高清原图"><img src="../素材/06.04%20Chapter%2007%20Modifiability%20－%20第七章：可修改性/原图/图片%20005.png" alt="Modifiability Tactics Tree" loading="lazy" decoding="async"></a><figcaption>图 7.1 Modifiability Tactics Tree（可修改性策略树：分解细化 · 高内聚 · 降耦合 · 延迟绑定）</figcaption></figure>
+<ol><li><strong>Reduce Size of a Module（减小模块规模）— Split Module（拆分模块）:</strong><span class="cn-line">Refining a large module with too many capabilities into several smaller modules reduces the average cost and scope of future changes.</span><span class="cn-line">将包含过多功能的大模块拆分为多个小模块，降低未来修改的平均成本和波及范围。</span></li><li><strong>Increase Cohesion（提高内聚）— Increase Semantic Coherence（提高语义连贯性）:</strong><span class="cn-line">If responsibilities A and B in a module do not serve the same purpose, separate them into different modules (either create a new module or move one responsibility to an existing cohesive module).</span><span class="cn-line">如果同一模块中的职责 A 和 B 不服务于同一目的，应将它们拆到不同模块中。</span></li><li><strong>Reduce Coupling（降低耦合 — 高耦合是可修改性的头号敌人！）:</strong><span class="cn-line"><em>Coupling</em> is measured by responsibility overlap—the probability that a modification to one module propagates to another (<strong>Ripple Effect / 涟漪效应</strong>).</span><span class="cn-line">耦合由职责重叠度衡量，即修改一个模块波及到另一个模块的概率（涟漪效应）。</span><ul><li><strong>Encapsulate（封装）:</strong> Introduces an explicit interface (API) to hide implementation details behind a stable boundary.<span class="cn-line">引入显式接口（API），将内部实现细节隐藏在稳定接口之后。</span></li><li><strong>Use an Intermediary（使用中介）:</strong> Inserts an intermediary (e.g., proxy, broker, publish/subscribe bus, adapter) to break direct dependencies between A and B.<span class="cn-line">在 A 和 B 之间插入中介以打破直接依赖。</span></li><li><strong>Restrict Dependencies（限制依赖）:</strong> Limits which modules a given module can see or interact with (e.g., strict layering where a layer only sees the layer below it).<span class="cn-line">通过限制可见性与权限，约束某模块允许依赖的对象（如分层架构只允许单向依赖下层）。</span></li><li><strong>Refactor（重构）:</strong> Reorganizes internal code structure without changing external behavior to eliminate duplicate or tangled dependencies.<span class="cn-line">在不改变外部行为的前提下重组代码，消除重复与混乱依赖。</span></li><li><strong>Abstract Common Services（抽象公共服务）:</strong> When two modules provide similar services, extract them once into a shared, more general service. <em>(Watch out for the cohesion tradeoff — see Example 7.2!)</em><span class="cn-line">当多个模块提供相似服务时，将其抽取为统一的公共抽象服务。（注意内聚性权衡，见例题 7.2！）</span></li></ul></li><li><strong>Defer Binding（延迟绑定）:</strong><span class="cn-line">Postpones binding decisions to build time, startup time, or <strong>runtime</strong> (e.g., config files, plug-ins, dynamic registration, polymorphism) so changes can be made without editing or recompiling source code.</span><span class="cn-line">将决策绑定推迟到构建、启动或运行时（如配置文件、插件、动态注册），从而无需改代码或重新编译即可完成变更。</span></li></ol>
+<h2 id="sec-4">7.4 Deep Dive: Publish/Subscribe System（发布/订阅系统专题 — 2024/2025 必考！）</h2>
+<ul><li><strong>Motivation:</strong> Traditional Client/Server (RPC) is synchronous and tightly coupled, which is restrictive in distributed, WAN, or mobile environments where nodes/links frequently fail.<span class="cn-line">动机：传统 C/S 模式同步且紧耦合，在分布式、广域网或移动环境下受限严重。</span></li><li><strong>Definition:</strong> A Publish/Subscribe system is an asynchronous, anonymous, and loosely coupled event communication paradigm that <strong>decouples communication entities in three dimensions:</strong><span class="cn-line">发布/订阅是一种异步、匿名、松耦合的事件通信范式，在<strong>三个维度实现解耦</strong>：</span><ol><li><strong>Space decoupling（空间解耦）:</strong> Publishers and subscribers do not need to know each other&#x27;s identity, location, or even existence.（互不知晓对方身份、位置甚至存在。）</li><li><strong>Time decoupling（时间解耦）:</strong> Publishers and subscribers do not need to be actively participating at the same time.（无需同时在线。）</li><li><strong>Synchronization decoupling（同步解耦）:</strong> Publishers are not blocked while producing events, and subscribers can receive events asynchronously via callbacks.（发送与接收均非阻塞。）</li></ol></li></ul>
+<figure class="image"><a href="../素材/06.04%20Chapter%2007%20Modifiability%20－%20第七章：可修改性/原图/图片%20012.png" target="_blank" rel="noopener" title="点击查看高清原图"><img src="../素材/06.04%20Chapter%2007%20Modifiability%20－%20第七章：可修改性/原图/图片%20012.png" alt="Publish-Subscribe Basic Model" loading="lazy" decoding="async"></a><figcaption>图 7.2 Publish-Subscribe Basic Model Overview（发布者 — 通知服务中介 — 订阅者）</figcaption></figure>
+<ul><li><strong>Key Components &amp; Architectures:</strong><ul><li><strong>Components:</strong> Publishers（发布者）, Subscribers（订阅者）, P/S Service / Broker（事件过滤与路由中介）.</li><li><strong>Architectures:</strong> <strong>Centralized Broker mode</strong>（集中式 Broker / Broker 覆盖网，如 JMS, CORBA）vs. <strong>P2P Model</strong>（去中心化对等发布订阅）.</li></ul></li><li><strong>Key Functions of P/S Middleware:</strong><ul><li><strong>Event Filtering（事件过滤）:</strong> Selecting interested subscribers.<ul><li><em>Topic-based (channel/group-based):</em> Events are published to named channels; subscribers receive ALL events in that channel (simple, fast, less precise).（基于主题/频道：简单高效但粒度较粗。）</li><li><em>Content-based:</em> Subscribers specify predicates on event attributes; higher matching complexity, <strong>but higher precision and easier routing</strong>.（基于内容：匹配复杂度更高，但精确度更高。）</li></ul></li><li><strong>Event Routing（事件路由）:</strong> Delivering published events to all matched subscribers.</li></ul></li><li><strong>Advantages &amp; Disadvantages of Pub/Sub:</strong><ul><li><strong>Advantages:</strong> Loose coupling &amp; modifiability (easy to add/remove subscribers without changing publishers), <strong>Robustness</strong> (failure of one publisher/subscriber does not crash the system), <strong>Scalability</strong>, <strong>Adaptability</strong> (great for mobile/distributed/IoT systems).</li><li><strong>Disadvantages:</strong> <strong>Reliability</strong> (no strong guarantee that broker delivers every event unless extra mechanisms are added), <strong>Broker bottleneck / Single point of failure</strong> under overload (mitigate via load balancing &amp; redundancy), <strong>Testability / Debugging difficulty</strong> due to asynchronous non-determinism, and <strong>Event ordering / Latency</strong>.</li></ul></li></ul>
+<h2 id="sec-5">7.5 Chapter 07 Real Examples &amp; Solutions（本章资料真题与解析）</h2>
+<h3>Example 7.1 <code>[课后复习题 Ch15 Q2 &amp; 样板冲刺卷 Q3]</code>（选择题）</h3>
+<p><strong>Question:</strong> Which of the following statements is <strong>NOT true</strong> about modifiability?<span class="cn-line">关于可修改性，以下哪项表述是<strong>不正确</strong>的？</span></p>
+<ul><li>A. Using an intermediary can help improve modifiability.（使用中介有助于提高可修改性。）</li><li>B. The change can be made during implementation or execution.（变更可以在实现阶段或运行阶段发生。）</li><li>C. Making modules bigger can help increase modifiability.（把模块做得更大有助于提高可修改性。）</li><li>D. Publish/Subscribe tactic is used for improving modifiability.（发布/订阅策略可用于提高可修改性。）</li></ul>
+<p><strong>Answer &amp; Explanation / 答案与解析：</strong> <strong>C.</strong><span class="cn-line">To improve modifiability, we <strong>Reduce Size of a Module (Split Module)</strong> rather than making modules bigger; larger modules increase complexity and modification cost.</span><span class="cn-line">提高可修改性应当<strong>拆分模块（减小模块规模）</strong>，模块越大修改成本和风险反而越高。</span></p>
+<h3>Example 7.2 <code>[2024 期末简答真题 &amp; 开放讨论]</code>（辨析题 — 必背！）</h3>
+<p><strong>Question:</strong> &quot;The <strong>Abstract Common Services</strong> tactic is intended to reduce coupling, but it might also reduce cohesion.&quot; Discuss this statement.<span class="cn-line">“<strong>抽象公共服务</strong>策略旨在降低耦合，但也可能降低内聚性。”请讨论这一观点。</span></p>
+<p><strong>Answer &amp; Explanation / 答案与解析：</strong></p>
+<ul><li><strong>How it reduces coupling:</strong> Extracting duplicated functionality (e.g., logging, authentication, data access) into a shared service behind an abstract interface removes direct dependencies and duplicated code across modules, allowing modules to evolve independently.<span class="cn-line">如何降低耦合：将日志、认证等重复功能抽到抽象接口后的公共服务中，消除了模块间的直接依赖与重复代码，使模块能独立演化。</span></li><li><strong>How it may reduce cohesion:</strong> If architects over-generalize and pack unrelated or loosely related responsibilities into one &quot;catch-all&quot; common service (or force domain modules to coordinate with many generic services), the semantic coherence of that service is diluted, lowering its cohesion and making it harder to understand and maintain.<span class="cn-line">为何可能降低内聚：如果过度泛化，把毫不相关的职责塞进同一个“大杂烩”公共模块中，会稀释该模块的语义连贯性，反而降低内聚并增加维护难度。</span></li><li><strong>Balance / Recommendation:</strong> Only abstract responsibilities that are truly logically related and serve a common purpose, keeping common services focused so both <strong>low coupling</strong> and <strong>high cohesion</strong> are preserved.<span class="cn-line">权衡建议：仅将逻辑上真正相关的职责抽象为公共服务，避免过度泛化，从而在降耦合的同时保持高内聚。</span></li></ul>
+<h3>Example 7.3 <code>[2025 期末真题综合题 Q2]</code>（综合分析题 — 10 分）</h3>
+<p><strong>Question:</strong> An e-commerce system based on a microservices architecture uses a <strong>Publish-Subscribe</strong> event bus connecting three services: <code>cart</code>, <code>shipping</code>, and <code>email</code>.<span class="cn-line">一个基于微服务架构的电商系统使用<strong>发布-订阅</strong>事件总线连接三个服务：<code>cart</code>（购物车）、<code>shipping</code>（物流）和 <code>email</code>（邮件）。</span></p>
+<ul><li>(1) <code>[3&#x27;]</code> Which architectural tactic is used in this diagram?（该架构图使用了什么策略？）</li><li>(2) <code>[3&#x27;]</code> Which quality attribute does this tactic primarily target?（该策略主要针对什么质量属性？）</li><li>(3) <code>[4&#x27;]</code> Which other quality attribute(s) may this architecture struggle with? Explain why.（该架构可能在其他哪些质量属性上遇到挑战？请解释原因。）</li></ul>
+<p><strong>Answer &amp; Explanation / 答案与解析：</strong></p>
+<ul><li><strong>(1) Tactic:</strong> <strong>Use an Intermediary</strong> (realized via a Publish-Subscribe event broker/message bus) and <strong>Defer Binding</strong> (runtime subscription).<span class="cn-line">策略：<strong>使用中介（Use an Intermediary）</strong>（通过发布/订阅消息总线实现）及<strong>延迟绑定（Defer Binding）</strong>。</span></li><li><strong>(2) Target Quality Attribute:</strong> <strong>Modifiability</strong> (by reducing coupling in space, time, and synchronization—e.g., adding a new <code>loyalty-points</code> service only requires subscribing to the event without modifying <code>cart</code>).<span class="cn-line">目标质量属性：<strong>可修改性（Modifiability）</strong>（通过空间、时间、同步解耦降低耦合，例如新增积分服务只需订阅事件而无需修改购物车代码）。</span></li><li><strong>(3) Quality Attributes it may struggle with (答出 2–3 点更稳):</strong><ol><li><strong>Performance / Latency:</strong> The broker intermediary adds extra network hops, serialization, and queuing overhead, and can become a performance bottleneck under heavy traffic.<span class="cn-line"><strong>性能/延迟</strong>：消息中介引入了额外转发、序列化和排队开销，高并发下可能成为瓶颈。</span></li><li><strong>Availability / Reliability:</strong> The central event broker can become a <strong>single point of failure</strong>, and Pub/Sub provides no built-in strong delivery guarantee unless persistence/acknowledgment is added.<span class="cn-line"><strong>可用性/可靠性</strong>：中心 Broker 存在单点故障风险，且默认不保证消息必达。</span></li><li><strong>Testability:</strong> Asynchronous, anonymous event flows introduce non-determinism and make end-to-end debugging and event-ordering verification harder.<span class="cn-line"><strong>可测试性</strong>：异步匿名交互引入非确定性，增加了全链路调试与测试难度。</span></li></ol></li></ul>
+<hr>
+      <div class="pager">
+        <a href="05%20Chapter%2006%20Interoperability.html">← 上一章：Ch 06 · 互操作性 Interoperability</a>
+        <a href="07%20Chapter%2008%20Performance%20%26%20Scheduling.html">下一章：Ch 08 · 性能与任务调度 →</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

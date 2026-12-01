@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ch 08 · 性能与任务调度 — 软件体系结构期末速通复习指南</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">📚 软件体系结构 · 速通索引</a>
+<div class="part-label">Part I · 软件体系结构导论</div><ul>
+<li><a href="01%20Chapter%2001%20What%20Is%20Software%20Architecture.html">Ch 01 · 什么是软件体系结构？</a>
+</li>
+<li><a href="02%20Chapter%2002%20Why%20Is%20Software%20Architecture%20Important.html">Ch 02 · 为什么软件体系结构重要？</a>
+</li>
+</ul>
+<div class="part-label">Part II · 质量属性（考试最核心）</div><ul>
+<li><a href="03%20Chapter%2004%20Understanding%20Quality%20Attributes.html">Ch 04 · 理解质量属性</a>
+</li>
+<li><a href="04%20Chapter%2005%20Availability.html">Ch 05 · 可用性 Availability</a>
+</li>
+<li><a href="05%20Chapter%2006%20Interoperability.html">Ch 06 · 互操作性 Interoperability</a>
+</li>
+<li><a href="06%20Chapter%2007%20Modifiability%20%26%20Pub-Sub.html">Ch 07 · 可修改性与发布订阅</a>
+</li>
+<li><a href="07%20Chapter%2008%20Performance%20%26%20Scheduling.html" class="active">Ch 08 · 性能与任务调度</a>
+<ul class="sub-toc">
+<li><a href="#sec-1">8.1 Definition, General Scenario &amp; Performance Modeling（定义、场景与性能建模）</a></li>
+<li><a href="#sec-2">8.2 Performance Tactics Tree（性能策略树 — 必考！）</a></li>
+<li><a href="#sec-3">8.3 Task Scheduling &amp; List Scheduling Method (HEFT)（任务调度与列表调度法 — 本课特有重点！）</a></li>
+<li><a href="#sec-4">8.4 Chapter 08 Real Examples &amp; Solutions（本章资料真题与解析）</a></li>
+</ul>
+</li>
+<li><a href="08%20Chapter%2009%20Security.html">Ch 09 · 安全性 Security</a>
+</li>
+<li><a href="09%20Chapter%2010%20Testability.html">Ch 10 · 可测试性 Testability</a>
+</li>
+<li><a href="10%20Chapter%2011%20Usability.html">Ch 11 · 易用性 Usability</a>
+</li>
+<li><a href="11%20Chapter%2012%20Other%20Quality%20Attributes.html">Ch 12 · 其他质量属性 &amp; ISO 25010</a>
+</li>
+</ul>
+<div class="part-label">Part III · 架构模式、策略与建模分析</div><ul>
+<li><a href="12%20Chapter%2013%20Patterns%20and%20Tactics.html">Ch 13 · 架构模式与策略</a>
+</li>
+<li><a href="13%20Chapter%2014%20Modeling%20and%20Analysis.html">Ch 14 · 质量属性建模与分析</a>
+</li>
+</ul>
+<div class="part-label">Part IV · 生命周期中的软件架构</div><ul>
+<li><a href="14%20Chapter%2015%20Architectures%20in%20Agile%20Projects.html">Ch 15 · 敏捷项目中的架构</a>
+</li>
+<li><a href="15%20Chapter%2016%20Architecture%20and%20Requirements.html">Ch 16 · 架构与需求（ASR / QAW / Utility Tree）</a>
+</li>
+<li><a href="16%20Chapter%2017%20Designing%20an%20Architecture%20%28ADD%29.html">Ch 17 · 设计架构（ADD）</a>
+</li>
+<li><a href="17%20Chapter%2019%20Implementation%20and%20Testing.html">Ch 19 · 架构、实现与测试</a>
+</li>
+<li><a href="18%20Chapter%2021%20Architecture%20Evaluation%20%28ATAM%29.html">Ch 21 · 架构评估（ATAM）</a>
+</li>
+</ul>
+<div class="part-label">Part V · 综合大题实战与考前急救</div><ul>
+<li><a href="19%20%E7%BB%BC%E5%90%88%E5%A4%A7%E9%A2%98%E5%AE%9E%E6%88%98%202025%20mHealth%20%26%20%E6%94%BF%E5%8A%A1%E5%A4%A7%E6%95%B0%E6%8D%AE%E5%B9%B3%E5%8F%B0.html">综合大题实战（2025 mHealth &amp; 政务大数据）</a>
+</li>
+<li><a href="20%20%E8%80%83%E5%89%8D%E6%80%A5%E6%95%91%E9%80%9F%E8%AE%B0%E8%A1%A8%E4%B8%8E%E4%B8%87%E8%83%BD%E5%8F%A5%E5%BC%8F.html">考前急救速记表与万能英文句式</a>
+</li>
+</ul>
+  </aside>
+  <div class="content-wrap">
+    
+<nav class="topbar">
+  <a href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">📖 本指南索引目录</a>
+  <a href="../00%20%E8%AF%BE%E7%A8%8B%E6%A6%82%E8%A7%88.html">课程概览</a>
+  <a href="../%E8%BD%AF%E4%BB%B6%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84%E6%9C%9F%E6%9C%AB%E9%80%9F%E9%80%9A%E5%A4%8D%E4%B9%A0%E6%8C%87%E5%8D%97.html">整本单页版</a>
+  <a href="../../%E8%AF%BE%E7%A8%8B%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html">总资料索引</a>
+  <button class="print-btn" onclick="window.print()">打印 / 导出本页 PDF</button>
+</nav>
+
+    <main>
+      <div style="font-size:0.84rem;color:#64748b;margin-bottom:6px;">Part II · 质量属性（考试最核心） &nbsp;·&nbsp; 重要度 ★★★★★</div>
+      <h1 class="chapter-title">Chapter 08 — Performance &amp; Task Scheduling（性能与任务调度）★★★★★</h1>
+<div class="callout"><p><strong>小白通俗理解</strong>：性能就是<strong>“系统响应快不快、一秒能扛多少请求”</strong>。响应时间 = <strong>干活时间（Processing Time）+ 干等时间（Blocked Time）</strong>。提升性能的策略口诀就四个字：<strong>开源节流</strong>——<strong>节流</strong>（Control Resource Demand：少干活、先干重要的活、优化算法）；<strong>开源</strong>（Manage Resources：加机器、多线程并发、做缓存/副本、合理调度）。另外，华工 PPT 第八章还重点讲了 <strong>DAG 异构任务列表调度（List Scheduling / HEFT：Upward Rank + Earliest Finish Time）</strong>，务必掌握手算方法！</p></div>
+<h2 id="sec-1">8.1 Definition, General Scenario &amp; Performance Modeling（定义、场景与性能建模）</h2>
+<ul><li><strong>Performance is about time and the software system&#x27;s ability to meet timing requirements.</strong><span class="cn-line">性能与时间密切相关，指软件系统满足时间约束需求的能力。</span></li><li><strong>General Scenario &amp; Key Metrics (响应度量必背):</strong><ul><li><strong>Source:</strong> Internal or external events（内外部事件源） | <strong>Stimulus:</strong> Periodic, sporadic, or stochastic event arrivals（周期性、偶发性或随机事件到达） | <strong>Environment:</strong> Normal, peak, emergency, or overload mode（正常、峰值、紧急或过载模式） | <strong>Artifact:</strong> System or component（系统或组件） | <strong>Response:</strong> Process events / change level of service（处理事件/调整服务级别）.</li><li><strong>Response Measures (核心指标):</strong> <strong>Latency</strong>（延迟）, <strong>Deadline</strong>（截止时间）, <strong>Throughput</strong>（吞吐量，单位时间处理事件数）, <strong>Jitter</strong>（抖动，延迟波动）, <strong>Miss rate</strong>（未满足率/丢包率）, <strong>Data loss</strong>（数据丢失）.</li></ul></li><li><strong>Sample Concrete Scenario (教材必背示例):</strong><span class="cn-line"><em>Users initiate transactions under normal operations. The system processes the transactions with an average latency of two seconds.</em></span><span class="cn-line">用户在正常运行下发起交易，系统以平均 2 秒的延迟处理这些交易。</span></li><li><strong>Performance Modeling (响应时间组成):</strong><div class="math-block">Response Time = Processing Time + Blocked Time</div><ul><li><strong>Processing time:</strong> Time the system spends actively working to respond.（处理时间：系统实际干活的时间。）</li><li><strong>Blocked time:</strong> Time the system is unable to respond, caused by three factors: ① <strong>Contention for resources</strong>（资源竞争）; ② <strong>Availability of resources</strong>（资源不可用）; ③ <strong>Dependency on other computations</strong>（依赖其他计算结果）.</li><li><strong>Resources:</strong> <strong>Hardware resources</strong> (CPU, data stores, network bandwidth, memory) &amp; <strong>Software resources</strong> (buffers, critical sections/locks).</li></ul></li></ul>
+<h2 id="sec-2">8.2 Performance Tactics Tree（性能策略树 — 必考！）</h2>
+<figure class="image"><a href="../素材/03%20SA%202024%20真题知识点复习（纯英文，AB%20卷）/原图/图片%20042.png" target="_blank" rel="noopener" title="点击查看高清原图"><img src="../素材/03%20SA%202024%20真题知识点复习（纯英文，AB%20卷）/原图/图片%20042.png" alt="Performance Tactics Tree" loading="lazy" decoding="async"></a><figcaption>图 8.1 Performance Tactics Tree（性能策略树：控制资源需求“节流” · 管理资源“开源”）</figcaption></figure>
+<h3>① Control Resource Demand（控制资源需求 — “节流”，需求侧）</h3>
+<ul><li><strong>Manage Sampling Rate（管理采样率）:</strong> Reduce the frequency at which streaming data is sampled to lower system load.（降低数据流采样频率以减负。）</li><li><strong>Limit Event Response（限制事件响应/限流）:</strong> Limit the rate/number of incoming events accepted when overloaded.（过载时限制接收的事件数量，如 Rate Limiting。）</li><li><strong>Prioritize Events（事件优先级排序）:</strong> Rank events by importance so high-priority events (e.g., fire alarms) are processed first and low-priority events are dropped under scarcity.（按重要性排队，资源不足时优先处理紧急事件。）</li><li><strong>Reduce Overhead（减少开销）:</strong> Remove intermediaries (proxies, brokers, extra layers) to cut latency. <strong>Trade-off:</strong> Performance vs. Modifiability.（移除中介降低延迟；权衡：性能 vs 可修改性。）</li><li><strong>Bound Execution Times（限制执行时间）:</strong> Cap maximum processing time/iterations per event. <strong>Trade-off:</strong> Performance vs. Accuracy.（限制最大迭代/执行时长；权衡：性能 vs 精确度。）</li><li><strong>Increase Resource Efficiency（提高资源效率）:</strong> Improve algorithms/data structures in critical paths to reduce time complexity.（优化核心算法复杂度。）</li></ul>
+<h3>② Manage Resources（管理资源 — “开源”，响应侧）</h3>
+<ul><li><strong>Increase Resources（增加资源）:</strong> Upgrade hardware—faster/more CPUs, more memory, faster networks.（加硬件/扩容。）</li><li><strong>Introduce / Increase Concurrency（引入并发）:</strong> Process independent event streams in parallel across threads/processes to reduce blocked time.（多线程/并行处理以减少阻塞。）</li><li><strong>Maintain Multiple Copies of Computations（维护计算副本）:</strong> Deploy replica servers behind a <strong>load balancer</strong> to eliminate single-server contention.（部署多台副本服务器 + 负载均衡。）</li><li><strong>Maintain Multiple Copies of Data（维护数据副本）:</strong><ul><li><strong>Data Caching（数据缓存）:</strong> Store copies on faster or closer storage (RAM vs. disk; local vs. remote) to cut access delay.（存到更快/更近介质，如 Redis。）</li><li><strong>Data Replication（数据复制）:</strong> Keep separate copies in different locations to reduce read contention—improves <strong>both Performance and Availability</strong>.（多地副本，同时提升性能与可用性。）</li></ul></li><li><strong>Bound Queue Sizes（限制队列大小）:</strong> Cap request buffer lengths to control maximum waiting time and prevent memory exhaustion.（限制队列长度控制等待时间。）</li><li><strong>Schedule Resources（调度资源）:</strong> Apply scheduling policies when tasks compete for processors, buffers, or network links.（资源争用时按调度策略分配。）</li></ul>
+<h2 id="sec-3">8.3 Task Scheduling &amp; List Scheduling Method (HEFT)（任务调度与列表调度法 — 本课特有重点！）</h2>
+<ul><li><strong>Five Task Scheduling Problem Types（五类典型调度问题）:</strong><ol><li><strong>Bag-of-Tasks on single processor</strong>（单处理器批量任务调度：优化平均完成时间或满足 DDL）</li><li><strong>Bag-of-Tasks on multiple processors</strong>（多处理器批量任务调度：优化总完工时间 <em>makespan</em>）</li><li><strong>DAGs scheduling on heterogeneous processors</strong>（异构处理器上的有向无环图调度：已知各任务在各处理器上的计算开销与边上的通信开销，优化 <em>makespan</em>）</li><li><strong>Job shop scheduling</strong>（作业车间调度：每个作业在每台机器上恰好执行一次）</li><li><strong>Periodic tasks scheduling</strong>（周期性任务调度：流水线周期执行）</li></ol></li><li><strong>System Considerations:</strong><ul><li><strong>Machine-centric approach（机器中心）:</strong> Triggered when a machine becomes idle; picks a waiting task via <strong>FCFS</strong> (First-Come-First-Serve), <strong>SJF</strong> (Shortest Job First), <strong>EDF</strong> (Earliest Deadline First), etc.（机器空闲时挑任务。）</li><li><strong>Task-centric approach（任务中心）:</strong> Triggered when a new task arrives; picks a machine (e.g., Earliest Finish Time).（任务到达时挑机器。）</li></ul></li><li><strong>List Scheduling Method (2 Steps — 务必要会算 Upward Rank!):</strong><ul><li><strong>Step 1 — Task Selection (Upward Rank / 向上排名):</strong> The upward rank of node <span class="math-inline">i</span> is the length of the longest path from node <span class="math-inline">i</span> to the exit node (computed <strong>bottom-up</strong> from the exit node!). Higher rank = higher priority.<div class="math-block">rank<sub>u</sub>(i) = w&#772;<sub>i</sub> + max<sub>j ∈ succ(i)</sub> ( c<sub>i,j</sub> + rank<sub>u</sub>(j) )</div><span class="cn-line">节点 <span class="math-inline">i</span> 的向上排名 = 本节点在各处理器上的<strong>平均计算开销</strong> + 所有后继节点中（边通信开销 + 后继节点向上排名）的最大值。<strong>自底向上计算，值越大优先级越高！</strong></span></li><li><strong>Step 2 — Processor Selection (Earliest Finish Time / 最早完成时间):</strong> In decreasing order of upward rank, assign each task to the processor that yields the <strong>Earliest Finish Time (EFT)</strong>.<span class="cn-line">按向上排名从大到小依次取出任务，为每个任务分配能使其<strong>最早完成</strong>的处理器。</span></li></ul></li></ul>
+<figure class="image"><a href="../素材/06.05%20Chapter%2008%20Performance%20－%20第八章：性能/原图/图片%20015.png" target="_blank" rel="noopener" title="点击查看高清原图"><img src="../素材/06.05%20Chapter%2008%20Performance%20－%20第八章：性能/原图/图片%20015.png" alt="List Scheduling Upward Rank Example" loading="lazy" decoding="async"></a><figcaption>图 8.2 List Scheduling 向上排名（Upward Rank）自底向上手算示例（Ch 08 讲义原图）</figcaption></figure>
+<div class="callout"><p><strong>图 8.2 手算示范（从出口节点 10 自底向上）</strong>：</p><ul><li>节点 10（出口）：平均开销 <span class="math-inline">w&#772;<sub>10</sub> = (21+7+16)/3 ≈ 14.7</span>，故 <span class="math-inline">rank<sub>u</sub>(10) = 14.7</span>。</li><li>节点 7：<span class="math-inline">w&#772;<sub>7</sub> = (7+15+11)/3 = 11.0</span>，边 <span class="math-inline">7→ 10</span> 通信开销为 17，故 <span class="math-inline">rank<sub>u</sub>(7) = 11.0 + 17 + 14.7 = 42.7</span>。</li><li>节点 8：<span class="math-inline">w&#772;<sub>8</sub> = (5+11+14)/3 = 10.0</span>，边 <span class="math-inline">8→ 10</span> 为 11，故 <span class="math-inline">rank<sub>u</sub>(8) = 10.0 + 11 + 14.7 = 35.7</span>。</li><li>节点 9：<span class="math-inline">w&#772;<sub>9</sub> = (18+12+20)/3 = 16.7</span>，边 <span class="math-inline">9→ 10</span> 为 13，故 <span class="math-inline">rank<sub>u</sub>(9) = 16.7 + 13 + 14.7 = 44.4</span>。以此类推向上算到节点 1！</li></ul></div>
+<h2 id="sec-4">8.4 Chapter 08 Real Examples &amp; Solutions（本章资料真题与解析）</h2>
+<h3>Example 8.1 <code>[样卷真题 1.6]</code>（选择题）</h3>
+<p><strong>Question:</strong> A building management system generates different alarms. Life-threatening alarms (e.g., fire alarms) have higher importance than non-critical alarms (e.g., room too cold). Which performance tactic does this reflect?<span class="cn-line">建筑管理系统会发出不同警报。危及生命的火灾警报比“房间太冷”优先级更高。这体现了哪种性能策略？</span></p>
+<ul><li>A. Limit event response（限制事件响应）</li><li>B. Manage sampling rate（管理采样率）</li><li>C. Prioritize events（设置事件优先级）</li><li>D. Reduce overhead（减少开销）</li></ul>
+<p><strong>Answer &amp; Explanation / 答案与解析：</strong> <strong>C.</strong><span class="cn-line">Assigning urgency ranks so critical events are handled ahead of routine events is the exact definition of <strong>Prioritize Events</strong>.</span><span class="cn-line">按紧急程度分级、确保关键事件优先得到处理，正是 <strong>Prioritize Events（事件优先级排序）</strong> 策略的定义。</span></p>
+<h3>Example 8.2 <code>[样卷简答真题 1.13 &amp; 课后作业 Ch08 Q6]</code>（现实场景应用题 — 真题原题！）</h3>
+<p><strong>Question:</strong> Find real-world (non-software) examples of applying the <strong>Manage Resources</strong> tactics. Suppose you are managing a large brick-and-mortar retail supermarket; how would you get customers through the checkout lines faster using these tactics?<span class="cn-line">寻找现实生活（非软件）中应用<strong>管理资源（Manage Resources）</strong>策略的例子。假设你在管理一家大型实体超市，如何用这些策略让顾客更快通过结账通道？</span></p>
+<p><strong>Answer &amp; Explanation / 答案与解析：</strong></p>
+<ol><li><strong>Increase Resources（增加资源）:</strong> Hire faster/more experienced cashiers and install higher-speed barcode scanners or self-checkout machines.（雇佣熟练收银员、配备更快的扫码枪和自助结账机。）</li><li><strong>Introduce Concurrency（引入并发）:</strong> Open multiple checkout lanes simultaneously so many customers check out in parallel instead of waiting in a single line.（同时开放多个收银通道并行结账。）</li><li><strong>Maintain Multiple Copies of Computations（维护计算副本）:</strong> Add temporary backup cashiers or mobile handheld checkout staff during peak holiday hours to distribute workload.（高峰期增派备用收银员或移动手持结账员分担负载。）</li><li><strong>Maintain Multiple Copies of Data（维护数据副本）:</strong> Stock popular promotional items near checkout counters or pre-scan items in the queue so price/item lookup happens closer and faster.（在收银台附近多处放置热销品或在排队时预先扫码缓存商品清单。）</li><li><strong>Bound Queue Sizes（限制队列大小）:</strong> Limit the number of shoppers entering the store during extreme peaks, or enforce &quot;10 items or fewer&quot; express lanes to prevent excessive waiting.（极端高峰限流或设置“10 件以下快速通道”控制排队长度。）</li><li><strong>Schedule Resources（调度资源）:</strong> Use a single unified queue with a digital screen/staff member directing the next customer to whichever cashier becomes idle first, or prioritize express shoppers.（采用统一排队引导系统，按空闲收银台动态分配顾客，或为少量商品顾客设优先通道。）</li></ol>
+<h3>Example 8.3 <code>[课后作业 Ch08]</code>（简答题）</h3>
+<p><strong>Question:</strong> Web-based systems often use <strong>proxy servers</strong> located geographically close to large user communities to serve frequently requested web pages without bothering the real application servers. What performance tactics are at work here?<span class="cn-line">Web 系统常在靠近大型用户群的地理位置部署<strong>代理服务器</strong>，直接返回高频访问网页而不打扰真实应用服务器。这体现了哪些性能策略？</span></p>
+<p><strong>Answer &amp; Explanation / 答案与解析：</strong></p>
+<ul><li><strong>Maintain Multiple Copies of Data (Data Caching):</strong> Caching frequently requested pages closer to users avoids remote round-trips and database/app server hits.（缓存热点网页到就近节点，减少远程访问与后端压力。）</li><li><strong>Maintain Multiple Copies of Computations / Increase Resources / Introduce Concurrency:</strong> Deploying multiple distributed proxy servers adds processing capacity and handles requests concurrently.（多个代理服务器扩容、分担负载并实现并发处理。）</li><li><strong>Reduce Overhead / Increase Resource Efficiency:</strong> Serving static pages directly at the edge avoids routing through the full backend application stack.（在边缘直接响应，避免穿越后端应用层的开销。）</li></ul>
+<hr>
+      <div class="pager">
+        <a href="06%20Chapter%2007%20Modifiability%20%26%20Pub-Sub.html">← 上一章：Ch 07 · 可修改性与发布订阅</a>
+        <a href="08%20Chapter%2009%20Security.html">下一章：Ch 09 · 安全性 Security →</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

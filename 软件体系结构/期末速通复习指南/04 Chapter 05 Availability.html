@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ch 05 · 可用性 Availability — 软件体系结构期末速通复习指南</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">📚 软件体系结构 · 速通索引</a>
+<div class="part-label">Part I · 软件体系结构导论</div><ul>
+<li><a href="01%20Chapter%2001%20What%20Is%20Software%20Architecture.html">Ch 01 · 什么是软件体系结构？</a>
+</li>
+<li><a href="02%20Chapter%2002%20Why%20Is%20Software%20Architecture%20Important.html">Ch 02 · 为什么软件体系结构重要？</a>
+</li>
+</ul>
+<div class="part-label">Part II · 质量属性（考试最核心）</div><ul>
+<li><a href="03%20Chapter%2004%20Understanding%20Quality%20Attributes.html">Ch 04 · 理解质量属性</a>
+</li>
+<li><a href="04%20Chapter%2005%20Availability.html" class="active">Ch 05 · 可用性 Availability</a>
+<ul class="sub-toc">
+<li><a href="#sec-1">5.1 Definition &amp; Key Distinctions（定义与核心辨析）</a></li>
+<li><a href="#sec-2">5.2 Availability General &amp; Sample Concrete Scenario（通用场景与教材示例场景）</a></li>
+<li><a href="#sec-3">5.3 Availability Tactics Tree（可用性策略树 — 必考！）</a></li>
+<li><a href="#sec-4">5.4 Chapter 05 Real Examples &amp; Solutions（本章资料真题与解析）</a></li>
+</ul>
+</li>
+<li><a href="05%20Chapter%2006%20Interoperability.html">Ch 06 · 互操作性 Interoperability</a>
+</li>
+<li><a href="06%20Chapter%2007%20Modifiability%20%26%20Pub-Sub.html">Ch 07 · 可修改性与发布订阅</a>
+</li>
+<li><a href="07%20Chapter%2008%20Performance%20%26%20Scheduling.html">Ch 08 · 性能与任务调度</a>
+</li>
+<li><a href="08%20Chapter%2009%20Security.html">Ch 09 · 安全性 Security</a>
+</li>
+<li><a href="09%20Chapter%2010%20Testability.html">Ch 10 · 可测试性 Testability</a>
+</li>
+<li><a href="10%20Chapter%2011%20Usability.html">Ch 11 · 易用性 Usability</a>
+</li>
+<li><a href="11%20Chapter%2012%20Other%20Quality%20Attributes.html">Ch 12 · 其他质量属性 &amp; ISO 25010</a>
+</li>
+</ul>
+<div class="part-label">Part III · 架构模式、策略与建模分析</div><ul>
+<li><a href="12%20Chapter%2013%20Patterns%20and%20Tactics.html">Ch 13 · 架构模式与策略</a>
+</li>
+<li><a href="13%20Chapter%2014%20Modeling%20and%20Analysis.html">Ch 14 · 质量属性建模与分析</a>
+</li>
+</ul>
+<div class="part-label">Part IV · 生命周期中的软件架构</div><ul>
+<li><a href="14%20Chapter%2015%20Architectures%20in%20Agile%20Projects.html">Ch 15 · 敏捷项目中的架构</a>
+</li>
+<li><a href="15%20Chapter%2016%20Architecture%20and%20Requirements.html">Ch 16 · 架构与需求（ASR / QAW / Utility Tree）</a>
+</li>
+<li><a href="16%20Chapter%2017%20Designing%20an%20Architecture%20%28ADD%29.html">Ch 17 · 设计架构（ADD）</a>
+</li>
+<li><a href="17%20Chapter%2019%20Implementation%20and%20Testing.html">Ch 19 · 架构、实现与测试</a>
+</li>
+<li><a href="18%20Chapter%2021%20Architecture%20Evaluation%20%28ATAM%29.html">Ch 21 · 架构评估（ATAM）</a>
+</li>
+</ul>
+<div class="part-label">Part V · 综合大题实战与考前急救</div><ul>
+<li><a href="19%20%E7%BB%BC%E5%90%88%E5%A4%A7%E9%A2%98%E5%AE%9E%E6%88%98%202025%20mHealth%20%26%20%E6%94%BF%E5%8A%A1%E5%A4%A7%E6%95%B0%E6%8D%AE%E5%B9%B3%E5%8F%B0.html">综合大题实战（2025 mHealth &amp; 政务大数据）</a>
+</li>
+<li><a href="20%20%E8%80%83%E5%89%8D%E6%80%A5%E6%95%91%E9%80%9F%E8%AE%B0%E8%A1%A8%E4%B8%8E%E4%B8%87%E8%83%BD%E5%8F%A5%E5%BC%8F.html">考前急救速记表与万能英文句式</a>
+</li>
+</ul>
+  </aside>
+  <div class="content-wrap">
+    
+<nav class="topbar">
+  <a href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">📖 本指南索引目录</a>
+  <a href="../00%20%E8%AF%BE%E7%A8%8B%E6%A6%82%E8%A7%88.html">课程概览</a>
+  <a href="../%E8%BD%AF%E4%BB%B6%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84%E6%9C%9F%E6%9C%AB%E9%80%9F%E9%80%9A%E5%A4%8D%E4%B9%A0%E6%8C%87%E5%8D%97.html">整本单页版</a>
+  <a href="../../%E8%AF%BE%E7%A8%8B%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html">总资料索引</a>
+  <button class="print-btn" onclick="window.print()">打印 / 导出本页 PDF</button>
+</nav>
+
+    <main>
+      <div style="font-size:0.84rem;color:#64748b;margin-bottom:6px;">Part II · 质量属性（考试最核心） &nbsp;·&nbsp; 重要度 ★★★★★</div>
+      <h1 class="chapter-title">Chapter 05 — Availability（可用性）★★★★★</h1>
+<div class="callout"><p><strong>小白通俗理解</strong>：可用性就是<strong>“我想用系统的时候，它能不能正常干活、少宕机”</strong>。把软件想象成病人，可用性策略树就是<strong>“给软件看病”</strong>的三步曲：① <strong>查病</strong>（Detect Faults：心跳、Ping、监控、投票）；② <strong>治病/救护</strong>（Recover from Faults：热备/温备/冷备、重试、回滚、降级）；③ <strong>防病</strong>（Prevent Faults：停机维护、事务 ACID、预测模型）。</p></div>
+<h2 id="sec-1">5.1 Definition &amp; Key Distinctions（定义与核心辨析）</h2>
+<ul><li><strong>Availability refers to the property of software that it is there and ready to carry out its task when you need it to be.</strong><span class="cn-line">可用性是指软件在你需要它时处于就绪状态并能执行任务的特性。</span></li><li><strong>Formally, availability is the ability of a system to mask or repair faults such that the cumulative service outage period does not exceed a required value over a specified time interval.</strong><span class="cn-line">严格定义：可用性是系统屏蔽或修复故障的能力，使得在规定时间间隔内，累计服务中断时间不超过要求的值。</span></li><li><strong>Availability vs. Reliability:</strong> Availability encompasses reliability (continuous correct operation) <strong>plus</strong> service outages caused by planned/periodic maintenance and rapid recovery.<span class="cn-line">可用性 vs 可靠性：可用性不仅涵盖通常所说的可靠性（持续无错运行），还包括定期维护导致的停机以及快速恢复能力。</span></li><li><strong>Fault vs. Failure:</strong><ul><li><strong>A failure</strong> occurs when the system no longer delivers a service consistent with its specification (observable by the system&#x27;s actors).<span class="cn-line">失效（Failure）：系统不再提供符合其规格说明的服务，且能被外部参与者观察到。</span></li><li><strong>A fault</strong> (or combination of faults) is an underlying defect/condition that has the potential to cause a failure.<span class="cn-line">故障（Fault）：潜在地可能导致系统失效的异常条件（如遗漏 omission、崩溃 crash、时序错误 timing、响应错误 incorrect response）。</span></li></ul></li></ul>
+<h2 id="sec-2">5.2 Availability General &amp; Sample Concrete Scenario（通用场景与教材示例场景）</h2>
+<div class="table-wrap"><table><thead><tr><th>Portion（要素）</th><th>General Scenario Possible Values（通用场景取值）</th><th>中文翻译</th></tr></thead><tbody><tr><td><strong>Source</strong></td><td>Internal/external: people, hardware, software, physical infrastructure, physical environment.</td><td>内部/外部：人、硬件、软件、物理基础设施、物理环境。</td></tr><tr><td><strong>Stimulus</strong></td><td>Fault: <strong>omission</strong> (fails to respond), <strong>crash</strong> (repeated omission), <strong>incorrect timing</strong> (early/late), <strong>incorrect response</strong> (wrong value).</td><td>故障：遗漏（无响应）、崩溃（反复遗漏）、时序错误（过早或过晚）、响应错误（值错误）。</td></tr><tr><td><strong>Artifact</strong></td><td>System&#x27;s processors, communication channels, persistent storage, processes.</td><td>处理器、通信通道、持久存储、进程。</td></tr><tr><td><strong>Environment</strong></td><td>Normal operation, startup, shutdown, repair mode, degraded operation, overloaded operation.</td><td>正常运行、启动、关闭、修复模式、降级运行、过载运行。</td></tr><tr><td><strong>Response</strong></td><td>Prevent fault from becoming failure; detect/log/notify fault; recover from fault (disable source, be temporarily unavailable, fix/mask fault, operate in degraded mode).</td><td>防止故障变成失效；检测/记录/通知故障；从故障恢复（禁用故障源、修复期暂不可用、修复/屏蔽故障、降级运行）。</td></tr><tr><td><strong>Response Measure</strong></td><td>Time/interval system must be available; availability percentage (e.g., 99.999%); time to detect/repair; time in degraded mode; proportion/rate of faults handled.</td><td>必须可用时段；可用率百分比（如 99.999%）；故障检测/修复时间；降级运行时长；处理的故障比例/速率。</td></tr></tbody></table></div>
+<ul><li><strong>Sample Concrete Scenario (教材必背示例):</strong><span class="cn-line"><em>The heartbeat monitor detects that the server is nonresponsive during normal operations. The system informs the operator and continues to operate with no downtime.</em></span><span class="cn-line">心跳监控器在正常运行期间检测到服务器无响应。系统通知操作员，并在零停机时间下继续运行。</span><ul><li><strong>Source:</strong> Server（服务器） | <strong>Stimulus:</strong> Non-responsiveness（无响应） | <strong>Artifact:</strong> Heartbeat monitor / System（心跳监控器/系统） | <strong>Environment:</strong> Normal operation（正常运行） | <strong>Response:</strong> Inform the operator and continue operating（通知操作员并继续运行） | <strong>Response Measure:</strong> No downtime / 100% availability（零停机 / 100% 可用率）。</li></ul></li></ul>
+<h2 id="sec-3">5.3 Availability Tactics Tree（可用性策略树 — 必考！）</h2>
+<figure class="image"><a href="../素材/04%20SA%202024%20真题知识点复习（超爽中英，合并卷）/原图/图片%20009.png" target="_blank" rel="noopener" title="点击查看高清原图"><img src="../素材/04%20SA%202024%20真题知识点复习（超爽中英，合并卷）/原图/图片%20009.png" alt="Availability Tactics Tree" loading="lazy" decoding="async"></a><figcaption>图 5.1 Availability Tactics Tree（可用性策略树：检测 · 修复 · 预防）</figcaption></figure>
+<h3>① Detect Faults（检测故障）</h3>
+<ul><li><strong>Ping/Echo:</strong> An asynchronous request/response message pair used to determine reachability and round-trip delay; initiated by the monitor/client.<span class="cn-line">请求/应答检测：由监控方/客户端主动发起，用于检测网络或节点是否可达以及往返延迟。</span></li><li><strong>Heartbeat:</strong> A periodic message exchange where the <strong>monitored process</strong> periodically sends a heartbeat (resetting a watchdog timer) to prove it is alive; overhead can be reduced by piggybacking onto control messages.<span class="cn-line">心跳：由<strong>被监控进程</strong>周期性主动发送消息（重置监控器的看门狗定时器）证明自己存活；可搭便车附着在其他控制消息上以减少网络带宽开销。</span><span class="cn-line">&gt; <strong>高频考点：Ping/Echo vs. Heartbeat 区别</strong> — Ping 测试基本可达性，由<strong>监控方/客户端</strong>发起；Heartbeat 持续监控健康状态，由<strong>被监控进程</strong>周期性发起。</span></li><li><strong>Monitor:</strong> A dedicated component that monitors the health state of other parts of the system.<span class="cn-line">监控器：专门监测系统其他部分健康状态的组件。</span></li><li><strong>Timestamp:</strong> Detects incorrect sequences of events, especially in distributed message-passing systems.<span class="cn-line">时间戳：用于检测分布式消息系统中的事件顺序错误。</span></li><li><strong>Condition Monitoring / Sanity Checking:</strong> Checks device/process conditions or validates outputs/assumptions made during design.<span class="cn-line">状态监控 / 合理性检查：检查设备/进程状态，或验证系统输出与设计假设是否合理。</span></li><li><strong>Voting:</strong> Redundant components run the same computation on the same input and compare outputs to detect abnormal results (e.g., Triple Modular Redundancy).<span class="cn-line">投票：冗余组件并行处理相同输入并比较结果，少数服从多数以检出异常。</span></li><li><strong>Exception Detection / Self-Test:</strong> Detects system/runtime exceptions (timeout, invalid parameter) or lets a component test its own correctness (checksums ensure data integrity).<span class="cn-line">异常检测 / 自检：检测运行时异常，或由组件执行自检（如校验和 Checksum 保证数据完整性）。</span></li></ul>
+<h3>② Recover from Faults — Preparation &amp; Repair（故障恢复：准备与修复）</h3>
+<ul><li><strong>Active Redundancy (Hot Spare):</strong> All nodes in a protection group process identical inputs in parallel so backups stay completely synchronized with the active node (fastest recovery, highest cost/sync overhead).<span class="cn-line">主动冗余（热备）：保护组内所有节点并行处理相同输入，备机与主机状态完全同步（恢复最快，成本与同步开销最高）。</span></li><li><strong>Passive Redundancy (Warm Spare):</strong> Only the active node processes incoming traffic and sends periodic state updates/checkpoints to backups (medium recovery speed and cost).<span class="cn-line">被动冗余（温备）：仅主节点处理流量，并定期向备用节点发送状态更新/检查点（恢复速度与成本居中）。</span></li><li><strong>Spare (Cold Spare):</strong> Backup stays out of service until failover, requiring a power-on-reset and state reload before taking over (slowest recovery, lowest cost).<span class="cn-line">冷备：备用节点平时处于闲置/下线状态，直到主节点故障后才上电启动并接管（恢复最慢，成本最低）。</span></li></ul>
+<figure class="image"><a href="../素材/07%20SA%20讲义（三）%20Chapter%2013%20~%2014/原图/图片%20051.png" target="_blank" rel="noopener" title="点击查看高清原图"><img src="../素材/07%20SA%20讲义（三）%20Chapter%2013%20~%2014/原图/图片%20051.png" alt="Active vs Passive vs Cold Redundancy" loading="lazy" decoding="async"></a><figcaption>图 5.2 主动冗余（热备）、被动冗余（温备）与冷备对比示意图</figcaption></figure>
+<ul><li><strong>Rollback &amp; Checkpoint:</strong> Reverts the system to a previously saved known good state (checkpoint / rollback line), often paired with redundancy.<span class="cn-line">回滚与检查点：将系统回退到之前保存在固定位置的良好状态（检查点/回滚线），常与冗余结合。</span></li><li><strong>Retry:</strong> Repeats an operation when a failure is transient (e.g., network packet re-transmission).<span class="cn-line">重试：针对暂时性故障重新执行操作（如网络重传）。</span></li><li><strong>Ignore Faulty Behavior (Ostrich Algorithm):</strong> Ignores spurious or malicious messages (e.g., dropping packets from a DoS attacker).<span class="cn-line">忽略错误行为（鸵鸟算法）：确认消息来自错误或恶意源时直接忽略（如丢弃 DoS 攻击流量）。</span></li><li><strong>Degradation:</strong> Maintains the most critical system functions while dropping less critical ones during component failures.<span class="cn-line">降级：组件故障时保核心功能、暂时关闭非关键功能。</span></li><li><strong>Reconfiguration:</strong> Reassigns responsibilities to the remaining functioning resources.<span class="cn-line">重配置：将任务重新分配给仍在正常工作的剩余资源。</span></li><li><strong>Reintroduction tactics（重新引入策略）:</strong> <strong>Shadow</strong>（影子模式试运行）, <strong>State Resynchronization</strong>（状态再同步）, <strong>Escalating Restart</strong>（升级重启：先局部再整体）, <strong>Non-Stop Forwarding (NSF)</strong>（不间断转发）.</li></ul>
+<h3>③ Prevent Faults（预防故障）</h3>
+<ul><li><strong>Removal from Service:</strong> Temporarily takes a component offline (e.g., preventive reboot to clear memory leaks) to avoid impending failures.<span class="cn-line">从服务中移除：主动将组件暂时下线维护（如定时重启防内存泄漏）以防宕机。</span></li><li><strong>Transactions (ACID):</strong> Bundles state updates so distributed operations are <strong>Atomic</strong> (all or nothing), <strong>Consistent</strong> (valid before and after), <strong>Isolated</strong> (non-interfering), and <strong>Durable</strong> (permanent once committed).<span class="cn-line">事务（ACID）：捆绑状态更新，保证原子性、一致性、隔离性和持久性。</span></li><li><strong>Predictive Model:</strong> Monitors indicators (e.g., disk temperature, error rate) to predict future faults and act proactively.<span class="cn-line">预测模型：监测异常趋势提前预测潜在故障并主动干预。</span></li><li><strong>Exception Prevention / Increase Competence Set:</strong> Designs components to handle wider edge/fault cases as normal operation (e.g., smart pointers, defensive design).<span class="cn-line">异常预防 / 增强能力集：通过设计扩大组件正常处理边界情况的能力，提高健壮性。</span></li></ul>
+<h2 id="sec-4">5.4 Chapter 05 Real Examples &amp; Solutions（本章资料真题与解析）</h2>
+<h3>Example 5.1 <code>[样板冲刺卷 Q9]</code>（选择题）</h3>
+<p><strong>Question:</strong> Availability tactics enable a system to endure faults. A fault happens when the following stimuli occur <strong>EXCEPT FOR</strong>:<span class="cn-line">可用性策略使系统能够承受故障。以下刺激均属于故障，<strong>除了</strong>：</span></p>
+<ul><li>A. Omission: A component fails to respond to an input.（遗漏：组件未能对输入做出响应。）</li><li>B. Crash: The component repeatedly suffers omission faults.（崩溃：组件反复发生遗漏故障。）</li><li>C. Timing: A component responds, but the response is early or late.（时序错误：组件有响应但过早或过晚。）</li><li>D. Event arrivals: The stimuli arrive either from external or internal sources.（事件到达：来自外部或内部源的刺激到达。）</li></ul>
+<p><strong>Answer &amp; Explanation / 答案与解析：</strong> <strong>D.</strong><span class="cn-line">&quot;Event arrivals&quot; is the neutral stimulus of a <strong>Performance</strong> scenario, not a fault stimulus in an Availability scenario.</span><span class="cn-line">“事件到达”是<strong>性能（Performance）</strong>场景中的中性刺激，而非可用性场景中的故障刺激。</span></p>
+<h3>Example 5.2 <code>[2025 真题综合题 Q3(2)]</code>（综合小问）</h3>
+<p><strong>Question:</strong> In a Smart Home Control Hub, requirement <em>h</em> states: &quot;The hub must continue operating core functions for at least 24 hours during an unexpected power/internet outage.&quot; Which Quality Attribute is primarily addressed? Name and briefly explain 2 architectural tactics that could be used in this context.<span class="cn-line">在智能家居控制中心中，需求 h 要求“在意外断电/断网期间，控制中心必须继续维持核心功能运行至少 24 小时”。这主要针对哪种质量属性？请列出并简要解释 2 种在此场景下适用的架构策略。</span></p>
+<p><strong>Answer &amp; Explanation / 答案与解析：</strong></p>
+<ul><li><strong>Primary Quality Attribute:</strong> <strong>Availability</strong>（可用性）.</li><li><strong>Tactic 1 — Degradation (降级):</strong> During an outage, disable non-essential functions (e.g., cloud analytics, voice assistant, video streaming) and maintain only critical local control functions (e.g., door locks, lighting, security alarms) to conserve backup battery power for 24+ hours.<span class="cn-line">策略一——降级：在断电/断网期间关闭非核心功能（云分析、语音、视频流），仅保留门锁、照明、安防告警等关键本地功能以延长备用电源续航至 24 小时以上。</span></li><li><strong>Tactic 2 — Redundancy / Cold or Warm Spare + Local Caching (冗余备用电源/本地网关冗余):</strong> Provide a backup battery/UPS (hardware redundancy) and local edge storage/processing (passive redundancy) so control commands still execute locally when the cloud connection fails, and resynchronize state when connectivity returns.<span class="cn-line">策略二——冗余与本地热/温备：提供备用电源（硬件冗余）及本地边缘缓存与控制逻辑，使断网时仍能本地执行核心指令，恢复联网后再进行状态同步。</span></li></ul>
+<h3>Example 5.3 <code>[课后作业 Ch05 Q7]</code>（简答题 — 权衡分析）</h3>
+<p><strong>Question:</strong> Consider the fault detection tactics (Ping/Echo, Heartbeat, Monitor, Voting). What are the <strong>performance</strong> implications of using these tactics?<span class="cn-line">考虑故障检测策略（Ping/Echo、心跳、监控器、投票）。使用这些策略会带来哪些<strong>性能</strong>影响？</span></p>
+<p><strong>Answer &amp; Explanation / 答案与解析：</strong></p>
+<ul><li><strong>Extra resource overhead:</strong> Ping/Echo and Heartbeat continuously send control messages across the network and consume CPU cycles, increasing network traffic and potentially raising response latency.<span class="cn-line">额外资源开销：Ping/Echo 和心跳不断发送探测消息，占用网络带宽和 CPU 周期，可能增大请求延迟。</span></li><li><strong>Voting overhead:</strong> Voting requires running multiple redundant components in parallel and waiting to compare their outputs, consuming extra computing resources and adding synchronization latency.<span class="cn-line">投票开销：投票需要多个冗余组件并行计算并等待结果比对，消耗更多计算资源并增加同步延迟。</span></li><li><strong>Tradeoff:</strong> Higher detection frequency improves availability (shorter fault detection time) at the expense of performance (higher overhead), so architects must balance frequency or piggyback heartbeats onto normal traffic.<span class="cn-line">权衡：提高检测频率能提升可用性（缩短检测时间），但会牺牲性能（增加开销），因此需合理设定频率或采用消息搭便车机制。</span></li></ul>
+<hr>
+      <div class="pager">
+        <a href="03%20Chapter%2004%20Understanding%20Quality%20Attributes.html">← 上一章：Ch 04 · 理解质量属性</a>
+        <a href="05%20Chapter%2006%20Interoperability.html">下一章：Ch 06 · 互操作性 Interoperability →</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ch 01 · 什么是软件体系结构？ — 软件体系结构期末速通复习指南</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">📚 软件体系结构 · 速通索引</a>
+<div class="part-label">Part I · 软件体系结构导论</div><ul>
+<li><a href="01%20Chapter%2001%20What%20Is%20Software%20Architecture.html" class="active">Ch 01 · 什么是软件体系结构？</a>
+<ul class="sub-toc">
+<li><a href="#sec-1">1.1 Definition of Software Architecture（软件体系结构的定义 — 必考）</a></li>
+<li><a href="#sec-2">1.2 Three Categories of Architectural Structures（三大架构结构 — 必考）</a></li>
+<li><a href="#sec-3">1.3 Key Properties: Architectural Structures, Abstraction, Behavior &amp; Views（核心性质与视图）</a></li>
+<li><a href="#sec-4">1.4 Overview of Architectural Patterns &amp; Rules of Thumb（架构模式概览与好架构的经验法则）</a></li>
+<li><a href="#sec-5">1.5 Chapter 01 Real Examples &amp; Solutions（本章资料真题与解析）</a></li>
+</ul>
+</li>
+<li><a href="02%20Chapter%2002%20Why%20Is%20Software%20Architecture%20Important.html">Ch 02 · 为什么软件体系结构重要？</a>
+</li>
+</ul>
+<div class="part-label">Part II · 质量属性（考试最核心）</div><ul>
+<li><a href="03%20Chapter%2004%20Understanding%20Quality%20Attributes.html">Ch 04 · 理解质量属性</a>
+</li>
+<li><a href="04%20Chapter%2005%20Availability.html">Ch 05 · 可用性 Availability</a>
+</li>
+<li><a href="05%20Chapter%2006%20Interoperability.html">Ch 06 · 互操作性 Interoperability</a>
+</li>
+<li><a href="06%20Chapter%2007%20Modifiability%20%26%20Pub-Sub.html">Ch 07 · 可修改性与发布订阅</a>
+</li>
+<li><a href="07%20Chapter%2008%20Performance%20%26%20Scheduling.html">Ch 08 · 性能与任务调度</a>
+</li>
+<li><a href="08%20Chapter%2009%20Security.html">Ch 09 · 安全性 Security</a>
+</li>
+<li><a href="09%20Chapter%2010%20Testability.html">Ch 10 · 可测试性 Testability</a>
+</li>
+<li><a href="10%20Chapter%2011%20Usability.html">Ch 11 · 易用性 Usability</a>
+</li>
+<li><a href="11%20Chapter%2012%20Other%20Quality%20Attributes.html">Ch 12 · 其他质量属性 &amp; ISO 25010</a>
+</li>
+</ul>
+<div class="part-label">Part III · 架构模式、策略与建模分析</div><ul>
+<li><a href="12%20Chapter%2013%20Patterns%20and%20Tactics.html">Ch 13 · 架构模式与策略</a>
+</li>
+<li><a href="13%20Chapter%2014%20Modeling%20and%20Analysis.html">Ch 14 · 质量属性建模与分析</a>
+</li>
+</ul>
+<div class="part-label">Part IV · 生命周期中的软件架构</div><ul>
+<li><a href="14%20Chapter%2015%20Architectures%20in%20Agile%20Projects.html">Ch 15 · 敏捷项目中的架构</a>
+</li>
+<li><a href="15%20Chapter%2016%20Architecture%20and%20Requirements.html">Ch 16 · 架构与需求（ASR / QAW / Utility Tree）</a>
+</li>
+<li><a href="16%20Chapter%2017%20Designing%20an%20Architecture%20%28ADD%29.html">Ch 17 · 设计架构（ADD）</a>
+</li>
+<li><a href="17%20Chapter%2019%20Implementation%20and%20Testing.html">Ch 19 · 架构、实现与测试</a>
+</li>
+<li><a href="18%20Chapter%2021%20Architecture%20Evaluation%20%28ATAM%29.html">Ch 21 · 架构评估（ATAM）</a>
+</li>
+</ul>
+<div class="part-label">Part V · 综合大题实战与考前急救</div><ul>
+<li><a href="19%20%E7%BB%BC%E5%90%88%E5%A4%A7%E9%A2%98%E5%AE%9E%E6%88%98%202025%20mHealth%20%26%20%E6%94%BF%E5%8A%A1%E5%A4%A7%E6%95%B0%E6%8D%AE%E5%B9%B3%E5%8F%B0.html">综合大题实战（2025 mHealth &amp; 政务大数据）</a>
+</li>
+<li><a href="20%20%E8%80%83%E5%89%8D%E6%80%A5%E6%95%91%E9%80%9F%E8%AE%B0%E8%A1%A8%E4%B8%8E%E4%B8%87%E8%83%BD%E5%8F%A5%E5%BC%8F.html">考前急救速记表与万能英文句式</a>
+</li>
+</ul>
+  </aside>
+  <div class="content-wrap">
+    
+<nav class="topbar">
+  <a href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">📖 本指南索引目录</a>
+  <a href="../00%20%E8%AF%BE%E7%A8%8B%E6%A6%82%E8%A7%88.html">课程概览</a>
+  <a href="../%E8%BD%AF%E4%BB%B6%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84%E6%9C%9F%E6%9C%AB%E9%80%9F%E9%80%9A%E5%A4%8D%E4%B9%A0%E6%8C%87%E5%8D%97.html">整本单页版</a>
+  <a href="../../%E8%AF%BE%E7%A8%8B%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html">总资料索引</a>
+  <button class="print-btn" onclick="window.print()">打印 / 导出本页 PDF</button>
+</nav>
+
+    <main>
+      <div style="font-size:0.84rem;color:#64748b;margin-bottom:6px;">Part I · 软件体系结构导论 &nbsp;·&nbsp; 重要度 ★★★★★</div>
+      <h1 class="chapter-title">Chapter 01 — What Is Software Architecture?（什么是软件体系结构？）★★★★★</h1>
+<div class="callout"><p><strong>小白通俗理解</strong>：软件架构不是某一张孤立的画，而是从<strong>三种不同视角</strong>看同一个软件的“结构集合”——① 写代码时文件/模块怎么划分（<strong>Module</strong>）；② 程序跑起来后进程/服务怎么交互（<strong>C&amp;C</strong>）；③ 软件怎么分配给服务器、文件夹和开发团队（<strong>Allocation</strong>）。结构（Structure）是客观存在的骨架，视图（View）是我们画出来的图纸。</p></div>
+<h2 id="sec-1">1.1 Definition of Software Architecture（软件体系结构的定义 — 必考）</h2>
+<ul><li><strong>The software architecture of a system is the set of structures needed to reason about the system, which comprise software elements, relations among them, and properties of both.</strong><span class="cn-line">系统的软件体系结构是对该系统进行推理所需的一组结构，这些结构由软件元素、元素之间的关系以及两者的属性组成。</span></li><li><strong>A structure is a set of elements held together by a relation.</strong><span class="cn-line">结构是由某种关系连接在一起的一组元素。</span></li><li><strong>Software systems are composed of many structures, and no single structure holds claim to being the architecture.</strong><span class="cn-line">软件系统由许多结构组成，没有任何单一结构可以声称自己就是整个架构。</span></li><li><strong>Every software system has an architecture, whether or not it is documented.</strong><span class="cn-line">每个软件系统都存在架构，无论它是否被写成文档。（高频选择题陷阱！）</span></li></ul>
+<h2 id="sec-2">1.2 Three Categories of Architectural Structures（三大架构结构 — 必考）</h2>
+<h3>① Module Structures（模块结构 — 静态实现视角）</h3>
+<ul><li><strong>Module structures embody decisions as to how the system is structured as a set of code or data units (implementation units).</strong><span class="cn-line">模块结构体现了系统如何被组织成一组代码或数据单元（即实现单元）的决策。</span></li><li><strong>Modules are assigned specific functional/computational responsibilities and serve as the basis of work assignments for programming teams.</strong><span class="cn-line">模块被分配特定的功能/计算职责，并作为编程团队工作分配的基础。</span></li><li><strong>Five useful module structures:</strong>（五种常见模块子结构：）<ol><li><strong>Decomposition Structure:</strong> Modules are related by the <em>is-a-submodule-of</em> relation; it determines modifiability by localizing likely changes.<span class="cn-line">分解结构：模块之间通过“是……的子模块”关系关联；它通过将可能发生的变更局部化，在很大程度上决定了系统的可修改性。</span></li><li><strong>Uses Structure:</strong> A unit uses another if the correctness of the first requires the presence of a correctly functioning version of the second.<span class="cn-line">使用结构：如果单元 A 的正确性依赖于单元 B 的正确运行，则称 A 使用了 B（一种特殊的依赖关系）。</span></li><li><strong>Layered Structure:</strong> Each layer is an abstract &quot;virtual machine&quot; offering cohesive services through a managed interface; in strictly layered systems, a layer may only use the layer immediately below it, which promotes portability.<span class="cn-line">分层结构：每一层都是一个抽象“虚拟机”，通过受控接口提供内聚服务；在严格分层系统中，上层只能使用紧邻下层，这赋予了系统良好的可移植性。</span></li><li><strong>Class (Generalization) Structure:</strong> Units are classes related by <em>inherits-from</em> or <em>is-an-instance-of</em>, enabling code reuse and incremental extension.<span class="cn-line">类（泛化）结构：单元是类，关系为“继承自”或“是……的实例”，用于推理代码复用和功能的增量扩展。</span></li><li><strong>Data Model Structure:</strong> Describes static information structure in terms of data entities, attributes, and their relationships (e.g., Account, Customer, Loan).<span class="cn-line">数据模型结构：通过数据实体、属性及其关系来描述静态信息结构（例如银行系统中的账户、客户、贷款）。</span></li></ol></li></ul>
+<figure class="image"><a href="../素材/05%20SA%20讲义（一）%20Chapter%2001,%2002%20Introduction/原图/图片%20005.png" target="_blank" rel="noopener" title="点击查看高清原图"><img src="../素材/05%20SA%20讲义（一）%20Chapter%2001,%2002%20Introduction/原图/图片%20005.png" alt="Decomposition Structure Example" loading="lazy" decoding="async"></a><figcaption>图 1.1 Decomposition Structure（分解结构示意图）</figcaption></figure>
+<figure class="image"><a href="../素材/05%20SA%20讲义（一）%20Chapter%2001,%2002%20Introduction/原图/图片%20006.png" target="_blank" rel="noopener" title="点击查看高清原图"><img src="../素材/05%20SA%20讲义（一）%20Chapter%2001,%2002%20Introduction/原图/图片%20006.png" alt="Uses Structure Example" loading="lazy" decoding="async"></a><figcaption>图 1.2 Uses Structure（使用结构示意图）</figcaption></figure>
+<h3>② Component-and-Connector (C&amp;C) Structures（组件-连接器结构 — 运行时视角）</h3>
+<ul><li><strong>C&amp;C structures are runtime structures that focus on how elements (components) interact with each other via connectors at runtime to carry out the system&#x27;s functions.</strong><span class="cn-line">C&amp;C 结构是运行时结构，关注元素（组件）在运行期间如何通过连接器相互交互以执行系统功能。</span></li><li><strong>Components are runtime entities (e.g., services, peers, clients, servers, data stores), and connectors are communication pathways (e.g., call-return, pipes, RPC, HTTP, synchronization operators).</strong><span class="cn-line">组件始终是运行时实体（如服务、对等节点、客户端、服务器、数据存储），连接器则是组件间的通信方式（如调用-返回、管道、RPC、HTTP、进程同步机制）。</span></li><li><strong>C&amp;C views answer questions such as: What are the major executing components and how do they interact at runtime? What are the major shared data stores? Which parts are replicated? How does data progress? What parts can run in parallel?</strong><span class="cn-line">C&amp;C 视图用于回答：主要执行组件有哪些以及它们如何在运行时交互？主要共享数据存储有哪些？哪些部分有副本？数据如何流转？哪些部分可以并行运行？</span></li><li><strong>Two useful C&amp;C structures:</strong>（两种常见 C&amp;C 子结构：）<ol><li><strong>Service Structure:</strong> Units are services that interoperate via coordination mechanisms (e.g., SOAP/REST), enabling assembly of independently developed components.<span class="cn-line">服务结构：单元是通过服务协调机制（如 SOAP/REST）互操作的服务，便于组合独立开发的组件。</span></li><li><strong>Concurrency Structure:</strong> Components are arranged into logical threads to identify opportunities for parallelism and locations of resource contention or deadlock.<span class="cn-line">并发结构：将组件组织为逻辑线程，用于识别并行机会以及可能发生资源争用或死锁的位置。</span></li></ol></li></ul>
+<figure class="image"><a href="../素材/05%20SA%20讲义（一）%20Chapter%2001,%2002%20Introduction/原图/图片%20007.png" target="_blank" rel="noopener" title="点击查看高清原图"><img src="../素材/05%20SA%20讲义（一）%20Chapter%2001,%2002%20Introduction/原图/图片%20007.png" alt="Concurrency Structure Example" loading="lazy" decoding="async"></a><figcaption>图 1.3 Concurrency Structure（并发结构示意图）</figcaption></figure>
+<h3>③ Allocation Structures（分配结构 — 软件到外部环境的映射视角）</h3>
+<ul><li><strong>Allocation structures describe the mapping from software elements to external environments (organizational, developmental, installation, and execution environments).</strong><span class="cn-line">分配结构描述软件元素到一个或多个外部环境（组织环境、开发环境、安装环境和执行环境）的映射关系。</span></li><li><strong>Three useful allocation structures:</strong>（三种常见分配子结构：）<ol><li><strong>Deployment Structure:</strong> Maps software elements (usually C&amp;C processes) onto hardware processors and communication pathways (<em>allocated-to</em> / <em>migrates-to</em>); crucial for reasoning about performance, availability, security, and data integrity.<span class="cn-line">部署结构：将软件元素（通常是 C&amp;C 视图中的进程）映射到硬件处理器和通信通道（关系为“分配到”或动态的“迁移到”）；对推理性能、可用性、安全性和数据完整性至关重要。</span></li><li><strong>Implementation Structure:</strong> Maps software modules to file/directory structures in development, integration, or configuration control environments.<span class="cn-line">实现结构：将软件模块映射到开发、集成或配置管理环境中的文件与目录结构。</span></li><li><strong>Work Assignment Structure:</strong> Assigns responsibility for implementing and integrating modules to specific development teams.<span class="cn-line">工作分配结构：将模块的实现和集成责任分配给具体的开发团队。</span></li></ol></li></ul>
+<figure class="image"><a href="../素材/05%20SA%20讲义（一）%20Chapter%2001,%2002%20Introduction/原图/图片%20008.jpg" target="_blank" rel="noopener" title="点击查看高清原图"><img src="../素材/05%20SA%20讲义（一）%20Chapter%2001,%2002%20Introduction/原图/图片%20008.jpg" alt="Deployment Structure Example" loading="lazy" decoding="async"></a><figcaption>图 1.4 Deployment Structure（部署结构：软件元素映射到硬件/云边端节点）</figcaption></figure>
+<h2 id="sec-3">1.3 Key Properties: Architectural Structures, Abstraction, Behavior &amp; Views（核心性质与视图）</h2>
+<ul><li><strong>Which structures are architectural? A structure is architectural if it supports reasoning about the system and system properties that are important to stakeholders (functionality, availability, modifiability, performance, etc.).</strong><span class="cn-line">哪些结构是架构性的？如果一个结构支持对系统及利益相关者关心的属性（如功能性、可用性、可修改性、性能等）进行推理，那么它就是架构性的。</span></li><li><strong>Architecture is an abstraction: it intentionally omits information about elements that is not useful for reasoning about the system, which is essential to taming complexity.</strong><span class="cn-line">架构是一种抽象：它刻意省略了对系统推理没有帮助的元素细节（如具体代码实现），这对于驾驭系统复杂性至关重要。</span></li><li><strong>Architecture includes behavior: the behavior of each element is part of the architecture insofar as it can be used to reason about how elements interact (e.g., synchronous vs. asynchronous communication).</strong><span class="cn-line">架构包含行为：只要元素的行为能用于推理系统（例如组件间采用同步还是异步通信），它就属于架构的一部分。</span></li><li><strong>Structures vs. Views: A structure is the actual set of elements and relations existing in software or hardware; a view is a representation of one or more structures documented for specific stakeholders.</strong><span class="cn-line">结构与视图的区别：结构是软件或硬件中实际存在的元素及其关系集合；视图则是为了特定利益相关者而按一定符号记录下来的、对一个或多个结构的表现形式。</span></li><li><strong>Relating structures (Modules vs. Components): Mappings between structures are generally many-to-many. A single module may manifest as one, part of one, or several runtime components.</strong><span class="cn-line">结构间的映射（模块 vs 组件）：不同结构间的映射通常是多对多的。一个静态模块在运行时可能对应一个组件、组件的一部分或多个组件实例（例如客户端模块编译后在运行时部署出 10 个 Client 组件实例）。</span></li></ul>
+<figure class="image"><a href="../素材/05%20SA%20讲义（一）%20Chapter%2001,%2002%20Introduction/原图/图片%20010.jpg" target="_blank" rel="noopener" title="点击查看高清原图"><img src="../素材/05%20SA%20讲义（一）%20Chapter%2001,%2002%20Introduction/原图/图片%20010.jpg" alt="Modules vs. Components" loading="lazy" decoding="async"></a><figcaption>图 1.5 Modules vs. Components（静态模块与运行时组件是多对多映射关系）</figcaption></figure>
+<h2 id="sec-4">1.4 Overview of Architectural Patterns &amp; Rules of Thumb（架构模式概览与好架构的经验法则）</h2>
+<ul><li><strong>Common patterns by structure type:</strong>（按结构分类的常见模式，详见第 13 章：）<ul><li><strong>Module pattern:</strong> Layered pattern（分层模式）.</li><li><strong>C&amp;C patterns:</strong> Shared-data (repository), Client-server, Peer-to-peer (e.g., BitTorrent, eMule).</li><li><strong>Allocation patterns:</strong> Multi-tier pattern (deployment), Competence center pattern (work assigned by site expertise), Platform pattern (one site builds reusable core assets for a product line, other sites build applications using them).</li></ul></li><li><strong>Process &quot;Rules of Thumb&quot; for a Good Architecture:</strong>（过程经验法则：）<ol><li>Produced by a single architect or a small team with an identified technical leader.（由单一架构师或有明确技术负责人的小团队设计。）</li><li>Based on a prioritized list of well-specified quality attribute requirements.（基于排好优先级的明确质量属性需求。）</li><li>Documented using views.（使用视图进行文档化。）</li><li>Evaluated for its ability to deliver important quality attributes.（针对关键质量属性的达成能力进行评估。）</li><li>Lends itself to incremental implementation.（易于增量实现。）</li></ol></li><li><strong>Structural &quot;Rules of Thumb&quot; for a Good Architecture:</strong>（结构经验法则：）<ol><li>Well-defined modules.（模块定义清晰。）</li><li>Never depend on a particular version of a commercial product or tool.（绝不绑定特定版本的商业产品或工具。）</li><li>Separate modules that produce data from modules that consume data (increases modifiability).（生产数据的模块与消费数据的模块分离，提高可修改性。）</li><li>Do not expect a one-to-one correspondence between modules and components.（不要指望模块和组件是一一对应的。）</li><li>Processes should be easily reassignable to processors, even at runtime.（进程应易于重新分配到不同处理器，甚至在运行时迁移。）</li><li>Feature a small number of ways for components to interact (do the same things in the same way throughout).（组件交互方式应尽量少且统一。）</li></ol></li></ul>
+<h2 id="sec-5">1.5 Chapter 01 Real Examples &amp; Solutions（本章资料真题与解析）</h2>
+<h3>Example 1.1 <code>[样卷真题 1.1]</code>（选择题）</h3>
+<p><strong>Question:</strong> Which of the following statements about Software Architecture (SA) is <strong>FALSE</strong>?<span class="cn-line">以下关于软件体系结构（SA）的表述哪一项是<strong>错误</strong>的？</span></p>
+<ul><li>A. Having a good SA is crucial for the successful development of a software system.（拥有良好的 SA 对软件系统的成功开发至关重要。）</li><li>B. SA is the set of structures needed to reason about the system.（SA 是推理系统所需的一组结构。）</li><li>C. SA specifically omits certain information that is not useful for reasoning about the system.（SA 刻意省略了某些对推理系统没有帮助的信息。）</li><li>D. SA only exists when it is documented; software without documentation has no SA.（SA 只有被文档记录时才存在；没有文档的软件就没有 SA。）</li></ul>
+<p><strong>Answer &amp; Explanation / 答案与解析：</strong> <strong>D.</strong><span class="cn-line">Every software system has an architecture regardless of whether it is written down or documented.</span><span class="cn-line">任何软件系统只要存在就有其架构，无论它是否被记录在文档中。</span><span class="cn-line">Options A, B, and C accurately reflect the definition and abstraction property of software architecture.</span><span class="cn-line">选项 A、B、C 均准确反映了软件架构的定义和抽象特性。</span></p>
+<h3>Example 1.2 <code>[样卷真题 1.2 &amp; 2025 真题]</code>（选择题）</h3>
+<p><strong>Question:</strong> Which question can <strong>module structures</strong> NOT help us answer about the system?<span class="cn-line">关于系统，以下哪个问题是<strong>模块结构</strong>无法帮助我们回答的？</span></p>
+<ul><li>A. What modules are related to other modules by generalization or specialization?（哪些模块与其他模块存在泛化或特化关系？）</li><li>B. What other software elements is a module allowed to use?（一个模块被允许使用哪些其他软件元素？）</li><li>C. What is the assignment of each software element to development teams?（每个软件元素被分配给了哪些开发团队？）</li><li>D. What other software does it actually use and depend on?（它实际使用并依赖了哪些其他软件？）</li></ul>
+<p><strong>Answer &amp; Explanation / 答案与解析：</strong> <strong>C.</strong><span class="cn-line">Assigning software elements to development teams is answered by the <strong>Work Assignment Structure</strong>, which is a type of <strong>Allocation Structure</strong>, not a Module Structure.</span><span class="cn-line">将软件元素分配给开发团队由<strong>工作分配结构</strong>回答，它属于<strong>分配结构</strong>，而不是模块结构。</span><span class="cn-line">Options A (Class), B (Layered), and D (Uses) are all questions answered by Module Structures.</span><span class="cn-line">选项 A（类结构）、B（分层结构）和 D（使用结构）均属于模块结构回答的问题。</span></p>
+<h3>Example 1.3 <code>[课后复习题 Ch04 Q1–Q4]</code>（选择题组）</h3>
+<p><strong>Question (a):</strong> Which statement is <strong>NOT true</strong> about software structures?<span class="cn-line">关于软件结构，以下哪项表述是<strong>不正确</strong>的？</span></p>
+<ul><li>A. Software systems are composed of many structures, and no single structure holds claim to being the architecture.（软件系统由多种结构组成，没有单一结构能自称是架构。）</li><li>B. The module structure shows how each of the software elements behaves at run time.（模块结构展示了每个软件元素在运行时的行为方式。）</li><li>C. The component &amp; connector structure shows how software elements interact at run time.（组件与连接器结构展示了软件元素在运行时如何交互。）</li><li>D. The deployment structure shows on which physical hardware the software elements are executed.（部署结构展示了软件元素在哪些物理硬件上执行。）</li></ul>
+<p><strong>Answer &amp; Explanation:</strong> <strong>B.</strong><span class="cn-line">Runtime behavior and interactions are represented by <strong>C&amp;C structures</strong>, whereas <strong>module structures</strong> focus on static implementation units.</span><span class="cn-line">运行时行为与交互由 <strong>C&amp;C 结构</strong>表示，而<strong>模块结构</strong>关注的是静态的代码/实现单元。</span></p>
+<p><strong>Question (b):</strong> Which structure pertains to a <strong>C&amp;C structure</strong>? / Which pertains to an <strong>Allocation structure</strong>?<span class="cn-line">以下哪项属于 <strong>C&amp;C 结构</strong>？（选项：A. Decomposition / B. Class / C. Layer / D. Concurrency）哪项属于<strong>分配结构</strong>？（选项：A. Service / B. Concurrency / C. Layer / D. Deployment）</span></p>
+<p><strong>Answer &amp; Explanation:</strong> <strong>D (Concurrency structure)</strong> for C&amp;C; <strong>D (Deployment structure)</strong> for Allocation.<span class="cn-line">并发结构（Concurrency）属于 C&amp;C 结构；部署结构（Deployment）属于分配结构。</span></p>
+<h3>Example 1.4 <code>[2025 真题综合题 Q3(3)]</code>（视图与结构综合分析）</h3>
+<p><strong>Question:</strong> In a &quot;Smart Home Control Hub&quot; system:<span class="cn-line">在一个“智能家居控制中心”系统中：</span></p>
+<ul><li>(i) Describe the primary focus and differences between the <strong>C&amp;C View</strong> and the <strong>Module View</strong>.（描述 C&amp;C 视图与模块视图的主要关注点与区别。）</li><li>(ii) Which architectural view is most important for analyzing requirement <em>j</em> (&quot;handle concurrent requests from 100 households&quot;)? Explain why.（分析需求 j“并发处理 100 户家庭的请求”时，哪种架构视图最重要？说明理由。）</li><li>(iii) Requirement <em>g</em> (&quot;development team adds support for a new device brand within 5 person-days&quot;) primarily influences which category of architectural structures? Explain why.（需求 g“开发团队在 5 人日内增加对一个新设备品牌的支持”主要影响哪一类架构结构？说明理由。）</li></ul>
+<p><strong>Answer &amp; Explanation / 答案与解析：</strong></p>
+<ul><li><strong>(i) Primary focus &amp; differences:</strong> The <strong>Module View</strong> focuses on the static organization of implementation units (code/data modules, functional responsibilities, and dependencies such as decomposition, uses, and layers), which mainly supports reasoning about modifiability and work breakdown.<span class="cn-line"><strong>模块视图</strong>关注实现单元的静态组织（代码/数据模块、功能职责以及分解、使用、分层等依赖关系），主要用于推理可修改性和工作拆分。</span><span class="cn-line">The <strong>C&amp;C View</strong> focuses on runtime entities (components such as services, processes, data stores) and their runtime interactions (connectors such as HTTP, message queues, synchronization), which mainly supports reasoning about performance, concurrency, availability, and data flow.</span><span class="cn-line"><strong>C&amp;C 视图</strong>关注运行时实体（服务、进程、数据存储等组件）及其运行时交互（HTTP、消息队列、同步等连接器），主要用于推理性能、并发性、可用性和数据流。</span></li><li>**(ii) Most important view for requirement <em>j</em>:<strong> The </strong>C&amp;C View (specifically the Concurrency View)** is most important.<span class="cn-line">对于需求 j，<strong>C&amp;C 视图（特别是并发视图）</strong>最为重要。</span><span class="cn-line">Because handling concurrent requests from 100 households requires analyzing runtime threads/processes, parallel execution opportunities, communication channels, and potential resource contention or bottlenecks.</span><span class="cn-line">因为并发处理 100 户请求需要分析运行时线程/进程、并行执行机会、通信通道以及潜在的资源竞争或性能瓶颈。</span></li><li>**(iii) Structure influenced by requirement <em>g</em>:<strong> It primarily influences </strong>Module Structures<strong> (especially Decomposition and Uses/Layered structures), and also touches the </strong>Work Assignment Structure** (Allocation).<span class="cn-line">它主要影响<strong>模块结构</strong>（特别是分解结构和使用/分层结构），同时也涉及<strong>工作分配结构</strong>（分配结构）。</span><span class="cn-line">Because adding a new device brand within 5 person-days is a <strong>modifiability</strong> requirement: well-localized modules, clean interfaces, and low coupling in the module structure determine how fast developers can add new device adapters without modifying unrelated code.</span><span class="cn-line">因为在 5 人日内接入新品牌属于<strong>可修改性</strong>需求：模块结构中局部化的职责划分、清晰的接口和低耦合度决定了开发人员能否在不改动无关代码的情况下快速添加新设备适配器。</span></li></ul>
+<hr>
+      <div class="pager">
+        <a href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">← 返回索引目录</a>
+        <a href="02%20Chapter%2002%20Why%20Is%20Software%20Architecture%20Important.html">下一章：Ch 02 · 为什么软件体系结构重要？ →</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

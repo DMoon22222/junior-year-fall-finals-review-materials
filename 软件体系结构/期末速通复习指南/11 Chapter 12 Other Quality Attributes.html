@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ch 12 · 其他质量属性 &amp; ISO 25010 — 软件体系结构期末速通复习指南</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">📚 软件体系结构 · 速通索引</a>
+<div class="part-label">Part I · 软件体系结构导论</div><ul>
+<li><a href="01%20Chapter%2001%20What%20Is%20Software%20Architecture.html">Ch 01 · 什么是软件体系结构？</a>
+</li>
+<li><a href="02%20Chapter%2002%20Why%20Is%20Software%20Architecture%20Important.html">Ch 02 · 为什么软件体系结构重要？</a>
+</li>
+</ul>
+<div class="part-label">Part II · 质量属性（考试最核心）</div><ul>
+<li><a href="03%20Chapter%2004%20Understanding%20Quality%20Attributes.html">Ch 04 · 理解质量属性</a>
+</li>
+<li><a href="04%20Chapter%2005%20Availability.html">Ch 05 · 可用性 Availability</a>
+</li>
+<li><a href="05%20Chapter%2006%20Interoperability.html">Ch 06 · 互操作性 Interoperability</a>
+</li>
+<li><a href="06%20Chapter%2007%20Modifiability%20%26%20Pub-Sub.html">Ch 07 · 可修改性与发布订阅</a>
+</li>
+<li><a href="07%20Chapter%2008%20Performance%20%26%20Scheduling.html">Ch 08 · 性能与任务调度</a>
+</li>
+<li><a href="08%20Chapter%2009%20Security.html">Ch 09 · 安全性 Security</a>
+</li>
+<li><a href="09%20Chapter%2010%20Testability.html">Ch 10 · 可测试性 Testability</a>
+</li>
+<li><a href="10%20Chapter%2011%20Usability.html">Ch 11 · 易用性 Usability</a>
+</li>
+<li><a href="11%20Chapter%2012%20Other%20Quality%20Attributes.html" class="active">Ch 12 · 其他质量属性 &amp; ISO 25010</a>
+<ul class="sub-toc">
+<li><a href="#sec-1">12.1 ISO/IEC 25010 Software Product Quality Model（ISO/IEC 25010 九大质量特性）</a></li>
+<li><a href="#sec-2">12.2 Chapter 12 Real Examples &amp; Solutions（本章资料真题与解析）</a></li>
+</ul>
+</li>
+</ul>
+<div class="part-label">Part III · 架构模式、策略与建模分析</div><ul>
+<li><a href="12%20Chapter%2013%20Patterns%20and%20Tactics.html">Ch 13 · 架构模式与策略</a>
+</li>
+<li><a href="13%20Chapter%2014%20Modeling%20and%20Analysis.html">Ch 14 · 质量属性建模与分析</a>
+</li>
+</ul>
+<div class="part-label">Part IV · 生命周期中的软件架构</div><ul>
+<li><a href="14%20Chapter%2015%20Architectures%20in%20Agile%20Projects.html">Ch 15 · 敏捷项目中的架构</a>
+</li>
+<li><a href="15%20Chapter%2016%20Architecture%20and%20Requirements.html">Ch 16 · 架构与需求（ASR / QAW / Utility Tree）</a>
+</li>
+<li><a href="16%20Chapter%2017%20Designing%20an%20Architecture%20%28ADD%29.html">Ch 17 · 设计架构（ADD）</a>
+</li>
+<li><a href="17%20Chapter%2019%20Implementation%20and%20Testing.html">Ch 19 · 架构、实现与测试</a>
+</li>
+<li><a href="18%20Chapter%2021%20Architecture%20Evaluation%20%28ATAM%29.html">Ch 21 · 架构评估（ATAM）</a>
+</li>
+</ul>
+<div class="part-label">Part V · 综合大题实战与考前急救</div><ul>
+<li><a href="19%20%E7%BB%BC%E5%90%88%E5%A4%A7%E9%A2%98%E5%AE%9E%E6%88%98%202025%20mHealth%20%26%20%E6%94%BF%E5%8A%A1%E5%A4%A7%E6%95%B0%E6%8D%AE%E5%B9%B3%E5%8F%B0.html">综合大题实战（2025 mHealth &amp; 政务大数据）</a>
+</li>
+<li><a href="20%20%E8%80%83%E5%89%8D%E6%80%A5%E6%95%91%E9%80%9F%E8%AE%B0%E8%A1%A8%E4%B8%8E%E4%B8%87%E8%83%BD%E5%8F%A5%E5%BC%8F.html">考前急救速记表与万能英文句式</a>
+</li>
+</ul>
+  </aside>
+  <div class="content-wrap">
+    
+<nav class="topbar">
+  <a href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">📖 本指南索引目录</a>
+  <a href="../00%20%E8%AF%BE%E7%A8%8B%E6%A6%82%E8%A7%88.html">课程概览</a>
+  <a href="../%E8%BD%AF%E4%BB%B6%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84%E6%9C%9F%E6%9C%AB%E9%80%9F%E9%80%9A%E5%A4%8D%E4%B9%A0%E6%8C%87%E5%8D%97.html">整本单页版</a>
+  <a href="../../%E8%AF%BE%E7%A8%8B%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html">总资料索引</a>
+  <button class="print-btn" onclick="window.print()">打印 / 导出本页 PDF</button>
+</nav>
+
+    <main>
+      <div style="font-size:0.84rem;color:#64748b;margin-bottom:6px;">Part II · 质量属性（考试最核心） &nbsp;·&nbsp; 重要度 ★★★</div>
+      <h1 class="chapter-title">Chapter 12 — Other Quality Attributes &amp; ISO/IEC 25010（其他质量属性）★★★</h1>
+<div class="callout"><p><strong>小白通俗理解</strong>：除了前面 7 大核心质量属性，第 12 章介绍了国际软件产品质量标准 <strong>ISO/IEC 25010</strong> 的完整九大维度（2024 真题知识点复习收录了全图），以及分布式系统高频考点 <strong>CAP 定理</strong> 和 <strong>Safety vs. Security</strong> 的区分。</p></div>
+<h2 id="sec-1">12.1 ISO/IEC 25010 Software Product Quality Model（ISO/IEC 25010 九大质量特性）</h2>
+<figure class="image"><a href="../素材/03%20SA%202024%20真题知识点复习（纯英文，AB%20卷）/原图/图片%20163.png" target="_blank" rel="noopener" title="点击查看高清原图"><img src="../素材/03%20SA%202024%20真题知识点复习（纯英文，AB%20卷）/原图/图片%20163.png" alt="ISO/IEC 25010 Software Product Quality" loading="lazy" decoding="async"></a><figcaption>图 12.1 ISO/IEC 25010 软件产品质量模型九大特性及其子特性</figcaption></figure>
+<ol><li><strong>Functional Suitability（功能适用性）:</strong> Functional completeness（完整性）, correctness（正确性）, appropriateness（适当性）.</li><li><strong>Performance Efficiency（性能效率）:</strong> Time behavior（时间行为）, resource utilization（资源利用率）, capacity（容量）.</li><li><strong>Compatibility（兼容性）:</strong> Co-existence（共存性 — 共享环境不干扰其他产品）, Interoperability（互操作性）.</li><li><strong>Interaction Capability / Usability（交互能力/易用性）:</strong> Appropriateness recognizability, learnability, operability, user error protection, user engagement, inclusivity, user assistance, self-descriptiveness.</li><li><strong>Reliability（可靠性）:</strong> Faultlessness（无故障性）, availability（可用性）, fault tolerance（容错性）, recoverability（可恢复性）.</li><li><strong>Security（信息安全性）:</strong> Confidentiality, integrity, non-repudiation, accountability（责任追踪）, authenticity（真实性）, resistance（抵抗力）.</li><li><strong>Maintainability（可维护性）:</strong> Modularity（模块化）, reusability（可重用性）, analysability（可分析性）, modifiability（可修改性）, testability（可测试性）.</li><li><strong>Flexibility / Portability（灵活性/可移植性）:</strong> Adaptability（适应性）, <strong>Scalability</strong>（可扩展性 — 横向扩展 Scaling Out 加节点 vs 纵向扩展 Scaling Up 升单机配置）, installability（可安装性）, replaceability（可替换性）.</li><li><strong>Safety（人身与财产安全）:</strong> Operational constraint, risk identification, fail-safe（故障安全）, hazard warning, safe integration.<span class="cn-line">&gt; <strong>Safety vs. Security 必背区别</strong>：<strong>Safety</strong> avoids causing physical harm to <strong>human life, health, property, or the environment</strong> (e.g., autonomous car braking safely); <strong>Security</strong> protects <strong>data and services</strong> from malicious unauthorized access and attacks.（Safety 防物理人身财产伤害；Security 防信息未授权访问与恶意攻击。）</span></li></ol>
+<h2 id="sec-2">12.2 Chapter 12 Real Examples &amp; Solutions（本章资料真题与解析）</h2>
+<h3>Example 12.1 <code>[样板冲刺卷 Q10]</code>（选择题 — 分布式 CAP 定理）</h3>
+<p><strong>Question:</strong> Which of the following statements is <strong>NOT TRUE</strong> about the <strong>CAP theorem</strong>?<span class="cn-line">关于 <strong>CAP 定理</strong>，以下哪项表述是<strong>不正确</strong>的？</span></p>
+<ul><li>A. According to the CAP theorem, it is possible to achieve Consistency, Availability, and Partition Tolerance simultaneously.（根据 CAP 定理，可以同时满足一致性、可用性和分区容错性。）</li><li>B. The CAP theorem concerns three important properties—Consistency, Availability, and Partition Tolerance—of a distributed system managing shared data.（CAP 定理针对管理共享数据的分布式系统的三大特性：C、A、P。）</li><li>C. According to the CAP theorem, at least one of the three properties must be sacrificed when a network partition occurs.（根据 CAP 定理，三者中必须牺牲其一。）</li><li>D. For many applications, it is a practical choice to sacrifice strong consistency to provide immediate availability and eventual consistency.（对许多应用而言，牺牲强一致性以换取即时可用性与最终一致性是常见选择。）</li></ul>
+<p><strong>Answer &amp; Explanation / 答案与解析：</strong> <strong>A.</strong><span class="cn-line">The CAP theorem (Brewer&#x27;s theorem) proves that a distributed shared-data system can <strong>guarantee at most two</strong> of the three properties—Consistency (C), Availability (A), and Partition Tolerance (P)—simultaneously. Since network partitions are unavoidable in distributed systems, architects typically choose between CP and AP (eventual consistency).</span><span class="cn-line">CAP 定理证明分布式系统<strong>不可能同时满足 C、A、P 三者</strong>，最多只能满足其二；在网络分区不可避免时，只能在 C 与 A 之间权衡。</span></p>
+<hr>
+      <div class="pager">
+        <a href="10%20Chapter%2011%20Usability.html">← 上一章：Ch 11 · 易用性 Usability</a>
+        <a href="12%20Chapter%2013%20Patterns%20and%20Tactics.html">下一章：Ch 13 · 架构模式与策略 →</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ch 09 · 安全性 Security — 软件体系结构期末速通复习指南</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">📚 软件体系结构 · 速通索引</a>
+<div class="part-label">Part I · 软件体系结构导论</div><ul>
+<li><a href="01%20Chapter%2001%20What%20Is%20Software%20Architecture.html">Ch 01 · 什么是软件体系结构？</a>
+</li>
+<li><a href="02%20Chapter%2002%20Why%20Is%20Software%20Architecture%20Important.html">Ch 02 · 为什么软件体系结构重要？</a>
+</li>
+</ul>
+<div class="part-label">Part II · 质量属性（考试最核心）</div><ul>
+<li><a href="03%20Chapter%2004%20Understanding%20Quality%20Attributes.html">Ch 04 · 理解质量属性</a>
+</li>
+<li><a href="04%20Chapter%2005%20Availability.html">Ch 05 · 可用性 Availability</a>
+</li>
+<li><a href="05%20Chapter%2006%20Interoperability.html">Ch 06 · 互操作性 Interoperability</a>
+</li>
+<li><a href="06%20Chapter%2007%20Modifiability%20%26%20Pub-Sub.html">Ch 07 · 可修改性与发布订阅</a>
+</li>
+<li><a href="07%20Chapter%2008%20Performance%20%26%20Scheduling.html">Ch 08 · 性能与任务调度</a>
+</li>
+<li><a href="08%20Chapter%2009%20Security.html" class="active">Ch 09 · 安全性 Security</a>
+<ul class="sub-toc">
+<li><a href="#sec-1">9.1 Definition, CIA Triad &amp; Supporting Characteristics（定义、CIA 三要素与核心概念）</a></li>
+<li><a href="#sec-2">9.2 Security General &amp; Sample Concrete Scenario（通用场景与示例）</a></li>
+<li><a href="#sec-3">9.3 Security Tactics Tree（安全性策略树 — 必考！）</a></li>
+<li><a href="#sec-4">9.4 Chapter 09 Real Examples &amp; Solutions（本章资料真题与解析）</a></li>
+</ul>
+</li>
+<li><a href="09%20Chapter%2010%20Testability.html">Ch 10 · 可测试性 Testability</a>
+</li>
+<li><a href="10%20Chapter%2011%20Usability.html">Ch 11 · 易用性 Usability</a>
+</li>
+<li><a href="11%20Chapter%2012%20Other%20Quality%20Attributes.html">Ch 12 · 其他质量属性 &amp; ISO 25010</a>
+</li>
+</ul>
+<div class="part-label">Part III · 架构模式、策略与建模分析</div><ul>
+<li><a href="12%20Chapter%2013%20Patterns%20and%20Tactics.html">Ch 13 · 架构模式与策略</a>
+</li>
+<li><a href="13%20Chapter%2014%20Modeling%20and%20Analysis.html">Ch 14 · 质量属性建模与分析</a>
+</li>
+</ul>
+<div class="part-label">Part IV · 生命周期中的软件架构</div><ul>
+<li><a href="14%20Chapter%2015%20Architectures%20in%20Agile%20Projects.html">Ch 15 · 敏捷项目中的架构</a>
+</li>
+<li><a href="15%20Chapter%2016%20Architecture%20and%20Requirements.html">Ch 16 · 架构与需求（ASR / QAW / Utility Tree）</a>
+</li>
+<li><a href="16%20Chapter%2017%20Designing%20an%20Architecture%20%28ADD%29.html">Ch 17 · 设计架构（ADD）</a>
+</li>
+<li><a href="17%20Chapter%2019%20Implementation%20and%20Testing.html">Ch 19 · 架构、实现与测试</a>
+</li>
+<li><a href="18%20Chapter%2021%20Architecture%20Evaluation%20%28ATAM%29.html">Ch 21 · 架构评估（ATAM）</a>
+</li>
+</ul>
+<div class="part-label">Part V · 综合大题实战与考前急救</div><ul>
+<li><a href="19%20%E7%BB%BC%E5%90%88%E5%A4%A7%E9%A2%98%E5%AE%9E%E6%88%98%202025%20mHealth%20%26%20%E6%94%BF%E5%8A%A1%E5%A4%A7%E6%95%B0%E6%8D%AE%E5%B9%B3%E5%8F%B0.html">综合大题实战（2025 mHealth &amp; 政务大数据）</a>
+</li>
+<li><a href="20%20%E8%80%83%E5%89%8D%E6%80%A5%E6%95%91%E9%80%9F%E8%AE%B0%E8%A1%A8%E4%B8%8E%E4%B8%87%E8%83%BD%E5%8F%A5%E5%BC%8F.html">考前急救速记表与万能英文句式</a>
+</li>
+</ul>
+  </aside>
+  <div class="content-wrap">
+    
+<nav class="topbar">
+  <a href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">📖 本指南索引目录</a>
+  <a href="../00%20%E8%AF%BE%E7%A8%8B%E6%A6%82%E8%A7%88.html">课程概览</a>
+  <a href="../%E8%BD%AF%E4%BB%B6%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84%E6%9C%9F%E6%9C%AB%E9%80%9F%E9%80%9A%E5%A4%8D%E4%B9%A0%E6%8C%87%E5%8D%97.html">整本单页版</a>
+  <a href="../../%E8%AF%BE%E7%A8%8B%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html">总资料索引</a>
+  <button class="print-btn" onclick="window.print()">打印 / 导出本页 PDF</button>
+</nav>
+
+    <main>
+      <div style="font-size:0.84rem;color:#64748b;margin-bottom:6px;">Part II · 质量属性（考试最核心） &nbsp;·&nbsp; 重要度 ★★★★★</div>
+      <h1 class="chapter-title">Chapter 09 — Security（安全性）★★★★★</h1>
+<div class="callout"><p><strong>小白通俗理解</strong>：安全性就是<strong>“保护好系统的数据和服务，不让坏人偷看/篡改/搞垮，同时让好人正常用”</strong>。记住安全铁三角 <strong>CIA</strong>（机密性 Confidentiality、完整性 Integrity、可用性 Availability）和两个高频考点：<strong>认证 Authentication（你是谁？）vs 授权 Authorization（你能干什么？）</strong>。策略树可以按“攻城防卫战”记四阶段：<strong>侦察敌情（Detect）→ 筑墙御敌（Resist）→ 反击响应（React）→ 战后审计与修复（Recover）</strong>。</p></div>
+<h2 id="sec-1">9.1 Definition, CIA Triad &amp; Supporting Characteristics（定义、CIA 三要素与核心概念）</h2>
+<ul><li><strong>Security is a measure of the system&#x27;s ability to protect data and information from unauthorized access while still providing access to people and systems that are authorized.</strong><span class="cn-line">安全性是衡量系统在保护数据与信息免受未授权访问的同时，仍能为合法授权人员和系统提供访问的能力。</span></li><li><strong>Attack:</strong> An action taken against a computer system with the intention of doing harm (unauthorized access/modification, or Denial-of-Service).<span class="cn-line">攻击：意图对计算机系统造成危害的行为（未授权访问/篡改，或拒绝服务攻击 DoS）。</span></li><li><strong>CIA Triad（安全三要素 — 2025 选择题考点）:</strong><ol><li><strong>Confidentiality（保密性/机密性）:</strong> Data or services are protected from unauthorized access (e.g., hackers cannot read your tax returns).（数据或服务不被未授权方查看。）</li><li><strong>Integrity（完整性）:</strong> Data or services are protected from unauthorized manipulation (e.g., your exam grade cannot be tampered with).（数据或服务不被未授权篡改。）</li><li><strong>Availability（可用性）:</strong> The system remains available for legitimate use even under attack (e.g., resisting a DoS attack).（系统在攻击下仍对合法用户可用。）</li></ol></li><li><strong>Key Supporting Characteristics:</strong><ul><li><strong>Authentication（认证 — WHO are you?）:</strong> Verifies the identity of the parties to ensure they are truly who they claim to be.（验证“你是谁”。）</li><li><strong>Authorization（授权 — WHAT can you do?）:</strong> Grants an authenticated user privileges to access resources or perform specific tasks.（决定“你能做什么”。）</li><li><strong>Non-repudiation（不可否认性）:</strong> Guarantees that a transaction cannot later be denied by the sender or receiver.（确保操作事后不可抵赖。）</li></ul></li></ul>
+<h2 id="sec-2">9.2 Security General &amp; Sample Concrete Scenario（通用场景与示例）</h2>
+<ul><li><strong>Sample Concrete Scenario (教材必背示例):</strong><span class="cn-line"><em>A disgruntled employee from a remote location attempts to modify the pay rate table during normal operations. The system maintains an audit trail and the correct data is restored within a day.</em></span><span class="cn-line">一名不满的员工在正常运行期间从远程位置试图修改工资表。系统维护审计记录，并在一天内恢复正确数据。</span><ul><li><strong>Source:</strong> A disgruntled employee（不满员工） | <strong>Stimulus:</strong> Unauthorized attempt to modify pay rate table（未授权修改工资表尝试） | <strong>Artifact:</strong> System with pay rate table（含工资表的系统） | <strong>Environment:</strong> Normal operation（正常运行） | <strong>Response:</strong> Maintains an audit trail &amp; restores data（维护审计日志并恢复数据） | <strong>Response Measure:</strong> Correct data restored within 1 day（一天内恢复正确数据）。</li></ul></li></ul>
+<h2 id="sec-3">9.3 Security Tactics Tree（安全性策略树 — 必考！）</h2>
+<figure class="image"><a href="../素材/06.06%20Chapter%2009%20Security%20－%20第九章：安全性/原图/图片%20004.png" target="_blank" rel="noopener" title="点击查看高清原图"><img src="../素材/06.06%20Chapter%2009%20Security%20－%20第九章：安全性/原图/图片%20004.png" alt="Security Tactics Tree" loading="lazy" decoding="async"></a><figcaption>图 9.1 Security Tactics Tree（安全性策略树：检测 · 抵御 · 反应 · 恢复）</figcaption></figure>
+<ol><li><strong>Detect Attacks（检测攻击）:</strong><ul><li><strong>Detect Intrusion（检测入侵）:</strong> Compare network traffic/requests against a database of known malicious signatures or anomaly profiles (IDS).（将流量/请求与已知攻击特征库或异常模式比对。）</li><li><strong>Detect Service Denial（检测服务拒绝）:</strong> Compare incoming traffic patterns against historic DoS attack profiles.（识别 DoS 流量特征。）</li><li><strong>Verify Message Integrity（验证消息完整性）:</strong> Use checksums or cryptographic hashes to verify messages/files were not tampered with.（用校验和或哈希验证防篡改。）</li><li><strong>Detect Message Delay（检测消息延迟）:</strong> Inspect delivery timing to spot suspicious delays such as man-in-the-middle (MITM) attacks.（监测传输异常延迟以识别中间人攻击。）</li></ul></li><li><strong>Resist Attacks（抵御攻击）:</strong><ul><li><strong>Identify Actors（识别行为者）:</strong> Identify the source of external input (e.g., user ID, IP address).（识别外部输入来源。）</li><li><strong>Authenticate Actors（认证行为者）:</strong> Verify identity (passwords, biometrics, digital certificates).（验证身份真伪。）</li><li><strong>Authorize Actors（授权行为者）:</strong> Enforce access control rights (RBAC, ACL) for authenticated users.（控制访问权限。）</li><li><strong>Limit Access（限制访问）:</strong> Restrict access to memory, network connections, or access points (e.g., DMZ, firewall rules).（限制对资源和访问点的访问。）</li><li><strong>Limit Exposure（限制暴露）:</strong> Minimize the attack surface by exposing the fewest possible entry points (e.g., closing unused ports, single firewall entry).（关闭多余端口、最小化攻击面。）</li><li><strong>Encrypt Data（加密数据）:</strong> Protect data in transit (TLS/HTTPS) and at rest (AES) from unauthorized disclosure.（传输与存储加密。）</li><li><strong>Separate Entities（分离实体）:</strong> Isolate sensitive components on separate physical servers, virtual machines, or air-gapped networks.（物理机/虚拟机隔离以防攻击扩散。）</li><li><strong>Change Default Settings（更改默认设置）:</strong> Force users to replace insecure default passwords/configurations.（强制修改默认密码与配置。）</li></ul></li><li><strong>React to Attacks（对攻击作出反应）:</strong><ul><li><strong>Revoke Access（撤销权限）:</strong> Immediately cut access to sensitive resources when an attack is suspected.（怀疑被攻破时立即撤销权限。）</li><li><strong>Lock Computer（锁定账户/主机）:</strong> Lock out an account or machine after repeated failed login attempts.（多次失败尝试后锁定。）</li><li><strong>Inform Actors（通知相关者）:</strong> Alert administrators, operators, or cooperating systems.（通知运维或联动系统。）</li></ul></li><li><strong>Recover from Attacks（从攻击中恢复）:</strong><ul><li><strong>Maintain Audit Trail（维护审计日志）:</strong> Record all access and modification attempts to support forensics, accountability, and non-repudiation.（记录日志以便溯源追责与恢复。）</li><li><strong>Restore（恢复）:</strong> See Availability recovery tactics (backups, rollback, redundancy).（借助备份、回滚等可用性策略恢复。）</li></ul></li></ol>
+<h2 id="sec-4">9.4 Chapter 09 Real Examples &amp; Solutions（本章资料真题与解析）</h2>
+<h3>Example 9.1 <code>[样卷简答真题 1.12 &amp; 课后作业 Ch09]</code>（场景与设计题 — 真题原题！）</h3>
+<p><strong>Question:</strong> (1) Write a concrete <strong>Security</strong> scenario for an Automatic Teller Machine (ATM). (2) How would you modify the ATM&#x27;s software/system design to satisfy this scenario?<span class="cn-line">（1）请为自动取款机（ATM）编写一个具体的<strong>安全性</strong>场景。（2）你会如何修改 ATM 的设计以满足该场景？</span></p>
+<p><strong>Answer &amp; Explanation / 答案与解析：</strong></p>
+<ul><li><strong>(1) Concrete Security Scenario (SSEARR):</strong><ul><li><strong>Source:</strong> An unauthorized attacker / malicious network interceptor.（未授权攻击者 / 恶意网络窃听者。）</li><li><strong>Stimulus:</strong> Attempts to intercept or tamper with account PIN and withdrawal transaction data sent between the ATM and the bank backend.（试图截获或篡改 ATM 与银行后台之间传输的密码和取款交易数据。）</li><li><strong>Environment:</strong> During normal online operation over the bank&#x27;s network.（在银行网络正常在线运行期间。）</li><li><strong>Artifact:</strong> ATM network interface and transaction processing service.（ATM 网络接口与交易处理服务。）</li><li><strong>Response:</strong> The system blocks unauthorized tampering, protects transaction confidentiality, records the event in an audit trail, and notifies bank security operators.（系统阻止未授权篡改、保护机密性、记录审计日志并通知银行安全人员。）</li><li><strong>Response Measure:</strong> 100% of intercepted packets remain unreadable, tampering is detected within 2 seconds, and compromised accounts are locked after 3 failed PIN attempts.（100% 截获数据包不可读，2 秒内检出篡改，连续 3 次输错密码即锁卡。）</li></ul></li><li><strong>(2) Design Modifications (Tactics applied):</strong><ol><li><strong>Encrypt Data &amp; Verify Message Integrity:</strong> Use end-to-end TLS encryption and cryptographic message authentication codes (MAC/hash) between the ATM and bank server.（端到端加密与消息哈希完整性校验。）</li><li><strong>Authenticate Actors &amp; Lock Computer:</strong> Enforce two-factor authentication (physical card + PIN / biometric) and lock the card after 3 failed PIN attempts.（双因素认证与失败锁定。）</li><li><strong>Limit Exposure &amp; Separate Entities:</strong> Place ATM backend servers behind a firewall/private VPN, close unused ports, and isolate sensitive account databases.（防火墙/专网隔离、关闭多余端口。）</li><li><strong>Maintain Audit Trail &amp; Detect Intrusion:</strong> Log every transaction and monitor anomalous high-frequency withdrawals in real time.（全程审计日志与实时异常入侵检测。）</li></ol></li></ul>
+<h3>Example 9.2 <code>[2024 期末简答真题 &amp; 课后作业 Ch09]</code>（简答题）</h3>
+<p><strong>Question:</strong> List examples of critical resources for security that might become <strong>exhausted</strong> during an attack, and explain how to defend against them.<span class="cn-line">列举在安全攻击中可能被<strong>耗尽</strong>的关键安全资源示例，并说明如何防御。</span></p>
+<p><strong>Answer &amp; Explanation / 答案与解析：</strong></p>
+<ul><li><strong>Exhaustible Critical Resources:</strong><ol><li><strong>Network bandwidth &amp; connection pools</strong> (exhausted by DDoS / SYN flood attacks).（网络带宽与连接池，被 DDoS/SYN 洪泛耗尽。）</li><li><strong>CPU &amp; memory</strong> (exhausted by application-layer CC attacks or algorithmic complexity attacks).（CPU 与内存，被 CC 攻击耗尽。）</li><li><strong>Disk storage / Log space</strong> (exhausted by log flooding or self-replicating malware).（磁盘/日志空间，被恶意日志泛洪或蠕虫填满。）</li></ol></li><li><strong>Defense Tactics:</strong> <strong>Detect Service Denial</strong> (traffic signature/anomaly monitoring), <strong>Limit Access &amp; Limit Exposure</strong> (firewalls, rate limiting, closing unused ports), and <strong>Ignore Faulty Behavior / Revoke Access</strong> (blacklisting attacking IPs).<span class="cn-line">防御策略：检测服务拒绝（流量特征与异常检测）、限制访问与暴露（防火墙、限流、关端口）、撤销权限与忽略恶意流量（封禁攻击 IP）。</span></li></ul>
+<hr>
+      <div class="pager">
+        <a href="07%20Chapter%2008%20Performance%20%26%20Scheduling.html">← 上一章：Ch 08 · 性能与任务调度</a>
+        <a href="09%20Chapter%2010%20Testability.html">下一章：Ch 10 · 可测试性 Testability →</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

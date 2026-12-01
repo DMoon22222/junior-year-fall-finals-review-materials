@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ch 11 · 易用性 Usability — 软件体系结构期末速通复习指南</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">📚 软件体系结构 · 速通索引</a>
+<div class="part-label">Part I · 软件体系结构导论</div><ul>
+<li><a href="01%20Chapter%2001%20What%20Is%20Software%20Architecture.html">Ch 01 · 什么是软件体系结构？</a>
+</li>
+<li><a href="02%20Chapter%2002%20Why%20Is%20Software%20Architecture%20Important.html">Ch 02 · 为什么软件体系结构重要？</a>
+</li>
+</ul>
+<div class="part-label">Part II · 质量属性（考试最核心）</div><ul>
+<li><a href="03%20Chapter%2004%20Understanding%20Quality%20Attributes.html">Ch 04 · 理解质量属性</a>
+</li>
+<li><a href="04%20Chapter%2005%20Availability.html">Ch 05 · 可用性 Availability</a>
+</li>
+<li><a href="05%20Chapter%2006%20Interoperability.html">Ch 06 · 互操作性 Interoperability</a>
+</li>
+<li><a href="06%20Chapter%2007%20Modifiability%20%26%20Pub-Sub.html">Ch 07 · 可修改性与发布订阅</a>
+</li>
+<li><a href="07%20Chapter%2008%20Performance%20%26%20Scheduling.html">Ch 08 · 性能与任务调度</a>
+</li>
+<li><a href="08%20Chapter%2009%20Security.html">Ch 09 · 安全性 Security</a>
+</li>
+<li><a href="09%20Chapter%2010%20Testability.html">Ch 10 · 可测试性 Testability</a>
+</li>
+<li><a href="10%20Chapter%2011%20Usability.html" class="active">Ch 11 · 易用性 Usability</a>
+<ul class="sub-toc">
+<li><a href="#sec-1">11.1 Definition &amp; Five Areas（定义与五大方面）</a></li>
+<li><a href="#sec-2">11.2 Usability Tactics Tree（易用性策略树）</a></li>
+<li><a href="#sec-3">11.3 Chapter 11 Real Examples &amp; Solutions（本章资料真题与解析）</a></li>
+</ul>
+</li>
+<li><a href="11%20Chapter%2012%20Other%20Quality%20Attributes.html">Ch 12 · 其他质量属性 &amp; ISO 25010</a>
+</li>
+</ul>
+<div class="part-label">Part III · 架构模式、策略与建模分析</div><ul>
+<li><a href="12%20Chapter%2013%20Patterns%20and%20Tactics.html">Ch 13 · 架构模式与策略</a>
+</li>
+<li><a href="13%20Chapter%2014%20Modeling%20and%20Analysis.html">Ch 14 · 质量属性建模与分析</a>
+</li>
+</ul>
+<div class="part-label">Part IV · 生命周期中的软件架构</div><ul>
+<li><a href="14%20Chapter%2015%20Architectures%20in%20Agile%20Projects.html">Ch 15 · 敏捷项目中的架构</a>
+</li>
+<li><a href="15%20Chapter%2016%20Architecture%20and%20Requirements.html">Ch 16 · 架构与需求（ASR / QAW / Utility Tree）</a>
+</li>
+<li><a href="16%20Chapter%2017%20Designing%20an%20Architecture%20%28ADD%29.html">Ch 17 · 设计架构（ADD）</a>
+</li>
+<li><a href="17%20Chapter%2019%20Implementation%20and%20Testing.html">Ch 19 · 架构、实现与测试</a>
+</li>
+<li><a href="18%20Chapter%2021%20Architecture%20Evaluation%20%28ATAM%29.html">Ch 21 · 架构评估（ATAM）</a>
+</li>
+</ul>
+<div class="part-label">Part V · 综合大题实战与考前急救</div><ul>
+<li><a href="19%20%E7%BB%BC%E5%90%88%E5%A4%A7%E9%A2%98%E5%AE%9E%E6%88%98%202025%20mHealth%20%26%20%E6%94%BF%E5%8A%A1%E5%A4%A7%E6%95%B0%E6%8D%AE%E5%B9%B3%E5%8F%B0.html">综合大题实战（2025 mHealth &amp; 政务大数据）</a>
+</li>
+<li><a href="20%20%E8%80%83%E5%89%8D%E6%80%A5%E6%95%91%E9%80%9F%E8%AE%B0%E8%A1%A8%E4%B8%8E%E4%B8%87%E8%83%BD%E5%8F%A5%E5%BC%8F.html">考前急救速记表与万能英文句式</a>
+</li>
+</ul>
+  </aside>
+  <div class="content-wrap">
+    
+<nav class="topbar">
+  <a href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">📖 本指南索引目录</a>
+  <a href="../00%20%E8%AF%BE%E7%A8%8B%E6%A6%82%E8%A7%88.html">课程概览</a>
+  <a href="../%E8%BD%AF%E4%BB%B6%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84%E6%9C%9F%E6%9C%AB%E9%80%9F%E9%80%9A%E5%A4%8D%E4%B9%A0%E6%8C%87%E5%8D%97.html">整本单页版</a>
+  <a href="../../%E8%AF%BE%E7%A8%8B%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html">总资料索引</a>
+  <button class="print-btn" onclick="window.print()">打印 / 导出本页 PDF</button>
+</nav>
+
+    <main>
+      <div style="font-size:0.84rem;color:#64748b;margin-bottom:6px;">Part II · 质量属性（考试最核心） &nbsp;·&nbsp; 重要度 ★★★★</div>
+      <h1 class="chapter-title">Chapter 11 — Usability（易用性）★★★★</h1>
+<div class="callout"><p><strong>小白通俗理解</strong>：千万别把 <strong>Usability（易用性：好不好用、学得快不快）</strong> 和 <strong>Availability（可用性：能不能用、宕不宕机）</strong> 搞混！易用性策略树分两个视角：① <strong>用户主动掌控</strong>（Support User Initiative：取消、撤销、暂停/继续、批量聚合）；② <strong>系统贴心帮忙</strong>（Support System Initiative：记住任务进度、记住用户习惯、记住系统状态给进度条提示）。</p></div>
+<h2 id="sec-1">11.1 Definition &amp; Five Areas（定义与五大方面）</h2>
+<ul><li><strong>Usability is concerned with how easy it is for the user to accomplish a desired task and the kind of user support the system provides.</strong><span class="cn-line">易用性关注用户完成期望任务的难易程度，以及系统提供的用户支持。</span></li><li><strong>Usability is one of the cheapest and easiest ways to improve a system&#x27;s quality.</strong><span class="cn-line">易用性是提升系统质量最经济、最简单的方法之一。</span></li><li><strong>Five areas of usability:</strong> ① Learning system features（学习系统特性）; ② Using a system efficiently（高效使用）; ③ Minimizing the impact of errors（最小化错误影响）; ④ Adapting the system to user needs（适应用户需求）; ⑤ Increasing confidence and satisfaction（增强信心和满意度）.</li><li><strong>Sample Concrete Scenario (教材必背示例):</strong><span class="cn-line"><em>The user downloads a new application and is using it productively after two minutes of experimentation.</em></span><span class="cn-line">用户下载一个新应用程序，并在两分钟的摸索后就能高效地使用它。</span></li></ul>
+<h2 id="sec-2">11.2 Usability Tactics Tree（易用性策略树）</h2>
+<figure class="image"><a href="../素材/06.08%20Chapter%2011%20Usability%20－%20第十一章：易用性/原图/图片%20005.jpg" target="_blank" rel="noopener" title="点击查看高清原图"><img src="../素材/06.08%20Chapter%2011%20Usability%20－%20第十一章：易用性/原图/图片%20005.jpg" alt="Usability Tactics Tree" loading="lazy" decoding="async"></a><figcaption>图 11.1 Usability Tactics Tree（易用性策略树：终端用户视角 · 系统视角）</figcaption></figure>
+<ol><li><strong>Support User Initiative（支持用户主导 — 终端用户视角）:</strong><ul><li><strong>Cancel（取消）:</strong> Listen for cancel requests, terminate the running command, free resources, and notify collaborating components.（终止正在进行的操作并释放资源。）</li><li><strong>Undo / Restore（撤销/恢复）:</strong> Maintain sufficient state history so an earlier state can be restored after a user mistake.（保存足够状态信息以撤销误操作。）</li><li><strong>Pause/Resume（暂停/恢复）:</strong> Temporarily free resources during long-running operations (e.g., file downloads) so users can resume later.（长耗时操作支持暂停与继续。）</li><li><strong>Aggregate（聚合/批处理）:</strong> Group lower-level objects so a single user action applies to all of them, avoiding repetitive work.（将多个对象聚合以批量操作。）</li></ul></li><li><strong>Support System Initiative（支持系统主导 — 系统视角）:</strong><ul><li><strong>Maintain Task Model（维护任务模型）:</strong> Track the user&#x27;s current task context to predict what the user is trying to do and offer contextual help.（理解用户当前任务上下文并提供针对性帮助。）</li><li><strong>Maintain User Model（维护用户模型）:</strong> Store user preferences, skill level, and behavior history to personalize assistance (e.g., novice vs. expert mode).（记录用户习惯和熟练度以提供个性化支持。）</li><li><strong>Maintain System Model（维护系统模型）:</strong> Maintain an explicit model of the system&#x27;s own state to give accurate feedback (e.g., progress bar / estimated remaining time).（掌握自身状态以便向用户提供准确进度反馈。）</li></ul></li></ol>
+<h2 id="sec-3">11.3 Chapter 11 Real Examples &amp; Solutions（本章资料真题与解析）</h2>
+<h3>Example 11.1 <code>[样板冲刺卷 Q4]</code>（选择题）</h3>
+<p><strong>Question:</strong> &quot;A user asks for help, and the system provides help for that context within 3 seconds&quot; is a scenario of ( ).<span class="cn-line">“用户请求帮助，系统在 3 秒内提供针对该上下文的帮助”属于（ ）的质量属性场景。</span></p>
+<ul><li>A. Security | B. Usability | C. Performance | D. Availability</li></ul>
+<p><strong>Answer &amp; Explanation / 答案与解析：</strong> <strong>B (Usability / 易用性).</strong><span class="cn-line">Providing context-sensitive help relies on the <strong>Maintain Task Model</strong> usability tactic to help users learn and accomplish tasks efficiently.</span><span class="cn-line">提供上下文相关的帮助对应易用性中的<strong>维护任务模型（Maintain Task Model）</strong>策略。</span></p>
+<hr>
+      <div class="pager">
+        <a href="09%20Chapter%2010%20Testability.html">← 上一章：Ch 10 · 可测试性 Testability</a>
+        <a href="11%20Chapter%2012%20Other%20Quality%20Attributes.html">下一章：Ch 12 · 其他质量属性 &amp; ISO 25010 →</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

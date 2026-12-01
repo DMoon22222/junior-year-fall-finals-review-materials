@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ch 16 · 架构与需求（ASR / QAW / Utility Tree） — 软件体系结构期末速通复习指南</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">📚 软件体系结构 · 速通索引</a>
+<div class="part-label">Part I · 软件体系结构导论</div><ul>
+<li><a href="01%20Chapter%2001%20What%20Is%20Software%20Architecture.html">Ch 01 · 什么是软件体系结构？</a>
+</li>
+<li><a href="02%20Chapter%2002%20Why%20Is%20Software%20Architecture%20Important.html">Ch 02 · 为什么软件体系结构重要？</a>
+</li>
+</ul>
+<div class="part-label">Part II · 质量属性（考试最核心）</div><ul>
+<li><a href="03%20Chapter%2004%20Understanding%20Quality%20Attributes.html">Ch 04 · 理解质量属性</a>
+</li>
+<li><a href="04%20Chapter%2005%20Availability.html">Ch 05 · 可用性 Availability</a>
+</li>
+<li><a href="05%20Chapter%2006%20Interoperability.html">Ch 06 · 互操作性 Interoperability</a>
+</li>
+<li><a href="06%20Chapter%2007%20Modifiability%20%26%20Pub-Sub.html">Ch 07 · 可修改性与发布订阅</a>
+</li>
+<li><a href="07%20Chapter%2008%20Performance%20%26%20Scheduling.html">Ch 08 · 性能与任务调度</a>
+</li>
+<li><a href="08%20Chapter%2009%20Security.html">Ch 09 · 安全性 Security</a>
+</li>
+<li><a href="09%20Chapter%2010%20Testability.html">Ch 10 · 可测试性 Testability</a>
+</li>
+<li><a href="10%20Chapter%2011%20Usability.html">Ch 11 · 易用性 Usability</a>
+</li>
+<li><a href="11%20Chapter%2012%20Other%20Quality%20Attributes.html">Ch 12 · 其他质量属性 &amp; ISO 25010</a>
+</li>
+</ul>
+<div class="part-label">Part III · 架构模式、策略与建模分析</div><ul>
+<li><a href="12%20Chapter%2013%20Patterns%20and%20Tactics.html">Ch 13 · 架构模式与策略</a>
+</li>
+<li><a href="13%20Chapter%2014%20Modeling%20and%20Analysis.html">Ch 14 · 质量属性建模与分析</a>
+</li>
+</ul>
+<div class="part-label">Part IV · 生命周期中的软件架构</div><ul>
+<li><a href="14%20Chapter%2015%20Architectures%20in%20Agile%20Projects.html">Ch 15 · 敏捷项目中的架构</a>
+</li>
+<li><a href="15%20Chapter%2016%20Architecture%20and%20Requirements.html" class="active">Ch 16 · 架构与需求（ASR / QAW / Utility Tree）</a>
+<ul class="sub-toc">
+<li><a href="#sec-1">16.1 What Is an ASR?（什么是架构显著需求？）</a></li>
+<li><a href="#sec-2">16.2 Four Ways to Gather ASRs（获取 ASR 的四种途径 — 2025 简答真题！）</a></li>
+<li><a href="#sec-3">16.3 Utility Tree（效用树 — 必画！必背四级结构！）</a></li>
+<li><a href="#sec-4">16.4 Chapter 16 Real Examples &amp; Solutions（本章资料真题与解析）</a></li>
+</ul>
+</li>
+<li><a href="16%20Chapter%2017%20Designing%20an%20Architecture%20%28ADD%29.html">Ch 17 · 设计架构（ADD）</a>
+</li>
+<li><a href="17%20Chapter%2019%20Implementation%20and%20Testing.html">Ch 19 · 架构、实现与测试</a>
+</li>
+<li><a href="18%20Chapter%2021%20Architecture%20Evaluation%20%28ATAM%29.html">Ch 21 · 架构评估（ATAM）</a>
+</li>
+</ul>
+<div class="part-label">Part V · 综合大题实战与考前急救</div><ul>
+<li><a href="19%20%E7%BB%BC%E5%90%88%E5%A4%A7%E9%A2%98%E5%AE%9E%E6%88%98%202025%20mHealth%20%26%20%E6%94%BF%E5%8A%A1%E5%A4%A7%E6%95%B0%E6%8D%AE%E5%B9%B3%E5%8F%B0.html">综合大题实战（2025 mHealth &amp; 政务大数据）</a>
+</li>
+<li><a href="20%20%E8%80%83%E5%89%8D%E6%80%A5%E6%95%91%E9%80%9F%E8%AE%B0%E8%A1%A8%E4%B8%8E%E4%B8%87%E8%83%BD%E5%8F%A5%E5%BC%8F.html">考前急救速记表与万能英文句式</a>
+</li>
+</ul>
+  </aside>
+  <div class="content-wrap">
+    
+<nav class="topbar">
+  <a href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">📖 本指南索引目录</a>
+  <a href="../00%20%E8%AF%BE%E7%A8%8B%E6%A6%82%E8%A7%88.html">课程概览</a>
+  <a href="../%E8%BD%AF%E4%BB%B6%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84%E6%9C%9F%E6%9C%AB%E9%80%9F%E9%80%9A%E5%A4%8D%E4%B9%A0%E6%8C%87%E5%8D%97.html">整本单页版</a>
+  <a href="../../%E8%AF%BE%E7%A8%8B%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html">总资料索引</a>
+  <button class="print-btn" onclick="window.print()">打印 / 导出本页 PDF</button>
+</nav>
+
+    <main>
+      <div style="font-size:0.84rem;color:#64748b;margin-bottom:6px;">Part IV · 生命周期中的软件架构 &nbsp;·&nbsp; 重要度 ★★★★★</div>
+      <h1 class="chapter-title">Chapter 16 — Architecture and Requirements（架构与需求：ASR、QAW、Utility Tree）★★★★★</h1>
+<div class="callout"><p><strong>小白通俗理解</strong>：一份几百页的需求文档里，并不是每句话都会影响架构（比如“把按钮改成绿色”就和架构无关，但“双十一要扛住每秒 10 万并发”会直接决定你的整个架构！）。那些对架构有重大影响的需求叫 <strong>ASR（架构显著需求）</strong>。本章必考三大件：<strong>① 找 ASR 的 4 种途径；② QAW（质量属性研讨会）8 个步骤；③ Utility Tree（效用树）的四级结构与 <code>(H/M/L, H/M/L)</code> 优先级标法！</strong></p></div>
+<h2 id="sec-1">16.1 What Is an ASR?（什么是架构显著需求？）</h2>
+<ul><li><strong>An Architecturally Significant Requirement (ASR) is a requirement that has a profound effect on the architecture.</strong><span class="cn-line">架构显著需求（ASR）是对软件架构产生深远影响的需求。</span></li><li><strong>Two defining characteristics of an ASR:</strong><span class="cn-line">ASR 的两大核心特征：</span><ol><li><strong>Profound impact on architecture:</strong> Including this requirement would likely result in a completely different architecture than omitting it.（对架构有深远影响：有无该需求会导致截然不同的架构。）</li><li><strong>High business or mission value:</strong> It holds high value to important stakeholders.（具有高商业或任务价值。）</li></ol></li><li><strong>Why must architects distinguish ASRs from ordinary requirements?</strong> Most functional requirements do not affect architecture; focusing on ASRs lets architects prioritize limited design time on the critical drivers that shape system structure and quality.<span class="cn-line">为何要区分 ASR 与普通需求：大多数普通功能细节不影响架构；区分 ASR 能让架构师把有限精力聚焦在决定系统结构与成败的关键驱动因素上。</span></li></ul>
+<h2 id="sec-2">16.2 Four Ways to Gather ASRs（获取 ASR 的四种途径 — 2025 简答真题！）</h2>
+<ol><li><strong>From Requirements Documents（从需求文档获取）— 为什么往往不够用？</strong><ul><li>Many projects lack detailed, maintained requirements docs; standard docs focus on functionality rather than quality attributes; QAs are captured vaguely (e.g., <em>&quot;The system shall be modular&quot;</em>); and many ASRs derive from organizational <strong>business goals</strong> not even written in the SRS.</li><li>局限性：很多项目没有高质量文档；普通文档重功能轻质量；质量描述模糊不可测；且很多 ASR 源于组织商业目标而非需求说明书。</li></ul></li><li><strong>By Interviewing Stakeholders（访谈利益相关者）:</strong><ul><li>The surest way to discover what stakeholders really need; outputs a list of <strong>architectural drivers</strong> and a set of stakeholder-prioritized <strong>QA scenarios</strong>.</li><li>访谈是了解干系人真实需求最可靠的方式，产出架构驱动因素列表与排好优先级的质量属性场景。</li></ul></li><li><strong>By Understanding Business Goals &amp; Running a QAW（理解商业目标 &amp; 质量属性研讨会）:</strong><ul><li><strong>QAW (Quality Attribute Workshop)</strong> is a facilitated, stakeholder-focused method to <strong>generate, prioritize, and refine quality attribute scenarios BEFORE the software architecture is completed</strong>.</li><li>QAW 是在<strong>软件架构完成之前</strong>，引导干系人生成、排序并细化质量属性场景的研讨方法。</li><li><strong>The 8 Steps of QAW（QAW 八步法 — 选择题常考！）:</strong><ol><li><strong>QAW Presentation and Introductions</strong>（介绍 QAW 动机与步骤）</li><li><strong>Business/Mission Presentation</strong>（展示商业/任务背景、约束与已知 QA）</li><li><strong>Architectural Plan Presentation</strong>（架构师展示当前初步架构计划）</li><li><strong>Identification of Architectural Drivers</strong>（识别并确认关键架构驱动因素）</li><li><strong>Scenario Brainstorming</strong>（干系人头脑风暴提出场景，至少覆盖每个驱动因素）</li><li><strong>Scenario Consolidation</strong>（合并相似场景）</li><li><strong>Scenario Prioritization</strong>（投票排序：每位干系人获得相当于总场景数 <strong>30%</strong> 的票数）</li><li><strong>Scenario Refinement</strong>（将排名靠前的场景细化为完整的六要素 SSEARR 形式）<span class="cn-line"><em>(⚠️ 考题陷阱：QAW 是在架构完成前收集场景，<strong>绝对不会</strong>在头脑风暴阶段“测试系统”！)</em></span></li></ol></li></ul></li><li><strong>In a Utility Tree（通过效用树整理与排序 — 综合大题必考！）:</strong></li></ol>
+<h2 id="sec-3">16.3 Utility Tree（效用树 — 必画！必背四级结构！）</h2>
+<ul><li><strong>A Utility Tree is a top-down way to record all ASRs in one place and establish their priority along two dimensions: <code>(Business/Mission Value, Architectural Impact/Difficulty)</code>, each rated <code>H</code> (High), <code>M</code> (Medium), or <code>L</code> (Low).</strong><span class="cn-line">效用树将所有 ASR 集中记录，并按两个维度评定优先级：<strong><code>(商业/任务价值, 架构影响/实现难度)</code></strong>，各取 <code>H</code>（高）、<code>M</code>（中）、<code>L</code>（低）。</span></li><li><strong>Four Fixed Levels of a Utility Tree（注意从左往右画！四级结构固定！）：</strong><ol><li><strong>Level 1 (Root):</strong> Placeholder node labeled <strong>&quot;Utility&quot;</strong>（根节点：Utility 效用）.</li><li><strong>Level 2:</strong> Broad <strong>Quality Attribute</strong> categories (e.g., Performance, Availability, Usability, Security, Modifiability)（质量属性大类）.</li><li><strong>Level 3:</strong> <strong>Attribute Refinements</strong> (e.g., Transaction response time, Throughput, Fault recovery)（属性细化/评价维度）.</li><li><strong>Level 4 (Leaves):</strong> <strong>Concrete Quality Attribute Scenarios (ASRs)</strong> tagged with <code>(H/M/L, H/M/L)</code> ratings（叶子节点：具体可测场景 + 优先级二元组）.</li></ol></li><li><strong>How to use it:</strong> ASRs rated <strong><code>(H, H)</code></strong> deserve the most architectural attention. Having too many <code>(H, H)</code> nodes is a red flag—is the system even achievable? A branch with no ASR is not necessarily an error, just a cue to check for omissions.<span class="cn-line">使用要点：<code>(H, H)</code> 场景最需优先关注；如果 <code>(H, H)</code> 太多说明系统可能不可行；无叶子节点的分支不一定是错，但需排查遗漏。</span></li></ul>
+<figure class="image"><a href="../素材/08%20SA%20讲义（四）Chapter%2015%20~%2017/原图/图片%20021.png" target="_blank" rel="noopener" title="点击查看高清原图"><img src="../素材/08%20SA%20讲义（四）Chapter%2015%20~%2017/原图/图片%20021.png" alt="Utility Tree Example" loading="lazy" decoding="async"></a><figcaption>图 16.1 Utility Tree Example（效用树四级结构与 <code>(商业价值, 架构影响)</code> 标法 — 老师标注“大题画四级树”！）</figcaption></figure>
+<h2 id="sec-4">16.4 Chapter 16 Real Examples &amp; Solutions（本章资料真题与解析）</h2>
+<h3>Example 16.1 <code>[样卷真题 1.4 &amp; 冲刺卷 Q7]</code>（选择题）</h3>
+<p><strong>Question:</strong> Which statement about <strong>QAW (Quality Attribute Workshop)</strong> is <strong>FALSE</strong>?<span class="cn-line">关于 <strong>QAW（质量属性研讨会）</strong> 的表述，哪项是<strong>错误</strong>的？</span></p>
+<ul><li>A. QAW is a method to generate, prioritize, and refine quality attribute scenarios.（QAW 用于生成、排序和细化质量属性场景。）</li><li>B. QAW is used to elicit quality attribute requirements from stakeholders.（QAW 用于从干系人处获取质量属性需求。）</li><li>C. QAW requires testing the system during the scenario brainstorming step.（QAW 需要在场景头脑风暴步骤中测试系统。）</li><li>D. QAW helps provide rationale for why architects make certain design decisions.（QAW 有助于为架构师的决策提供依据。）</li></ul>
+<p><strong>Answer &amp; Explanation / 答案与解析：</strong> <strong>C.</strong><span class="cn-line">QAW is conducted <strong>before</strong> the architecture (let alone the system) is completed, so no system testing occurs during scenario brainstorming.</span><span class="cn-line">QAW 是在软件架构完成<strong>之前</strong>开展的需求研讨活动，头脑风暴阶段只提出场景，绝不测试系统。</span></p>
+<h3>Example 16.2 <code>[2025 期末简答真题 Q2 &amp; Q4]</code>（简答题 — 原题复现）</h3>
+<p><strong>Question (a):</strong> Describe the levels of a <strong>Utility Tree</strong> and the role of the priority tuple <code>(H, M, L)</code>.<span class="cn-line">请描述<strong>效用树</strong>的层级结构，以及优先级元组 <code>(H, M, L)</code> 的作用。</span><span class="cn-line"><strong>Answer:</strong></span><span class="cn-line">A Utility Tree has <strong>4 levels</strong> from left to right: (1) Root node <strong>&quot;Utility&quot;</strong>, (2) <strong>Quality Attributes</strong> (e.g., Performance, Availability), (3) <strong>Attribute Refinements</strong> (e.g., Latency, Recovery), and (4) Leaf nodes representing <strong>Concrete QA Scenarios (ASRs)</strong>.</span><span class="cn-line">效用树从左到右共 4 级：根节点 Utility → 质量属性 → 属性细化 → 叶子节点（具体质量属性场景/ASR）。</span><span class="cn-line">Each leaf is annotated with a two-element priority tuple <code>(Business Value, Architectural Impact)</code> using <code>H</code> (High), <code>M</code> (Medium), and <code>L</code> (Low). Its role is to prioritize ASRs so architects focus first on <strong><code>(H, H)</code></strong> scenarios—those with both high business importance and high architectural difficulty/risk—and spot whether too many <code>(H, H)</code> goals threaten feasibility.</span><span class="cn-line">每个叶子标有 <code>(商业价值, 架构影响)</code> 二元组（取值 H/M/L），作用是对 ASR 排序，引导架构师优先攻克 <code>(H, H)</code> 核心高风险需求，并检验系统整体可行性。</span></p>
+<p><strong>Question (b):</strong> Besides reading explicit requirements documents, list <strong>two other ways</strong> to find ASRs, and explain <strong>why</strong> architects must distinguish ASRs from ordinary requirements.<span class="cn-line">除了查阅显式需求文档外，再列出<strong>两种</strong>寻找 ASR 的途径，并说明为什么架构师必须区分 ASR 与普通需求。</span><span class="cn-line"><strong>Answer:</strong></span><span class="cn-line">Two other ways are: (1) <strong>Interviewing Stakeholders</strong> (or conducting a <strong>QAW — Quality Attribute Workshop</strong>), and (2) <strong>Understanding Business Goals</strong> (and organizing results in a <strong>Utility Tree</strong>).</span><span class="cn-line">另外两种途径：① 访谈干系人 / 举办质量属性研讨会（QAW）；② 理解组织商业目标（并借助效用树整理）。</span><span class="cn-line">Architects must distinguish ASRs because standard requirements documents are dominated by functional details that do not affect architecture; only ASRs have profound structural impact and high business value, so isolating them prevents wasting effort on non-architectural details.</span><span class="cn-line">区分原因：普通文档充斥大量不影响架构的细节功能；唯有 ASR 对系统结构有深远影响且具高商业价值，将其筛选出来才能聚焦核心架构设计。</span></p>
+<hr>
+      <div class="pager">
+        <a href="14%20Chapter%2015%20Architectures%20in%20Agile%20Projects.html">← 上一章：Ch 15 · 敏捷项目中的架构</a>
+        <a href="16%20Chapter%2017%20Designing%20an%20Architecture%20%28ADD%29.html">下一章：Ch 17 · 设计架构（ADD） →</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

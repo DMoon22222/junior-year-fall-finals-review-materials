@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ch 15 · 敏捷项目中的架构 — 软件体系结构期末速通复习指南</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">📚 软件体系结构 · 速通索引</a>
+<div class="part-label">Part I · 软件体系结构导论</div><ul>
+<li><a href="01%20Chapter%2001%20What%20Is%20Software%20Architecture.html">Ch 01 · 什么是软件体系结构？</a>
+</li>
+<li><a href="02%20Chapter%2002%20Why%20Is%20Software%20Architecture%20Important.html">Ch 02 · 为什么软件体系结构重要？</a>
+</li>
+</ul>
+<div class="part-label">Part II · 质量属性（考试最核心）</div><ul>
+<li><a href="03%20Chapter%2004%20Understanding%20Quality%20Attributes.html">Ch 04 · 理解质量属性</a>
+</li>
+<li><a href="04%20Chapter%2005%20Availability.html">Ch 05 · 可用性 Availability</a>
+</li>
+<li><a href="05%20Chapter%2006%20Interoperability.html">Ch 06 · 互操作性 Interoperability</a>
+</li>
+<li><a href="06%20Chapter%2007%20Modifiability%20%26%20Pub-Sub.html">Ch 07 · 可修改性与发布订阅</a>
+</li>
+<li><a href="07%20Chapter%2008%20Performance%20%26%20Scheduling.html">Ch 08 · 性能与任务调度</a>
+</li>
+<li><a href="08%20Chapter%2009%20Security.html">Ch 09 · 安全性 Security</a>
+</li>
+<li><a href="09%20Chapter%2010%20Testability.html">Ch 10 · 可测试性 Testability</a>
+</li>
+<li><a href="10%20Chapter%2011%20Usability.html">Ch 11 · 易用性 Usability</a>
+</li>
+<li><a href="11%20Chapter%2012%20Other%20Quality%20Attributes.html">Ch 12 · 其他质量属性 &amp; ISO 25010</a>
+</li>
+</ul>
+<div class="part-label">Part III · 架构模式、策略与建模分析</div><ul>
+<li><a href="12%20Chapter%2013%20Patterns%20and%20Tactics.html">Ch 13 · 架构模式与策略</a>
+</li>
+<li><a href="13%20Chapter%2014%20Modeling%20and%20Analysis.html">Ch 14 · 质量属性建模与分析</a>
+</li>
+</ul>
+<div class="part-label">Part IV · 生命周期中的软件架构</div><ul>
+<li><a href="14%20Chapter%2015%20Architectures%20in%20Agile%20Projects.html" class="active">Ch 15 · 敏捷项目中的架构</a>
+<ul class="sub-toc">
+<li><a href="#sec-1">15.1 How Much Architecture? — The Boehm &amp; Turner Sweet Spot（做多少架构？）</a></li>
+<li><a href="#sec-2">15.2 Three Pieces of Advice for Agile Architects（敏捷架构师三条建议 — 必背！）</a></li>
+<li><a href="#sec-3">15.3 Chapter 15 Real Examples &amp; Solutions（本章资料真题与解析）</a></li>
+</ul>
+</li>
+<li><a href="15%20Chapter%2016%20Architecture%20and%20Requirements.html">Ch 16 · 架构与需求（ASR / QAW / Utility Tree）</a>
+</li>
+<li><a href="16%20Chapter%2017%20Designing%20an%20Architecture%20%28ADD%29.html">Ch 17 · 设计架构（ADD）</a>
+</li>
+<li><a href="17%20Chapter%2019%20Implementation%20and%20Testing.html">Ch 19 · 架构、实现与测试</a>
+</li>
+<li><a href="18%20Chapter%2021%20Architecture%20Evaluation%20%28ATAM%29.html">Ch 21 · 架构评估（ATAM）</a>
+</li>
+</ul>
+<div class="part-label">Part V · 综合大题实战与考前急救</div><ul>
+<li><a href="19%20%E7%BB%BC%E5%90%88%E5%A4%A7%E9%A2%98%E5%AE%9E%E6%88%98%202025%20mHealth%20%26%20%E6%94%BF%E5%8A%A1%E5%A4%A7%E6%95%B0%E6%8D%AE%E5%B9%B3%E5%8F%B0.html">综合大题实战（2025 mHealth &amp; 政务大数据）</a>
+</li>
+<li><a href="20%20%E8%80%83%E5%89%8D%E6%80%A5%E6%95%91%E9%80%9F%E8%AE%B0%E8%A1%A8%E4%B8%8E%E4%B8%87%E8%83%BD%E5%8F%A5%E5%BC%8F.html">考前急救速记表与万能英文句式</a>
+</li>
+</ul>
+  </aside>
+  <div class="content-wrap">
+    
+<nav class="topbar">
+  <a href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">📖 本指南索引目录</a>
+  <a href="../00%20%E8%AF%BE%E7%A8%8B%E6%A6%82%E8%A7%88.html">课程概览</a>
+  <a href="../%E8%BD%AF%E4%BB%B6%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84%E6%9C%9F%E6%9C%AB%E9%80%9F%E9%80%9A%E5%A4%8D%E4%B9%A0%E6%8C%87%E5%8D%97.html">整本单页版</a>
+  <a href="../../%E8%AF%BE%E7%A8%8B%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html">总资料索引</a>
+  <button class="print-btn" onclick="window.print()">打印 / 导出本页 PDF</button>
+</nav>
+
+    <main>
+      <div style="font-size:0.84rem;color:#64748b;margin-bottom:6px;">Part IV · 生命周期中的软件架构 &nbsp;·&nbsp; 重要度 ★★★</div>
+      <h1 class="chapter-title">Chapter 15 — Architectures in Agile Projects（敏捷项目中的架构）★★★</h1>
+<div class="callout"><p><strong>小白通俗理解</strong>：敏捷开发强调“小步快跑、拥抱变化”，那敏捷项目还要不要提前做架构设计？答案是：<strong>看项目规模和需求稳定性！</strong> 本章记住两件必考的事：① <strong>Boehm &amp; Turner 甜蜜点（Sweet Spot）图</strong>（项目越大，前期架构投入越划算，否则后期返工时间爆炸）；② <strong>敏捷架构师的 3 条建议</strong>（2025 简答题直接考了怎么权衡敏捷与架构！）。</p></div>
+<h2 id="sec-1">15.1 How Much Architecture? — The Boehm &amp; Turner Sweet Spot（做多少架构？）</h2>
+<ul><li><strong>Agility is the ability to create and respond to change in order to profit in a turbulent business environment.</strong><span class="cn-line">敏捷性是在动荡商业环境中创造和响应变化以获取收益的能力。</span></li><li><strong>Trade-off between two schedule-adding activities:</strong><span class="cn-line">两条会拉长项目工期的活动之间存在权衡：</span><ol><li><strong>Up-front architecture design and risk resolution</strong>（前期架构设计与风险识别解决投入）;</li><li><strong>Rework caused by fixing defects and handling changes</strong>（因前期设计不足导致的后期返工）.</li></ol></li><li><strong>Boehm &amp; Turner Sweet Spot（甜蜜点规律）:</strong><ul><li><strong>10 KSLOC (small project):</strong> Very little up-front architecture is needed (sweet spot is minimal—around 5% up-front effort, ~23% total schedule added).<span class="cn-line">小型项目（1 万行代码）：前期架构投入应极少，过度设计反而拖慢进度。</span></li><li><strong>100 KSLOC (medium-large project):</strong> Sweet spot is around <strong>20%–25% up-front effort</strong> (~39%–40% total schedule added — 见冲刺卷口诀“十百万，二四五”对应纵轴约 23%/39%/45%！).</li><li><strong>10,000 KSLOC (huge project):</strong> Sweet spot shifts right to ~40% up-front architecture effort; skipping up-front architecture causes catastrophic rework!</li><li><strong>Sweet Spot Drivers:</strong> <strong>Rapid Change</strong> pushes the sweet spot <strong>Leftward</strong> (more agile); <strong>High Assurance</strong> pushes it <strong>Rightward</strong> (more up-front architecture).<span class="cn-line">甜蜜点偏移规律：需求变化极快 → 向左移（更偏敏捷）；高可靠性/高保证系统 → 向右移（更重前期架构）。</span></li></ul></li></ul>
+<figure class="image"><a href="../素材/08%20SA%20讲义（四）Chapter%2015%20~%2017/原图/图片%20006.png" target="_blank" rel="noopener" title="点击查看高清原图"><img src="../素材/08%20SA%20讲义（四）Chapter%2015%20~%2017/原图/图片%20006.png" alt="Boehm and Turner Sweet Spot" loading="lazy" decoding="async"></a><figcaption>图 15.1 Boehm &amp; Turner “How Much Architecture?” 甜蜜点曲线图</figcaption></figure>
+<h2 id="sec-2">15.2 Three Pieces of Advice for Agile Architects（敏捷架构师三条建议 — 必背！）</h2>
+<ol><li><strong>Advice No. 1 (Large, complex, stable requirements / distributed development):</strong> Invest heavily in up-front architecture work; it will pay off substantially.<span class="cn-line">建议一（大型复杂、需求稳定或分布式开发项目）：值得提前投入大量前期架构工作。</span></li><li><strong>Advice No. 2 (Large project with unstable requirements):</strong> Quickly design an initial <strong>candidate architecture</strong> (even omitting many details) and be ready to evolve/refine it as requirements change. This early skeleton helps guide development, early problem understanding, team coordination, and creating code templates.<span class="cn-line">建议二（需求不稳定的大型项目）：先快速设计一个候选架构（允许省略细节）并准备随变化迭代完善，用于指导开发、早期分析、团队协作和创建代码模板。</span></li><li><strong>Advice No. 3 (Small project with uncertain requirements):</strong> At least agree on the major architectural <strong>patterns</strong> to use, and do <strong>NOT</strong> spend too much time up front on detailed architecture design, documentation, or analysis.<span class="cn-line">建议三（需求不确定的小型项目）：只需就主要架构模式达成共识，不要在前期详细设计、文档或分析上浪费过多时间。</span></li></ol>
+<h2 id="sec-3">15.3 Chapter 15 Real Examples &amp; Solutions（本章资料真题与解析）</h2>
+<h3>Example 15.1 <code>[课后复习题 Ch15 Q3]</code>（选择题）</h3>
+<p><strong>Question:</strong> About Agile architecture, which statement is <strong>NOT true</strong>?<span class="cn-line">关于敏捷架构，以下哪项表述是<strong>不正确</strong>的？</span></p>
+<ul><li>A. Large-scale successful projects need a blend of agile and architecture.（大型成功项目需要敏捷与架构的结合。）</li><li>B. For small projects with uncertain requirements, spending too much time on architecture design is not a good choice.（对需求不确定的小型项目，花太多时间做架构设计不是好选择。）</li><li>C. For large projects with unstable requirements, it is not needed to design architecture at the early phase of the project.（对需求不稳定的大型项目，早期不需要设计架构。）</li><li>D. For a large and complex system with stable requirements, it is good to devote much time to architecture.（对需求稳定的大型复杂系统，投入较多时间做架构是有益的。）</li></ul>
+<p><strong>Answer &amp; Explanation / 答案与解析：</strong> <strong>C.</strong><span class="cn-line">According to <strong>Agile Architect Advice No. 2</strong>, large projects with unstable requirements <em>still</em> need a quick initial <strong>candidate architecture</strong> early on to guide development and team coordination, and then evolve it iteratively.</span><span class="cn-line">根据<strong>建议二</strong>，需求不稳定的大型项目早期仍需快速设计一个候选架构来指导开发与团队协作，再逐步演化。</span></p>
+<h3>Example 15.2 <code>[2025 期末简答真题 Q5]</code>（简答题）</h3>
+<p><strong>Question:</strong> How should an architect balance <strong>Agile</strong> and <strong>Architecture</strong>? In what scenarios should you favor Agile, favor Up-front Architecture, or blend both?<span class="cn-line">架构师应如何权衡<strong>敏捷</strong>与<strong>架构</strong>？什么场景适合偏敏捷、什么场景适合偏前期架构、什么场景适合两者结合？</span></p>
+<p><strong>Answer &amp; Explanation / 答案与解析：</strong></p>
+<ul><li><strong>Favor Agile (minimal up-front architecture):</strong> Small projects with uncertain or rapidly changing requirements—only agree on major patterns and avoid heavy up-front documentation (Advice No. 3).<span class="cn-line">偏向敏捷：规模小、需求不确定或变化极快的项目——只需统一主要模式，避免重型前期文档。</span></li><li><strong>Favor Heavy Up-front Architecture:</strong> Large, complex, high-assurance systems with stable, well-understood requirements and/or globally distributed teams (Advice No. 1).<span class="cn-line">偏向前期架构：大型复杂、高保证（如航空/金融）、需求稳定或分布式团队开发的项目。</span></li><li><strong>Blend Both (Agile + Incremental Architecture):</strong> Large projects with evolving/unstable requirements—build a lightweight candidate architecture up front for team alignment and coding templates, then refine and refactor incrementally across iterations (Advice No. 2).<span class="cn-line">两者结合：需求不断演化的大型项目——先做轻量级候选架构对齐团队与骨架，再在敏捷迭代中持续演进与重构。</span></li></ul>
+<hr>
+      <div class="pager">
+        <a href="13%20Chapter%2014%20Modeling%20and%20Analysis.html">← 上一章：Ch 14 · 质量属性建模与分析</a>
+        <a href="15%20Chapter%2016%20Architecture%20and%20Requirements.html">下一章：Ch 16 · 架构与需求（ASR / QAW / Utility Tree） →</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
