@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ch 03–05 · SQL DDL、查询、视图与约束 — 数据库系统期末速通复习指南</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">🗄️ 数据库系统 · 速通索引</a>
+<div class="part-label">Part I · 数据库基础与关系代数</div><ul>
+<li><a href="01%20Chapter%2001%20Introduction%20%26%20Architecture.html">Ch 01 · 绪论与系统架构</a>
+</li>
+<li><a href="02%20Chapter%2002%20%26%2006%20Relational%20Model%20%26%20Algebra.html">Ch 02 &amp; 06 · 关系模型与关系代数</a>
+</li>
+</ul>
+<div class="part-label">Part II · SQL 专题全精通</div><ul>
+<li><a href="03%20Chapter%2003-05%20SQL%20Mastery.html" class="active">Ch 03–05 · SQL DDL、查询、视图与约束</a>
+<ul class="sub-toc">
+<li><a href="#sec-1">3.1 SQL Data Definition Language (DDL) &amp; Integrity Constraints（SQL 数据定义与完整性约束）</a></li>
+<li><a href="#sec-2">3.2 Basic Queries, Execution Order, Set Operations &amp; NULL Logic（基本查询、执行顺序、集合运算与三值逻辑）</a></li>
+<li><a href="#sec-3">3.3 Aggregation (<code>GROUP BY</code> &amp; <code>HAVING</code>), Nested Subqueries &amp; Joins（分组聚合、嵌套子查询与连接）</a></li>
+<li><a href="#sec-4">3.4 Views, Materialized Views, Indexes, Authorization &amp; Triggers（视图、物化视图、索引、授权与触发器）</a></li>
+<li><a href="#sec-5">3.5 Chapter 03–05 Past Exam &amp; Homework Questions（本章历年真题与作业全集）</a></li>
+</ul>
+</li>
+</ul>
+<div class="part-label">Part III · 数据库设计与规范化</div><ul>
+<li><a href="04%20Chapter%2007%20E-R%20Modeling%20%26%20Mapping.html">Ch 07 · E-R 建模与关系模式转换</a>
+</li>
+<li><a href="05%20Chapter%2008%20Normalization%20%26%20FDs.html">Ch 08 · 函数依赖与范式规范化</a>
+</li>
+</ul>
+<div class="part-label">Part IV · 存储、索引、查询处理与优化</div><ul>
+<li><a href="06%20Chapter%2010-11%20Storage%20Indexing%20%26%20Hashing.html">Ch 10–11 · 存储、索引、B+ 树与散列</a>
+</li>
+<li><a href="07%20Chapter%2012%20Query%20Processing%20%26%20Cost.html">Ch 12 · 查询处理与 I/O 代价估算</a>
+</li>
+<li><a href="08%20Chapter%2013%20Query%20Optimization.html">Ch 13 · 查询优化与等价规则</a>
+</li>
+</ul>
+<div class="part-label">Part V · 事务、并发控制与恢复系统</div><ul>
+<li><a href="09%20Chapter%2014%20Transactions%20%26%20Serializability.html">Ch 14 · 事务与可串行化</a>
+</li>
+<li><a href="10%20Chapter%2015%20Concurrency%20Control.html">Ch 15 · 并发控制（2PL / 树协议 / 死锁）</a>
+</li>
+<li><a href="11%20Chapter%2016%20Recovery%20System.html">Ch 16 · 恢复系统与日志分析</a>
+</li>
+</ul>
+<div class="part-label">Part VI · 历年小题全集与考前急救</div><ul>
+<li><a href="12%20%E5%8E%86%E5%B9%B4%E9%80%89%E6%8B%A9%E5%88%A4%E6%96%AD%E4%B8%8E%E5%A1%AB%E7%A9%BA%E7%9C%9F%E9%A2%98%E5%85%A8%E9%9B%86.html">小题总汇 · 选择/判断/填空（2006–2026）</a>
+</li>
+<li><a href="13%20%E8%80%83%E5%89%8D%E6%80%A5%E6%95%91%E9%80%9F%E8%AE%B0%E8%A1%A8%E4%B8%8E%E5%85%AC%E5%BC%8F%E6%A8%A1%E6%9D%BF.html">考前急救速记表 · 公式/算法/模板</a>
+</li>
+</ul>
+  </aside>
+  <div class="content-wrap">
+    
+<nav class="topbar">
+  <a href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">📖 本指南索引目录</a>
+  <a href="../00%20%E8%AF%BE%E7%A8%8B%E6%A6%82%E8%A7%88.html">课程概览</a>
+  <a href="../03%20%E7%9C%9F%E9%A2%98%E8%A7%A3%E6%9E%90%E2%9C%85.html">原版真题解析</a>
+  <a href="../%E6%95%B0%E6%8D%AE%E5%BA%93%E7%B3%BB%E7%BB%9F%E6%9C%9F%E6%9C%AB%E9%80%9F%E9%80%9A%E5%A4%8D%E4%B9%A0%E6%8C%87%E5%8D%97.html">整本单页版</a>
+  <a href="../../%E8%AF%BE%E7%A8%8B%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html">总资料索引</a>
+  <button class="print-btn" onclick="window.print()">打印 / 导出本页 PDF</button>
+</nav>
+
+    <main>
+      <div style="font-size:0.84rem;color:#64748b;margin-bottom:6px;">Part II · SQL 专题全精通 &nbsp;·&nbsp; 重要度 ★★★★★</div>
+      <h1 class="chapter-title">Chapter 03–05 · SQL Mastery: DDL, Queries, Views &amp; Constraints（SQL 专题全精通）</h1>
+<div class="callout"><p>💡 <strong>小白通俗理解（Intuitive Overview）</strong></p><p>如果说关系代数是“写给数学家看的公式”，那 <strong>SQL（Structured Query Language）</strong> 就是“写给工程师看的英语指令”。它是考试<strong>分值最重、最容易拿满分</strong>的模块之一！</p><ul><li>记住 SQL 查询语句的<strong>真实执行顺序</strong>（和书写顺序不同！）：</li></ul><p>  <code>FROM</code>（找表拼表） → <code>WHERE</code>（按行过滤） → <code>GROUP BY</code>（分组打包） → <code>HAVING</code>（按组过滤） → <code>SELECT</code>（挑列+算聚合） → <code>ORDER BY</code>（排序）</p><ul><li>掌握四大“考试必杀模板”：</li></ul><p>  1. <strong>最大值/最多</strong>：<code>WHERE x = (SELECT MAX(x) ...)</code> 或 <code>HAVING COUNT(...) &gt;= ALL (SELECT COUNT(...) ... GROUP BY ...)</code>；</p><p>  2. <strong>同时满足两个条件（Both A and B）</strong>：用两个 <code>IN (...) AND ... IN (...)</code> 子查询（或 <code>INTERSECT</code>）；</p><p>  3. <strong>包含全部（All / 除法查询）</strong>：双重否定 <code>WHERE NOT EXISTS (目标全集 EXCEPT 当前对象拥有的集合)</code>；</p><p>  4. <strong>级联删除有外键的表</strong>：要么建表时加 <code>ON DELETE CASCADE</code>，要么删除时<strong>先删子表（从表），最后删父表（主表）</strong>。</p></div>
+<hr>
+<h2 id="sec-1">3.1 SQL Data Definition Language (DDL) &amp; Integrity Constraints（SQL 数据定义与完整性约束）</h2>
+<h3>Core Knowledge Points（核心知识点）</h3>
+<ul><li><strong>English</strong>: SQL DDL allows specifying relation schemas, attribute domain types, and integrity constraints:<ul><li><strong>Common SQL Domain Types</strong>: <code>char(n)</code> (fixed-length string), <code>varchar(n)</code> (variable-length string), <code>int</code> / <code>integer</code>, <code>smallint</code>, <code>numeric(p, d)</code> (fixed-point number with <code>p</code> total digits and <code>d</code> digits after the decimal point, e.g., <code>numeric(8, 2)</code>), <code>real</code> / <code>double precision</code>, <code>float(n)</code>, <code>date</code>, <code>time</code>, <code>timestamp</code>.</li><li><strong>Table Creation (<code>CREATE TABLE</code>)</strong>:<pre><code class="lang-sql">CREATE TABLE instructor (
+    ID        VARCHAR(5),
+    name      VARCHAR(20) NOT NULL,
+    dept_name VARCHAR(20),
+    salary    NUMERIC(8, 2) CHECK (salary &gt; 29000),
+    PRIMARY KEY (ID),
+    FOREIGN KEY (dept_name) REFERENCES department(dept_name)
+        ON DELETE SET NULL
+        ON UPDATE CASCADE
+);</code></pre></li><li><strong>Built-in Integrity Constraints</strong>: <code>PRIMARY KEY (A1, ..., An)</code> (implicitly <code>NOT NULL</code> and <code>UNIQUE</code>), <code>FOREIGN KEY (Am, ..., An) REFERENCES s</code>, <code>NOT NULL</code>, <code>UNIQUE (A1, ..., Am)</code> (candidate key; nulls allowed in SQL), <code>CHECK (P)</code> (domain/tuple predicate), and <code>DEFAULT</code>.</li><li><strong>Referential Actions</strong>: When a referenced tuple in the parent table is deleted or updated, the DBMS can reject it (default <code>RESTRICT</code> / <code>NO ACTION</code>), propagate it (<code>ON DELETE CASCADE</code> / <code>ON UPDATE CASCADE</code>), or nullify the foreign key (<code>ON DELETE SET NULL</code> / <code>ON DELETE SET DEFAULT</code>).</li><li><strong>Schema Modification vs. Data Modification</strong> <em>(2017 Exam high-frequency trap!)</em>:<ul><li><code>DROP TABLE r</code>: deletes the entire table <strong>schema and all tuples</strong>.</li><li><code>DELETE FROM r</code>: deletes <strong>tuples</strong> inside <code>r</code>, keeping the table schema intact.</li><li><code>ALTER TABLE r ADD A D</code>: adds attribute <code>A</code> of domain <code>D</code> (existing tuples get <code>null</code>).</li><li><code>ALTER TABLE r DROP A</code> (or <code>ALTER TABLE r DROP COLUMN A</code>): deletes attribute <code>A</code> from the schema.</li></ul></li><li><strong>中文翻译</strong>：SQL DDL 用于定义关系模式、属性数据类型及完整性约束：<ul><li><strong>常见数据类型</strong>：<code>char(n)</code>（定长字符串）、<code>varchar(n)</code>（变长字符串）、<code>int</code>、<code>numeric(p, d)</code>（定点数，共 <code>p</code> 位其中小数 <code>d</code> 位）、<code>real</code>/<code>double precision</code>、<code>date</code>/<code>time</code>/<code>timestamp</code>。</li><li><strong>内置完整性约束</strong>：<code>PRIMARY KEY</code>（主键，隐含非空且唯一）、<code>FOREIGN KEY ... REFERENCES</code>（外键参照完整性）、<code>NOT NULL</code>（非空）、<code>UNIQUE</code>（候选键，允许空值）、<code>CHECK (P)</code>（检查谓词约束）和 <code>DEFAULT</code>（默认值）。</li><li><strong>参照完整性级联动作</strong>：当父表被参照元组删除或更新时，可默认拒绝（<code>RESTRICT</code>），或级联传递（<code>ON DELETE CASCADE</code> / <code>ON UPDATE CASCADE</code>），或设为 <code>NULL</code>（<code>ON DELETE SET NULL</code>）。</li><li><strong>修改表结构 vs. 删除数据</strong> <em>（2017 填空题原题！）</em>：<ul><li><code>DROP TABLE r</code> 删除整张表的<strong>结构和全部数据</strong>；</li><li><code>DELETE FROM r</code> 只删除表中的<strong>元组（行）</strong>，保留表结构；</li><li><code>ALTER TABLE r ADD A D</code> 新增列；<code>ALTER TABLE r DROP COLUMN A</code> 删除列。</li></ul></li></ul></li></ul></li></ul>
+<hr>
+<h2 id="sec-2">3.2 Basic Queries, Execution Order, Set Operations &amp; NULL Logic（基本查询、执行顺序、集合运算与三值逻辑）</h2>
+<h3>Core Knowledge Points（核心知识点）</h3>
+<ul><li><strong>English</strong>: A typical SQL query has the form <code>SELECT [DISTINCT] A1, ..., An FROM r1, ..., rm WHERE P GROUP BY G HAVING H ORDER BY O [ASC|DESC]</code>.<ul><li><strong>Logical Evaluation Order</strong>: <code>FROM</code> (Cartesian product / joins) → <code>WHERE</code> (filter individual tuples) → <code>GROUP BY</code> (partition into groups) → <code>HAVING</code> (filter groups using aggregates) → <code>SELECT</code> (project attributes &amp; compute aggregates) → <code>DISTINCT</code> → <code>ORDER BY</code> (sort final output).</li><li><strong>Important Difference from Relational Algebra</strong>: SQL <strong>retains duplicates by default</strong> (<code>ALL</code> is default; write <code>SELECT DISTINCT</code> to eliminate duplicates). In contrast, set operations <strong><code>UNION</code></strong>, <strong><code>INTERSECT</code></strong>, and <strong><code>EXCEPT</code></strong> (called <code>MINUS</code> in Oracle) <strong>automatically eliminate duplicates</strong> (use <code>UNION ALL</code>, <code>INTERSECT ALL</code>, <code>EXCEPT ALL</code> to retain duplicates).</li><li><strong>String Matching (<code>LIKE</code>)</strong>: <code>%</code> matches any substring (0 or more characters); <code>_</code> matches any single character.</li><li><strong>中文翻译</strong>：标准 SQL 查询的形式为 <code>SELECT ... FROM ... WHERE ... GROUP BY ... HAVING ... ORDER BY ...</code>。<ul><li><strong>逻辑执行顺序</strong>：<code>FROM</code>（连表）→ <code>WHERE</code>（行级过滤）→ <code>GROUP BY</code>（分组）→ <code>HAVING</code>（组级过滤）→ <code>SELECT</code>（投影与计算聚合）→ <code>DISTINCT</code>（去重）→ <code>ORDER BY</code>（排序）。</li><li><strong>与关系代数的核心差异</strong>：SQL 的 <code>SELECT</code> <strong>默认保留重复行</strong>（需要去重时必须加 <code>DISTINCT</code>）；而集合运算 <strong><code>UNION</code>（并）</strong>、<strong><code>INTERSECT</code>（交）</strong>、<strong><code>EXCEPT</code>（差，Oracle 中写作 <code>MINUS</code>）</strong> 则<strong>默认自动去重</strong>（想保留重复才写 <code>UNION ALL</code> 等）。</li><li><strong>字符串模糊匹配（<code>LIKE</code>）</strong>：<code>%</code> 匹配任意长度子串，<code>_</code> 匹配单个字符。</li></ul></li></ul></li></ul>
+<ul><li><strong>English</strong>: <strong>Three-Valued Logic with <code>NULL</code></strong> <em>(2017 Exam Fill-in-the-Blank #3!)</em>:<ul><li>Any arithmetic operation involving <code>null</code> (e.g., <code>5 + null</code>) returns <strong><code>null</code></strong>.</li><li>Any comparison involving <code>null</code> (e.g., <code>1 &lt; null</code>, <code>null = null</code>) returns <strong><code>unknown</code></strong> (to test for null, always use <code>IS NULL</code> / <code>IS NOT NULL</code>).</li><li>Truth rules for <code>unknown</code>:<ul><li><strong>AND</strong>: <code>true AND unknown = unknown</code>; <code>false AND unknown = false</code>; <code>unknown AND unknown = unknown</code>.</li><li><strong>OR</strong>: <code>true OR unknown = true</code>; <strong><code>false OR unknown = unknown</code></strong>; <code>unknown OR unknown = unknown</code>.</li><li><strong>NOT</strong>: <code>NOT unknown = unknown</code>.</li></ul></li><li>If a <code>WHERE</code> predicate evaluates to <code>unknown</code>, it is treated as <strong><code>false</code></strong> (the tuple is excluded).</li><li><strong>Aggregate Functions and <code>NULL</code></strong>: All aggregate functions (<code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>, <code>COUNT(attr)</code>) <strong>ignore <code>null</code> values</strong> — <strong>except <code>COUNT(*)</code></strong>, which counts all rows including nulls.</li><li><strong>中文翻译</strong>：<strong>含 <code>NULL</code> 的三值逻辑</strong> <em>（2017 填空原题！）</em>：<ul><li>任何含 <code>null</code> 的算术运算结果都是 <strong><code>null</code></strong>；</li><li>任何含 <code>null</code> 的比较运算（包括 <code>null = null</code>）结果都是 <strong><code>unknown</code></strong>（判断空值必须用 <code>IS NULL</code> / <code>IS NOT NULL</code>）；</li><li>逻辑运算口诀（把 <code>true</code> 看作 1、<code>unknown</code> 看作 0.5、<code>false</code> 看作 0，<code>AND</code> 取最小，<code>OR</code> 取最大，<code>NOT x = 1 - x</code>）：<ul><li><code>true AND unknown = unknown</code>，<code>false AND unknown = false</code>；</li><li><code>true OR unknown = true</code>，<strong><code>false OR unknown = unknown</code></strong>；</li><li><code>NOT unknown = unknown</code>。</li></ul></li><li>在 <code>WHERE</code> 子句中，结果为 <code>unknown</code> 的行不会被选出（视为 <code>false</code>）。</li><li><strong>聚合函数与 <code>NULL</code></strong>：除 <strong><code>COUNT(*)</code></strong> 外，所有聚合函数（<code>SUM</code>、<code>AVG</code>、<code>MIN</code>、<code>MAX</code>、<code>COUNT(列名)</code>）都<strong>忽略 <code>NULL</code> 值</strong>。</li></ul></li></ul></li></ul>
+<hr>
+<h2 id="sec-3">3.3 Aggregation (<code>GROUP BY</code> &amp; <code>HAVING</code>), Nested Subqueries &amp; Joins（分组聚合、嵌套子查询与连接）</h2>
+<h3>Core Knowledge Points（核心知识点）</h3>
+<ul><li><strong>English</strong>: <strong>Golden Rule of <code>GROUP BY</code> &amp; <code>HAVING</code></strong>:<ul><li>Any attribute appearing in the <code>SELECT</code> clause <strong>outside</strong> of an aggregate function <strong>must</strong> appear in the <code>GROUP BY</code> clause.</li><li><strong><code>WHERE</code> vs. <code>HAVING</code></strong> <em>(2006–2007 Essay Question!)</em>: Predicates in <code>WHERE</code> are applied <strong>before</strong> forming groups (row-level filtering; cannot contain aggregate functions), whereas predicates in <code>HAVING</code> are applied <strong>after</strong> forming groups (group-level filtering; can contain aggregate functions like <code>HAVING COUNT(*) &gt; 5</code>).</li><li><strong>中文翻译</strong>：<strong><code>GROUP BY</code> 与 <code>HAVING</code> 的铁律</strong>：<ul><li><code>SELECT</code> 子句中任何<strong>未放在聚合函数里</strong>的属性，都<strong>必须</strong>出现在 <code>GROUP BY</code> 子句中。</li><li><strong><code>WHERE</code> vs. <code>HAVING</code></strong>：<code>WHERE</code> 在分组<strong>之前</strong>作用于单行元组（不能写聚合函数），<code>HAVING</code> 在分组<strong>之后</strong>作用于整个分组（可以写聚合函数如 <code>HAVING COUNT(*) &gt; 5</code>）。</li></ul></li></ul></li></ul>
+<ul><li><strong>English</strong>: <strong>Nested Subqueries</strong>:<ul><li><strong>Set Membership</strong>: <code>IN</code> / <code>NOT IN</code>.</li><li><strong>Set Comparison</strong>: <code>&gt; SOME</code> (same as <code>&gt; ANY</code>, true if greater than at least one element) vs. <code>&gt;= ALL</code> (true if greater than or equal to every element — standard way to find the maximum!). Note: <code>= SOME</code> is equivalent to <code>IN</code>, while <code>&lt;&gt; ALL</code> is equivalent to <code>NOT IN</code> (careful: <code>&lt;&gt; SOME</code> is NOT the same as <code>NOT IN</code>!).</li><li><strong>Test for Empty Relations</strong>: <code>EXISTS (subquery)</code> returns <code>true</code> iff the subquery is non-empty. <strong>Division (&quot;for all&quot;) pattern</strong> uses <code>NOT EXISTS (TargetSet EXCEPT CandidateSet)</code>!</li><li><strong>中文翻译</strong>：<strong>嵌套子查询</strong>：<ul><li><strong>集合成员测试</strong>：<code>IN</code> / <code>NOT IN</code>。</li><li><strong>集合比较</strong>：<code>&gt; SOME</code>（等价于 <code>&gt; ANY</code>，大于至少一个）与 <code>&gt;= ALL</code>（大于等于全部——求最大值的标准模板）。注意：<code>= SOME</code> 等价于 <code>IN</code>，<code>&lt;&gt; ALL</code> 等价于 <code>NOT IN</code>，但 <code>&lt;&gt; SOME</code> <strong>不等于</strong> <code>NOT IN</code>！</li><li><strong>空关系测试</strong>：<code>EXISTS</code> 当子查询结果非空时为真。<strong>除法（“满足所有”）万能模板</strong>就是 <code>NOT EXISTS (所需全集 EXCEPT 已有集合)</code>！</li></ul></li></ul></li></ul>
+<ul><li><strong>English</strong>: <strong>Join Types in SQL</strong>:<ul><li><code>INNER JOIN</code> (default <code>JOIN</code>): keeps only matching pairs.</li><li><code>NATURAL JOIN</code>: joins on all attributes with the same name and keeps one copy (watch out for unintended same-name attributes like <code>Address</code>!).</li><li><code>LEFT OUTER JOIN</code> / <code>RIGHT OUTER JOIN</code> / <code>FULL OUTER JOIN</code>: preserves unmatched rows from the left / right / both tables, filling missing columns with <code>NULL</code>.</li><li><strong>中文翻译</strong>：<strong>SQL 连接类型</strong>：<code>INNER JOIN</code> 只保留匹配行；<code>NATURAL JOIN</code> 按所有同名列等值连接（小心无关同名列如 <code>Address</code> 误连）；<code>LEFT / RIGHT / FULL OUTER JOIN</code> 保留未匹配行并补 <code>NULL</code>。</li></ul></li></ul>
+<hr>
+<h2 id="sec-4">3.4 Views, Materialized Views, Indexes, Authorization &amp; Triggers（视图、物化视图、索引、授权与触发器）</h2>
+<h3>Core Knowledge Points（核心知识点）</h3>
+<ul><li><strong>English</strong>: <strong>View (视图)</strong>: A <strong>virtual relation</strong> that is not part of the logical model, but is made visible to a user. Defined by <code>CREATE VIEW v AS &lt;query expression&gt;</code>. The DBMS stores only the <strong>query definition</strong>, not the actual tuples; when queried, it uses <strong>view expansion</strong> to substitute the view definition.<ul><li><strong>Advantages of Views</strong>: (1) Simplify user queries, (2) Provide customized perspectives of the same data, (3) Provide <strong>logical data independence</strong> when base tables are restructured, (4) Hide sensitive columns/rows for <strong>security</strong>.</li><li><strong>View Updatability</strong> <em>(2006–2007 Short Answer!)</em>: <strong>Not all views are updatable.</strong> In general, a view is updatable only if it is defined on a <strong>single relation</strong>, contains no <code>DISTINCT</code>, <code>GROUP BY</code>, <code>HAVING</code>, aggregate functions, or set operations, and any omitted attributes can be set to <code>null</code> or defaults. (For example, updating an <code>AVG(grade)</code> view is impossible because the DBMS cannot uniquely deduce how to modify individual grades!)</li><li><strong>Materialized View (物化视图)</strong> <em>(2017 Exam Part II Q1!)</em>: Some DBMSs physically store the <strong>precomputed result</strong> of a view query in the database. Reading a materialized view is very fast (no recomputation), trading <strong>storage space and maintenance overhead</strong> for <strong>query speed</strong>. When underlying base tables change, the materialized view must be <strong>maintained / refreshed</strong> (immediately or lazily) to stay up to date.</li><li><strong>中文翻译</strong>：<strong>视图（View）</strong>：一种不属于逻辑模型但对用户可见的<strong>虚拟关系</strong>，语法为 <code>CREATE VIEW v AS &lt;查询表达式&gt;</code>。数据库只保存视图的<strong>查询定义</strong>，查询时通过<strong>视图展开</strong>动态计算。<ul><li><strong>视图优点</strong>：简化操作、多角度看同一数据、提供一定程度的<strong>逻辑数据独立性</strong>、隐藏敏感字段保障<strong>安全性</strong>。</li><li><strong>视图可更新性</strong>：<strong>并非所有视图都可更新</strong>。一般仅当视图基于<strong>单表</strong>且不含 <code>DISTINCT</code>、<code>GROUP BY</code>、<code>HAVING</code>、聚合函数或集合运算时才可更新（例如含 <code>AVG(grade)</code> 的视图无法反推每条原始成绩该怎么改）。</li><li><strong>物化视图（Materialized View）</strong> <em>（2017 大题原题！）</em>：把视图查询的<strong>预计算结果实际持久化存储</strong>下来，用空间和刷新维护成本换取极高的查询速度；基表数据变化时必须刷新（立即或延迟维护）以保持一致。</li></ul></li></ul></li></ul>
+<ul><li><strong>English</strong>: <strong>Indexes, Authorization, Assertions &amp; Triggers</strong>:<ul><li><strong>Index</strong>: <code>CREATE [UNIQUE] INDEX idx_name ON table_name(attr);</code> and <code>DROP INDEX idx_name;</code>.</li><li><strong>Authorization (DCL)</strong>: <code>GRANT &lt;privilege list&gt; ON &lt;relation/view&gt; TO &lt;user/role&gt; [WITH GRANT OPTION];</code> and <code>REVOKE &lt;privilege list&gt; ON &lt;relation/view&gt; FROM &lt;user/role&gt; [CASCADE|RESTRICT];</code>. Privileges include <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, <code>REFERENCES</code> (allows creating a foreign key referencing this relation&#x27;s primary key!), and <code>ALL PRIVILEGES</code>.</li><li><strong>Assertions</strong>: Global integrity constraints across tables: <code>CREATE ASSERTION &lt;name&gt; CHECK (&lt;predicate&gt;);</code>.</li><li><strong>Triggers</strong>: Event-Condition-Action statements executed automatically upon <code>INSERT</code>, <code>UPDATE</code>, or <code>DELETE</code>.</li><li><strong>Embedded SQL &amp; ODBC/JDBC</strong>: Embedded SQL prefixes SQL inside a host language with <code>EXEC SQL</code> and uses a <strong>cursor</strong> when a <code>SELECT</code> returns multiple rows (<code>INSERT</code> does not need a cursor). <strong>ODBC / JDBC</strong> provides an API layer so applications achieve <strong>independence</strong> from the specific RDBMS vendor.</li><li><strong>中文翻译</strong>：<strong>索引、授权、断言与触发器</strong>：<ul><li><strong>索引</strong>：<code>CREATE [UNIQUE] INDEX</code> 创建，<code>DROP INDEX</code> 删除。</li><li><strong>授权（DCL）</strong>：<code>GRANT ... ON ... TO ...</code> 授权，<code>REVOKE ... ON ... FROM ...</code> 收权。其中 <strong><code>REFERENCES</code></strong> 权限允许用户在建表时引用另一关系的主键作为外键（2006–2007 选择题高频考点！）。</li><li><strong>断言与触发器</strong>：断言（<code>CREATE ASSERTION</code>）定义跨表全局约束；触发器（Trigger）在增删改事件发生时自动触发执行。</li><li><strong>嵌入式 SQL 与 ODBC</strong>：嵌入式 SQL 前缀为 <code>EXEC SQL</code>，返回多行结果的 <code>SELECT</code> 需使用<strong>游标（cursor）</strong>；<strong>ODBC/JDBC</strong> 提高应用程序与具体 RDBMS 之间的<strong>独立性</strong>。</li></ul></li></ul></li></ul>
+<hr>
+<h2 id="sec-5">3.5 Chapter 03–05 Past Exam &amp; Homework Questions（本章历年真题与作业全集）</h2>
+<h3>Example 3.1 [2013 Exam — SPJ SQL Queries (Q1–Q5)]</h3>
+<p>Schemas: <code>SUPPLIER(sno, sname, scity)</code>, <code>PART(pno, pname, color, weight)</code>, <code>PROJECT(jno, jname, jcity)</code>, <code>SPJ(sno, pno, jno, quantity)</code>.</p>
+<ol><li><strong>Q1 (EN)</strong>: Find the <code>pno</code> of the lightest part.<ul><li><strong>题目翻译</strong>：找出最轻零件的 <code>pno</code>。</li><li><strong>SQL Answer</strong>:<pre><code class="lang-sql"> SELECT pno
+ FROM PART
+ WHERE weight = (SELECT MIN(weight) FROM PART);</code></pre></li><li><strong>Explanation (EN)</strong>: You cannot write <code>WHERE weight = MIN(weight)</code> directly because aggregate functions are forbidden in <code>WHERE</code>. Use a scalar subquery <code>(SELECT MIN(weight) FROM PART)</code> (or <code>WHERE weight &lt;= ALL (SELECT weight FROM PART)</code>).</li><li><strong>中文解析</strong>：<code>WHERE</code> 中不能直接写 <code>MIN(weight)</code>，必须用标量子查询求出最小重量再比较（也可写 <code>&lt;= ALL</code>）。</li></ul></li></ol>
+<ol><li><strong>Q2 (EN)</strong>: Find the <code>sname</code> and <code>scity</code> of suppliers that can supply <strong>all</strong> parts for the project named <code>&#x27;J1&#x27;</code> (or <code>&#x27;Ji&#x27;</code>).<ul><li><strong>题目翻译</strong>：找出能为名为 <code>&#x27;J1&#x27;</code> 的项目提供<strong>所有</strong>零件的供应商的 <code>sname</code> 和 <code>scity</code>。</li><li><strong>SQL Answer</strong>:<pre><code class="lang-sql"> SELECT s.sname, s.scity
+ FROM SUPPLIER s
+ WHERE NOT EXISTS (
+     (SELECT spj1.pno
+      FROM PROJECT p JOIN SPJ spj1 ON p.jno = spj1.jno
+      WHERE p.jname = &#x27;J1&#x27;)
+     EXCEPT
+     (SELECT spj2.pno
+      FROM PROJECT p JOIN SPJ spj2 ON p.jno = spj2.jno
+      WHERE p.jname = &#x27;J1&#x27; AND spj2.sno = s.sno)
+ );</code></pre></li><li><strong>Explanation (EN)</strong>: Classic SQL division pattern: &quot;supplier <code>s</code> supplies all parts required by <code>&#x27;J1&#x27;</code>&quot; <span class="math-inline">⇔</span> &quot;there does NOT exist any part required by <code>&#x27;J1&#x27;</code> that <code>s</code> does not supply to <code>&#x27;J1&#x27;</code>&quot;. (In Oracle, replace <code>EXCEPT</code> with <code>MINUS</code>.)</li><li><strong>中文解析</strong>：经典除法模板：“不存在 <code>&#x27;J1&#x27;</code> 所需但该供应商未供应的零件”。用两个子查询的差集 <code>EXCEPT</code>（Oracle 用 <code>MINUS</code>）包在 <code>NOT EXISTS</code> 里！</li></ul></li></ol>
+<ol><li><strong>Q3 (EN)</strong>: List the amount of parts for each project in ascending order.<ul><li><strong>题目翻译</strong>：按升序列出每个项目的零件总数。</li><li><strong>SQL Answer</strong>:<pre><code class="lang-sql"> SELECT jno, SUM(quantity) AS total_amount
+ FROM SPJ
+ GROUP BY jno
+ ORDER BY total_amount ASC;</code></pre></li><li><strong>Explanation (EN)</strong>: Group by <code>jno</code>, sum <code>quantity</code>, and sort ascending (<code>ASC</code>). (If projects with 0 parts must also be shown, <code>LEFT JOIN</code> <code>PROJECT</code> with <code>SPJ</code>.)</li><li><strong>中文解析</strong>：按 <code>jno</code> 分组，用 <code>SUM(quantity)</code> 统计零件总数，并按升序 <code>ORDER BY total_amount ASC</code> 排列。</li></ul></li></ol>
+<ol><li><strong>Q4 (EN)</strong>: Delete the information about the supplier whose name is <code>&#x27;Lim&#x27;</code>.<ul><li><strong>题目翻译</strong>：删除姓名为 <code>&#x27;Lim&#x27;</code> 的供应商信息。</li><li><strong>SQL Answer</strong>:<pre><code class="lang-sql"> DELETE FROM SPJ
+ WHERE sno IN (SELECT sno FROM SUPPLIER WHERE sname = &#x27;Lim&#x27;);
+
+ DELETE FROM SUPPLIER
+ WHERE sname = &#x27;Lim&#x27;;</code></pre></li><li><strong>Explanation (EN)</strong>: Because <code>SPJ.sno</code> is a foreign key referencing <code>SUPPLIER.sno</code>, delete referencing rows in <code>SPJ</code> first, then delete the supplier from <code>SUPPLIER</code> to avoid violating referential integrity.</li><li><strong>中文解析</strong>：由于 <code>SPJ.sno</code> 参照 <code>SUPPLIER.sno</code>，必须先删从表 <code>SPJ</code> 中关联记录，再删主表 <code>SUPPLIER</code>（除非建表时设置了 <code>ON DELETE CASCADE</code>）。</li></ul></li></ol>
+<ol><li><strong>Q5 (EN)</strong>: Add a new project located in <code>&#x27;Shanghai&#x27;</code> to the database; the project name is <code>&#x27;Sys&#x27;</code>.<ul><li><strong>题目翻译</strong>：向数据库中添加一个位于 <code>&#x27;Shanghai&#x27;</code>、名称为 <code>&#x27;Sys&#x27;</code> 的新项目。</li><li><strong>SQL Answer</strong>:<pre><code class="lang-sql"> INSERT INTO PROJECT(jno, jname, jcity)
+ VALUES (&#x27;J100&#x27;, &#x27;Sys&#x27;, &#x27;Shanghai&#x27;);</code></pre></li><li><strong>Explanation (EN)</strong>: Because <code>jno</code> is the primary key (cannot be <code>NULL</code>), provide a new unique <code>jno</code> (e.g., <code>&#x27;J100&#x27;</code>) along with <code>&#x27;Sys&#x27;</code> and <code>&#x27;Shanghai&#x27;</code>.</li><li><strong>中文解析</strong>：<code>jno</code> 是主键不能为 <code>NULL</code>，插入时需同时给出一个唯一的新项目编号。</li></ul></li></ol>
+<hr>
+<h3>Example 3.2 [2015A &amp; 2016A Exam — Library SQL Queries &amp; DDL]</h3>
+<p>Schemas: <code>BOOK(Bookid, Title, Publishername)</code>, <code>BOOK_AUTHORS(Bookid, Authorname)</code>, <code>PUBLISHER(Publishername, Address, Phone)</code>, <code>BOOK_COPIES(Bookid, Branchid, No_Of_Copies)</code>, <code>LIBRARY_BRANCH(Branchid, Branchname, Address)</code>, <code>BOOK_LOANS(Bookid, Branchid, Cardno, DateOut, DueDate)</code>, <code>BORROWER(Cardno, Name, Address, Phone)</code>.</p>
+<ol><li><strong>DDL (EN)</strong>: Write SQL DDL statements for declaring <code>BOOK_AUTHORS</code>.<ul><li><strong>题目翻译</strong>：写出 <code>BOOK_AUTHORS</code> 表的 SQL DDL 建表语句。<pre><code class="lang-sql">CREATE TABLE BOOK_AUTHORS (
+   Bookid     VARCHAR(20),
+   Authorname VARCHAR(100),
+   PRIMARY KEY (Bookid, Authorname),
+   FOREIGN KEY (Bookid) REFERENCES BOOK(Bookid) ON DELETE CASCADE
+);</code></pre></li><li><strong>中文解析</strong>：一本书可有多位作者、一位作者可写多本书，因此联合主键为 <code>(Bookid, Authorname)</code>，<code>Bookid</code> 为外键参照 <code>BOOK</code>。</li></ul></li></ol>
+<ol><li><strong>Q1 (EN)</strong>: How many copies of the book titled <code>&#x27;The Lost Tribe&#x27;</code> are owned by the library branch whose name is <code>&#x27;Sharpstown&#x27;</code>?<ul><li><strong>题目翻译</strong>：名为 <code>&#x27;Sharpstown&#x27;</code> 的分馆拥有多少本《The Lost Tribe》副本？<pre><code class="lang-sql">SELECT bc.No_Of_Copies
+FROM BOOK b
+JOIN BOOK_COPIES bc ON b.Bookid = bc.Bookid
+JOIN LIBRARY_BRANCH lb ON bc.Branchid = lb.Branchid
+WHERE b.Title = &#x27;The Lost Tribe&#x27; AND lb.Branchname = &#x27;Sharpstown&#x27;;</code></pre></li><li><strong>中文解析</strong>：依次连接 <code>BOOK</code>、<code>BOOK_COPIES</code>、<code>LIBRARY_BRANCH</code> 三表，按书名和分馆名筛选后输出 <code>No_Of_Copies</code>。</li></ul></li></ol>
+<ol><li><strong>Q2 (EN)</strong>: For each library branch, retrieve the branch name and the total number of books loaned out from that branch.<ul><li><strong>题目翻译</strong>：检索每个分馆的名称及从该分馆借出的图书总数。<pre><code class="lang-sql">SELECT lb.Branchname, COUNT(bl.Bookid) AS Total_Loaned
+FROM LIBRARY_BRANCH lb
+LEFT JOIN BOOK_LOANS bl ON lb.Branchid = bl.Branchid
+GROUP BY lb.Branchid, lb.Branchname;</code></pre></li><li><strong>Explanation (EN)</strong>: Use <code>BOOK_LOANS</code> (not <code>BOOK_COPIES</code>, which was an error in an old reference key!) and <code>LEFT JOIN</code> so branches with 0 loans still appear with count <code>0</code>.</li><li><strong>中文解析</strong>：注意必须连接借阅表 <code>BOOK_LOANS</code>（旧版网传答案误连了副本表 <code>BOOK_COPIES</code>），并用 <code>LEFT JOIN</code> 保证借出数为 0 的分馆也不会漏掉。</li></ul></li></ol>
+<ol><li><strong>Q3 (EN)</strong>: Retrieve the name, address, and number of books checked out for all borrowers who have more than five books checked out.<ul><li><strong>题目翻译</strong>：检索借出图书超过 5 本的所有借阅者的姓名、地址及借书数量。<pre><code class="lang-sql">SELECT bor.Name, bor.Address, COUNT(*) AS Num_Checked_Out
+FROM BORROWER bor
+JOIN BOOK_LOANS bl ON bor.Cardno = bl.Cardno
+GROUP BY bor.Cardno, bor.Name, bor.Address
+HAVING COUNT(*) &gt; 5;</code></pre></li><li><strong>中文解析</strong>：按 <code>Cardno, Name, Address</code> 分组，用 <code>HAVING COUNT(*) &gt; 5</code> 过滤借书超过 5 本的借阅者。</li></ul></li></ol>
+<ol><li><strong>Q4 (EN)</strong>: For each book authored (or co-authored) by <code>&#x27;Stephen King&#x27;</code>, retrieve the title and the number of copies owned by the <code>&#x27;Central&#x27;</code> branch.<ul><li><strong>题目翻译</strong>：检索每本由 <code>&#x27;Stephen King&#x27;</code> 独著或合著的书名及其在 <code>&#x27;Central&#x27;</code> 分馆的副本数。<pre><code class="lang-sql">SELECT b.Title, bc.No_Of_Copies
+FROM BOOK_AUTHORS ba
+JOIN BOOK b ON ba.Bookid = b.Bookid
+JOIN BOOK_COPIES bc ON b.Bookid = bc.Bookid
+JOIN LIBRARY_BRANCH lb ON bc.Branchid = lb.Branchid
+WHERE ba.Authorname = &#x27;Stephen King&#x27; AND lb.Branchname = &#x27;Central&#x27;;</code></pre></li><li><strong>中文解析</strong>：四表联查：<code>BOOK_AUTHORS</code> → <code>BOOK</code> → <code>BOOK_COPIES</code> → <code>LIBRARY_BRANCH</code>，筛选作者和分馆即可。</li></ul></li></ol>
+<ol><li><strong>Delete (EN)</strong>: Remove all information about the book named <code>&#x27;T&amp;G&#x27;</code>.<ul><li><strong>题目翻译</strong>：删除名为 <code>&#x27;T&amp;G&#x27;</code> 的图书的所有相关信息。<pre><code class="lang-sql">DELETE FROM BOOK_AUTHORS WHERE Bookid IN (SELECT Bookid FROM BOOK WHERE Title = &#x27;T&amp;G&#x27;);
+DELETE FROM BOOK_COPIES  WHERE Bookid IN (SELECT Bookid FROM BOOK WHERE Title = &#x27;T&amp;G&#x27;);
+DELETE FROM BOOK_LOANS   WHERE Bookid IN (SELECT Bookid FROM BOOK WHERE Title = &#x27;T&amp;G&#x27;);
+DELETE FROM BOOK         WHERE Title = &#x27;T&amp;G&#x27;;</code></pre></li><li><strong>中文解析</strong>：先按外键依赖依次删除三张子表中 <code>Bookid</code> 对应的记录，最后删除主表 <code>BOOK</code> 中的记录。</li></ul></li></ol>
+<hr>
+<h3>Example 3.3 [2015B &amp; 2016B Exam — Employee SQL Queries]</h3>
+<p>Schemas: <code>employee(employee_name, street, city)</code>, <code>works(employee_name, company_name, salary)</code>, <code>company(company_name, city)</code>, <code>manages(employee_name, manager_name)</code>.</p>
+<ol><li><strong>Q(c) (EN)</strong>: Find the name of the company that has the most employees.<ul><li><strong>题目翻译</strong>：找出员工数量最多的公司名称。<pre><code class="lang-sql">SELECT company_name
+FROM works
+GROUP BY company_name
+HAVING COUNT(DISTINCT employee_name) &gt;= ALL (
+   SELECT COUNT(DISTINCT employee_name)
+   FROM works
+   GROUP BY company_name
+);</code></pre></li><li><strong>中文解析</strong>：<code>GROUP BY company_name</code> 统计各公司去重员工数，配合 <code>HAVING ... &gt;= ALL (子查询)</code> 即可完美应对并列第一的情况。</li></ul></li></ol>
+<ol><li><strong>Q(d) (EN)</strong>: Find the names of all employees who live in the same city as the company for which they work.<ul><li><strong>题目翻译</strong>：找出居住城市与工作公司所在城市相同的员工姓名。<pre><code class="lang-sql">SELECT e.employee_name
+FROM employee e
+JOIN works w ON e.employee_name = w.employee_name
+JOIN company c ON w.company_name = c.company_name
+WHERE e.city = c.city;</code></pre></li><li><strong>中文解析</strong>：通过 <code>works</code> 桥接 <code>employee</code> 和 <code>company</code>，再比较 <code>e.city = c.city</code>。</li></ul></li></ol>
+<ol><li><strong>Q(e) (EN)</strong>: Find the names, street addresses, and cities of residence of all employees whose manager lives in <code>&#x27;SHANGHAI&#x27;</code>.<ul><li><strong>题目翻译</strong>：找出直属经理住在 <code>&#x27;SHANGHAI&#x27;</code> 的所有员工的姓名、街道和居住城市。<pre><code class="lang-sql">SELECT e1.employee_name, e1.street, e1.city
+FROM manages m
+JOIN employee e1 ON m.employee_name = e1.employee_name
+JOIN employee e2 ON m.manager_name = e2.employee_name
+WHERE e2.city = &#x27;SHANGHAI&#x27;;</code></pre></li><li><strong>Explanation (EN)</strong>: Classic <strong>self-join</strong> on <code>employee</code>: alias <code>e1</code> represents the employee and <code>e2</code> represents the manager!</li><li><strong>中文解析</strong>：经典<strong>自连接</strong>！把 <code>employee</code> 表起两个别名：<code>e1</code> 代表员工，<code>e2</code> 代表经理，通过 <code>manages</code> 关联后筛选 <code>e2.city = &#x27;SHANGHAI&#x27;</code>。</li></ul></li></ol>
+<ol><li><strong>Q(f) (EN)</strong>: Give all managers in this database a 12 percent salary raise.<ul><li><strong>题目翻译</strong>：给数据库中所有经理加薪 12%。<pre><code class="lang-sql">UPDATE works
+SET salary = salary * 1.12
+WHERE employee_name IN (SELECT DISTINCT manager_name FROM manages);</code></pre></li><li><strong>中文解析</strong>：用子查询从 <code>manages</code> 提取所有经理姓名，再在 <code>works</code> 表中把薪水乘以 <code>1.12</code>。</li></ul></li></ol>
+<hr>
+<h3>Example 3.4 [2017 Exam — Bank SQL Queries &amp; View Definition]</h3>
+<ol><li><strong>View Question [2017 Part II Q1(b)] (EN)</strong>: Define a view <code>num_employee(company_name, num)</code> giving the number of employees in each company.<ul><li><strong>题目翻译</strong>：定义视图 <code>num_employee(company_name, num)</code> 统计每个公司的员工数。<pre><code class="lang-sql">CREATE VIEW num_employee(company_name, num) AS
+SELECT company_name, COUNT(DISTINCT employee_name)
+FROM works
+GROUP BY company_name;</code></pre></li><li><strong>中文解析</strong>：直接在 <code>works</code> 表按 <code>company_name</code> 分组并计数，指定视图列名为 <code>(company_name, num)</code>。</li></ul></li></ol>
+<ol><li><strong>Bank Q1 (EN)</strong>: Find the customers who have accounts at branch <code>&quot;ICBC-001&quot;</code>.<ul><li><strong>题目翻译</strong>：找出在支行 <code>&quot;ICBC-001&quot;</code> 开户的客户。<pre><code class="lang-sql">SELECT DISTINCT d.customer_name
+FROM depositor d
+JOIN account a ON d.account_number = a.account_number
+WHERE a.branch_name = &#x27;ICBC-001&#x27;;</code></pre></li><li><strong>中文解析</strong>：连接 <code>depositor</code> 和 <code>account</code>，筛选支行 <code>&quot;ICBC-001&quot;</code> 并去重输出客户名。</li></ul></li></ol>
+<ol><li><strong>Bank Q2 (EN)</strong>: Find customers who have accounts in the same city where they live.<ul><li><strong>题目翻译</strong>：找出开户支行所在城市与居住城市相同的客户。<pre><code class="lang-sql">SELECT DISTINCT c.customer_name
+FROM customer c
+JOIN depositor d ON c.customer_name = d.customer_name
+JOIN account a ON d.account_number = a.account_number
+JOIN branch b ON a.branch_name = b.branch_name
+WHERE c.customer_city = b.branch_city;</code></pre></li><li><strong>中文解析</strong>：四表相连 <code>customer → depositor → account → branch</code>，匹配 <code>c.customer_city = b.branch_city</code>。</li></ul></li></ol>
+<ol><li><strong>Bank Q3 (EN)</strong>: Find all customers who have accounts at <strong>both</strong> branches located in <code>&quot;Guangzhou&quot;</code> and <code>&quot;Shenzhen&quot;</code>.<ul><li><strong>题目翻译</strong>：找出<strong>同时</strong>在广州和深圳支行开户的客户。<pre><code class="lang-sql">SELECT DISTINCT d.customer_name
+FROM depositor d
+JOIN account a ON d.account_number = a.account_number
+JOIN branch b ON a.branch_name = b.branch_name
+WHERE b.branch_city = &#x27;Guangzhou&#x27;
+ AND d.customer_name IN (
+     SELECT d2.customer_name
+     FROM depositor d2
+     JOIN account a2 ON d2.account_number = a2.account_number
+     JOIN branch b2 ON a2.branch_name = b2.branch_name
+     WHERE b2.branch_city = &#x27;Shenzhen&#x27;
+ );</code></pre></li><li><strong>Explanation (EN)</strong>: Seeing &quot;<strong>both A and B</strong>&quot; means <strong>set intersection</strong> (<code>IN (A) AND IN (B)</code>, or <code>INTERSECT</code>) — never write <code>b.branch_city = &#x27;Guangzhou&#x27; AND b.branch_city = &#x27;Shenzhen&#x27;</code> on a single row (that&#x27;s always false!) and never use <code>OR</code>!</li><li><strong>中文解析</strong>：看到“<strong>同时（both）</strong>”一定要用<strong>集合交集</strong>（两个子查询 <code>IN ... AND IN ...</code> 或 <code>INTERSECT</code>），绝不能对同一行写 <code>city = &#x27;广州&#x27; AND city = &#x27;深圳&#x27;</code>！</li></ul></li></ol>
+<ol><li><strong>Bank Q5 (EN)</strong>: Find the names of customers who borrow more than 30,000 in total at branch <code>&quot;ICBC-001&quot;</code>.<ul><li><strong>题目翻译</strong>：找出在 <code>&quot;ICBC-001&quot;</code> 支行贷款总额超过 30,000 的客户姓名。<pre><code class="lang-sql">SELECT b.customer_name
+FROM borrower b
+JOIN loan l ON b.loan_number = l.loan_number
+WHERE l.branch_name = &#x27;ICBC-001&#x27;
+GROUP BY b.customer_name
+HAVING SUM(l.amount) &gt; 30000;</code></pre></li><li><strong>中文解析</strong>：先 <code>WHERE</code> 过滤支行，再 <code>GROUP BY</code> 按客户分组，最后 <code>HAVING SUM(l.amount) &gt; 30000</code>。</li></ul></li></ol>
+<hr>
+<h3>Example 3.5 [2006–2007 Exam A &amp; B — View &amp; SPJ SQL Problems]</h3>
+<ol><li><strong>2006–2007 A (EN)</strong>: Given <code>S(SNO, SN)</code> and <code>SC(SNO, CNO, CN, C)</code>: (1) Create view <code>V_SSC(SNO, SN, CNO, CN, C)</code>; (2) Query <code>SN</code> of students with average score &gt; 90 from <code>V_SSC</code>.<ul><li><strong>题目翻译</strong>：（1）建立视图 <code>V_SSC</code>；（2）从视图中查询平均成绩在 90 分以上的学生姓名 <code>SN</code>。<pre><code class="lang-sql">CREATE VIEW V_SSC(SNO, SN, CNO, CN, C) AS
+SELECT S.SNO, S.SN, SC.CNO, SC.CN, SC.C
+FROM S JOIN SC ON S.SNO = SC.SNO;
+
+SELECT SN
+FROM V_SSC
+GROUP BY SNO, SN
+HAVING AVG(C) &gt; 90;</code></pre></li><li><strong>中文解析</strong>：注意连接条件 <code>S.SNO = SC.SNO</code>（原旧答案漏掉了 <code>WHERE S.SNO = SC.SNO</code> 且多选了一列 <code>sc.sno</code>，这里已修正！），并且查询时按 <code>SNO, SN</code> 分组防止同名学生被混在一起算平均分。</li></ul></li></ol>
+<ol><li><strong>2006–2007 B (EN)</strong>: Given <code>S(SNO, SN, STATUS, CITY)</code>, <code>P(PNO, PN, COLOR, WEIGHT)</code>, <code>J(JNO, JN, CITY)</code>, <code>SPJ(SNO, PNO, JNO, QTY)</code>:<span class="cn-line">(1) Suppliers supplying red parts to <code>J1</code>; (2) Project names using parts from <code>S1</code>; (3) Part numbers supplied by suppliers in the same city as the project; (4) Project numbers using at least one part supplied by a supplier in a <em>different</em> city.</span><ul><li><strong>题目翻译</strong>：（1）为 <code>J1</code> 提供红零件的 <code>SNO</code>；（2）用 <code>S1</code> 零件的工程名 <code>JN</code>；（3）供应商与工程同城的零件号 <code>PNO</code>；（4）至少有一个不同城供应商供货的工程号 <code>JNO</code>。<pre><code class="lang-sql">-- (1)
+SELECT DISTINCT spj.SNO
+FROM SPJ spj JOIN P p ON spj.PNO = p.PNO
+WHERE spj.JNO = &#x27;J1&#x27; AND p.COLOR = &#x27;red&#x27;;
+
+-- (2)
+SELECT DISTINCT j.JN
+FROM SPJ spj JOIN J j ON spj.JNO = j.JNO
+WHERE spj.SNO = &#x27;S1&#x27;;
+
+-- (3)
+SELECT DISTINCT spj.PNO
+FROM S s JOIN SPJ spj ON s.SNO = spj.SNO
+JOIN J j ON spj.JNO = j.JNO
+WHERE s.CITY = j.CITY;
+
+-- (4)
+SELECT DISTINCT spj.JNO
+FROM S s JOIN SPJ spj ON s.SNO = spj.SNO
+JOIN J j ON spj.JNO = j.JNO
+WHERE s.CITY &lt;&gt; j.CITY;</code></pre></li><li><strong>中文解析</strong>：原旧答案第（3）（4）题误写成了 <code>p.pno = spj.pno</code> 却没连接 <code>J</code> 表，这里已彻底修正为 <code>s.SNO = spj.SNO</code> 且 <code>j.JNO = spj.JNO</code>！</li></ul></li></ol>
+      <div class="pager">
+        <a href="02%20Chapter%2002%20%26%2006%20Relational%20Model%20%26%20Algebra.html">← 上一章：Ch 02 &amp; 06 · 关系模型与关系代数</a>
+        <a href="04%20Chapter%2007%20E-R%20Modeling%20%26%20Mapping.html">下一章：Ch 07 · E-R 建模与关系模式转换 →</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

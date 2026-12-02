@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>考前急救速记表 · 公式/算法/模板 — 数据库系统期末速通复习指南</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">🗄️ 数据库系统 · 速通索引</a>
+<div class="part-label">Part I · 数据库基础与关系代数</div><ul>
+<li><a href="01%20Chapter%2001%20Introduction%20%26%20Architecture.html">Ch 01 · 绪论与系统架构</a>
+</li>
+<li><a href="02%20Chapter%2002%20%26%2006%20Relational%20Model%20%26%20Algebra.html">Ch 02 &amp; 06 · 关系模型与关系代数</a>
+</li>
+</ul>
+<div class="part-label">Part II · SQL 专题全精通</div><ul>
+<li><a href="03%20Chapter%2003-05%20SQL%20Mastery.html">Ch 03–05 · SQL DDL、查询、视图与约束</a>
+</li>
+</ul>
+<div class="part-label">Part III · 数据库设计与规范化</div><ul>
+<li><a href="04%20Chapter%2007%20E-R%20Modeling%20%26%20Mapping.html">Ch 07 · E-R 建模与关系模式转换</a>
+</li>
+<li><a href="05%20Chapter%2008%20Normalization%20%26%20FDs.html">Ch 08 · 函数依赖与范式规范化</a>
+</li>
+</ul>
+<div class="part-label">Part IV · 存储、索引、查询处理与优化</div><ul>
+<li><a href="06%20Chapter%2010-11%20Storage%20Indexing%20%26%20Hashing.html">Ch 10–11 · 存储、索引、B+ 树与散列</a>
+</li>
+<li><a href="07%20Chapter%2012%20Query%20Processing%20%26%20Cost.html">Ch 12 · 查询处理与 I/O 代价估算</a>
+</li>
+<li><a href="08%20Chapter%2013%20Query%20Optimization.html">Ch 13 · 查询优化与等价规则</a>
+</li>
+</ul>
+<div class="part-label">Part V · 事务、并发控制与恢复系统</div><ul>
+<li><a href="09%20Chapter%2014%20Transactions%20%26%20Serializability.html">Ch 14 · 事务与可串行化</a>
+</li>
+<li><a href="10%20Chapter%2015%20Concurrency%20Control.html">Ch 15 · 并发控制（2PL / 树协议 / 死锁）</a>
+</li>
+<li><a href="11%20Chapter%2016%20Recovery%20System.html">Ch 16 · 恢复系统与日志分析</a>
+</li>
+</ul>
+<div class="part-label">Part VI · 历年小题全集与考前急救</div><ul>
+<li><a href="12%20%E5%8E%86%E5%B9%B4%E9%80%89%E6%8B%A9%E5%88%A4%E6%96%AD%E4%B8%8E%E5%A1%AB%E7%A9%BA%E7%9C%9F%E9%A2%98%E5%85%A8%E9%9B%86.html">小题总汇 · 选择/判断/填空（2006–2026）</a>
+</li>
+<li><a href="13%20%E8%80%83%E5%89%8D%E6%80%A5%E6%95%91%E9%80%9F%E8%AE%B0%E8%A1%A8%E4%B8%8E%E5%85%AC%E5%BC%8F%E6%A8%A1%E6%9D%BF.html" class="active">考前急救速记表 · 公式/算法/模板</a>
+<ul class="sub-toc">
+<li><a href="#sec-1">一、核心数学与 I/O 代价公式大全（必背！）</a></li>
+<li><a href="#sec-2">二、关系代数 ↔ SQL 速查对照表</a></li>
+<li><a href="#sec-3">三、五大核心算法“零失误”考场步骤清单</a></li>
+<li><a href="#sec-4">四、英文高频简答题满分背诵模板（中英对照）</a></li>
+</ul>
+</li>
+</ul>
+  </aside>
+  <div class="content-wrap">
+    
+<nav class="topbar">
+  <a href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">📖 本指南索引目录</a>
+  <a href="../00%20%E8%AF%BE%E7%A8%8B%E6%A6%82%E8%A7%88.html">课程概览</a>
+  <a href="../03%20%E7%9C%9F%E9%A2%98%E8%A7%A3%E6%9E%90%E2%9C%85.html">原版真题解析</a>
+  <a href="../%E6%95%B0%E6%8D%AE%E5%BA%93%E7%B3%BB%E7%BB%9F%E6%9C%9F%E6%9C%AB%E9%80%9F%E9%80%9A%E5%A4%8D%E4%B9%A0%E6%8C%87%E5%8D%97.html">整本单页版</a>
+  <a href="../../%E8%AF%BE%E7%A8%8B%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html">总资料索引</a>
+  <button class="print-btn" onclick="window.print()">打印 / 导出本页 PDF</button>
+</nav>
+
+    <main>
+      <div style="font-size:0.84rem;color:#64748b;margin-bottom:6px;">Part VI · 历年小题全集与考前急救 &nbsp;·&nbsp; 重要度 ★★★★★</div>
+      <h1 class="chapter-title">考前急救速记表 · 核心公式、算法流程与高频简答模板</h1>
+<div class="callout"><p>💡 <strong>考前 15 分钟黄金冲刺清单</strong></p><p>进考场前最后扫一遍这张总表：<strong>所有公式 + 所有大题套路 + 英文高分简答模板</strong>一网打尽！</p></div>
+<hr>
+<h2 id="sec-1">一、核心数学与 I/O 代价公式大全（必背！）</h2>
+<div class="table-wrap"><table><thead><tr><th>模块</th><th>公式名称</th><th>标准公式</th><th>考试速记提示</th></tr></thead><tbody><tr><td><strong>B+ 树 (阶 <span class="math-inline">n</span>)</strong></td><td>非根内部节点</td><td>指针 <span class="math-inline">[⌈ n/2 ⌉, n]</span>；键值 <span class="math-inline">[⌈ n/2 ⌉ - 1, n - 1]</span></td><td><span class="math-inline">n=4</span> 时键值 <span class="math-inline">1 \sim 3</span></td></tr><tr><td><strong>B+ 树 (阶 <span class="math-inline">n</span>)</strong></td><td>非根叶节点</td><td>键值 <span class="math-inline">[⌈ (n-1)/2 ⌉, n - 1]</span></td><td><span class="math-inline">n=4</span> 时键值 <span class="math-inline">2 \sim 3</span></td></tr><tr><td><strong>B+ 树 (阶 <span class="math-inline">n</span>)</strong></td><td>根节点</td><td>非叶至少 <strong>2</strong> 个孩子；为叶时 <span class="math-inline">0 \sim n-1</span> 个值</td><td>别忘至少 2 个孩子！</td></tr><tr><td><strong>B+ 树 (阶 <span class="math-inline">n</span>)</strong></td><td>最大树高（<span class="math-inline">K</span> 个键）</td><td><span class="math-inline">⌈ log<sub>⌈ n/2 ⌉</sub>(K) ⌉</span></td><td>2013/2015A/2016A 填空原题</td></tr><tr><td><strong>磁盘 I/O</strong></td><td>总时间代价</td><td><span class="math-inline"><span class="mtext">Cost</span> = b · t<sub>T</sub> + S · t<sub>S</sub></span></td><td><span class="math-inline">t<sub>S</sub></span> = 寻道 + 旋转延迟</td></tr><tr><td><strong>选择 A1</strong></td><td>线性全表扫描</td><td>最坏 <span class="math-inline">t<sub>S</sub> + b<sub>r</sub> t<sub>T</sub></span>；查码平均 <span class="math-inline">t<sub>S</sub> + (b<sub>r</sub>/2) t<sub>T</sub></span></td><td>只需 1 次寻道</td></tr><tr><td><strong>选择 A2 / A4(码)</strong></td><td>B+ 树码等值查询</td><td><span class="math-inline">(h<sub>i</sub> + 1)(t<sub>T</sub> + t<sub>S</sub>)</span></td><td>树高 <span class="math-inline">h<sub>i</sub></span> + 1 数据块</td></tr><tr><td><strong>选择 A3 / A5</strong></td><td>主 B+ 树非码 / 范围</td><td><span class="math-inline">h<sub>i</sub>(t<sub>T</sub> + t<sub>S</sub>) + t<sub>S</sub> + b · t<sub>T</sub></span></td><td>数据连续！<span class="math-inline">b = ⌈ n/d ⌉</span></td></tr><tr><td><strong>选择 A4 / A6</strong></td><td>辅助 B+ 树非码 / 范围</td><td><span class="math-inline">(h<sub>i</sub> + n)(t<sub>T</sub> + t<sub>S</sub>)</span></td><td>数据分散！<span class="math-inline">n</span> 条元组最坏 <span class="math-inline">n</span> 次 I/O</td></tr><tr><td><strong>外部排序</strong></td><td>归并排序块传输数</td><td><span class="math-inline">b<sub>r</sub> · (2 ⌈ log<sub>M-1</sub>(b<sub>r</sub> / M) ⌉ + 1)</span></td><td>初始段 <span class="math-inline">⌈ b<sub>r</sub>/M ⌉</span>，每次合并 <span class="math-inline">M-1</span> 段</td></tr><tr><td><strong>嵌套循环连接</strong></td><td>简单 NL (最坏)</td><td>传输 <span class="math-inline">n<sub>r</sub> b<sub>s</sub> + b<sub>r</sub></span>；寻道 <span class="math-inline">n<sub>r</sub> + b<sub>r</sub></span></td><td><span class="math-inline">n<sub>r</sub></span> 是<strong>元组数</strong>，极慢！</td></tr><tr><td><strong>块嵌套循环连接</strong></td><td>BNL（内存 <span class="math-inline">M</span> 块）</td><td>华工 PPT：<span class="math-inline">b<sub>r</sub> + ⌈ b<sub>r</sub> / (M-1) ⌉ b<sub>s</sub></span>，寻道 <span class="math-inline">2⌈ b<sub>r</sub>/(M-1)⌉</span><br>留输出缓冲：<span class="math-inline">b<sub>r</sub> + ⌈ b<sub>r</sub> / (M-2) ⌉ b<sub>s</sub></span>，寻道 <span class="math-inline">2⌈ b<sub>r</sub>/(M-2)⌉</span></td><td><strong>一定选小表 <span class="math-inline">b<sub>r</sub> &lt; b<sub>s</sub></span> 当外表！</strong>最好情况 <span class="math-inline">b<sub>r</sub> + b<sub>s</sub></span>、2 寻道</td></tr><tr><td><strong>索引嵌套循环</strong></td><td>INL</td><td>传输 <span class="math-inline">b<sub>r</sub> + n<sub>r</sub> · c</span></td><td><span class="math-inline">c</span> = 单次内表索引查找代价</td></tr><tr><td><strong>排序归并连接</strong></td><td>Sort-Merge Join</td><td><span class="math-inline"><span class="mtext">Sort</span>(r) + <span class="mtext">Sort</span>(s) + (b<sub>r</sub> + b<sub>s</sub>)</span></td><td>仅适用于等值/自然连接；已排好只需 <span class="math-inline">b<sub>r</sub> + b<sub>s</sub></span></td></tr><tr><td><strong>散列连接</strong></td><td>Hash Join</td><td><span class="math-inline">3(b<sub>r</sub> + b<sub>s</sub>)</span></td><td>仅适用于等值/自然连接</td></tr><tr><td><strong>连接大小估算</strong></td><td>一般自然连接</td><td><span class="math-inline">|r ⋈ s| ≈ <span class="frac"><span class="num">n<sub>r</sub> · n<sub>s</sub></span><span class="den">max(V(A,r), V(A,s))</span></span></span></td><td>除以较大的 <span class="math-inline">V(A,·)</span></td></tr><tr><td><strong>连接顺序优化</strong></td><td>复杂度</td><td>全枚举 <span class="math-inline"><span class="frac"><span class="num">(2(n-1))!</span><span class="den">(n-1)!</span></span></span>；DP <span class="math-inline">O(3<sup>n</sup>)</span>；左深树 <span class="math-inline">O(n · 2<sup>n</sup>)</span></td><td>空间均为 <span class="math-inline">O(2<sup>n</sup>)</span></td></tr></tbody></table></div>
+<hr>
+<h2 id="sec-2">二、关系代数 ↔ SQL 速查对照表</h2>
+<div class="table-wrap"><table><thead><tr><th>需求类型</th><th>关系代数写法</th><th>SQL 标准写法</th></tr></thead><tbody><tr><td><strong>行筛选 + 挑列</strong></td><td><span class="math-inline">Π<sub>A</sub>(σ<sub>P</sub>(R))</span></td><td><code>SELECT DISTINCT A FROM R WHERE P;</code></td></tr><tr><td><strong>不包含 / 没有</strong></td><td><span class="math-inline">Π<sub>K</sub>(R) - Π<sub>K</sub>(S)</span></td><td><code>WHERE K NOT IN (SELECT K FROM S)</code> 或 <code>EXCEPT</code></td></tr><tr><td><strong>同时满足 A 和 B</strong></td><td><span class="math-inline">Q<sub>A</sub> ∩ Q<sub>B</sub></span></td><td><code>WHERE K IN (Q_A) AND K IN (Q_B)</code> 或 <code>INTERSECT</code></td></tr><tr><td><strong>最大值 / 最多</strong></td><td><span class="math-inline">T - Π<sub>T.K</sub>(σ<sub>T.v &lt; T<sub>2</sub>.v</sub>(T × ρ<sub>T<sub>2</sub></sub>(T)))</span></td><td><code>WHERE v = (SELECT MAX(v) ...)</code> 或 <code>HAVING COUNT(*) &gt;= ALL (...)</code></td></tr><tr><td><strong>全部 / 所有（除法）</strong></td><td><span class="math-inline">R ÷ S</span></td><td><code>WHERE NOT EXISTS ((SELECT ...目标全集) EXCEPT (SELECT ...已有集合))</code></td></tr><tr><td><strong>分组聚合过滤</strong></td><td><span class="math-inline">σ<sub><span class="mtext">sum</span>&gt;30000</sub>(<sub>G</sub><span class="mcal">G</span><sub><span class="mtext">sum</span>(x)</sub>(R))</span></td><td><code>GROUP BY G HAVING SUM(x) &gt; 30000</code></td></tr><tr><td><strong>删有外键的主表</strong></td><td>—</td><td>先 <code>DELETE FROM 子表 WHERE ...</code> 再 <code>DELETE FROM 主表 WHERE ...</code></td></tr></tbody></table></div>
+<hr>
+<h2 id="sec-3">三、五大核心算法“零失误”考场步骤清单</h2>
+<ol><li><strong>E-R 图转关系模式 &amp; 去冗余</strong>：<ul><li>强实体 → 单独建表；多值属性 → 单独建表 <code>(主表PK, 多值属性)</code>；</li><li><strong>弱实体</strong> → 建表并拉入属主强实体 PK 组成联合主键，<strong>删掉双菱形标识性联系</strong>；</li><li><strong>M:N 联系</strong> → 必须独立建表（两边 PK 合并为主键 + 描述属性）；</li><li><strong>N:1 / 1:N 联系</strong> → 把“1”端 PK 合并到“多”端实体表作外键，删掉联系表；</li><li><strong>1:1 联系</strong> → 合并到任意一方（优先完全参与方）。</li></ul></li><li><strong>找候选码 + 3NF / BCNF 分解</strong>：<ul><li>先分 <strong>N/L/R/LR</strong>：N 和 L 必在所有候选码里，R 绝不在；测 <code>(L∪N)^+</code>，不够就逐个加 LR；</li><li><strong>判断 3NF</strong>：检查每个非平凡 <span class="math-inline">α → β</span>，看是否“<span class="math-inline">α</span> 是超键”或“<span class="math-inline">β-α</span> 全是主属性”；</li><li><strong>3NF 合成</strong>：① 求正则覆盖 <span class="math-inline">F<sub>c</sub></span>（合并左部 → 删左多余 → 删右多余）；② 为每个依赖建表；③ 若无表含候选码，<strong>补一个候选码表</strong>；④ 删子集冗余表；</li><li><strong>BCNF 分解</strong>：只要子表 <span class="math-inline">R<sub>i</sub></span> 中有非平凡 <span class="math-inline">α → β</span> 且 <span class="math-inline">α</span> 不是 <span class="math-inline">R<sub>i</sub></span> 超键，就拆成 <span class="math-inline">(α ∪ β)</span> 和 <span class="math-inline">R<sub>i</sub> - (β - α)</span>，递归到底！</li></ul></li><li><strong>冲突可串行化判定</strong>：<ul><li>找出不同事务对<strong>同一数据项</strong>的所有冲突对（RW / WR / WW）；</li><li>谁先谁指向谁画有向边 <span class="math-inline">T<sub>i</sub> → T<sub>j</sub></span>；</li><li><strong>无环 <span class="math-inline">\Rightarrow</span> 冲突可串行化</strong>（拓扑排序 = 等价串行顺序）；<strong>有环 <span class="math-inline">\Rightarrow</span> 不可串行化</strong>！</li></ul></li><li><strong>日志恢复判断</strong>：<ul><li><strong>Deferred（只有新值 <code>&lt;Ti, X, V_new&gt;</code>）</strong>：有 <code>commit</code> <span class="math-inline">\Rightarrow</span> <code>redo(Ti)</code>；无 <code>commit</code> <span class="math-inline">\Rightarrow</span> <strong>什么都不做</strong>！</li><li><strong>Immediate（有旧值和新值 <code>&lt;Ti, X, V_old, V_new&gt;</code>）</strong>：有 <code>commit</code> <span class="math-inline">\Rightarrow</span> 正序 <code>redo(Ti)</code>；无 <code>commit</code> <span class="math-inline">\Rightarrow</span> 逆序 <code>undo(Ti)</code>！</li><li><strong>带 <code>&lt;checkpoint L&gt;</code></strong>：正向从检查点扫到尾重做 + 维护 <code>undo-list</code>；再反向从尾扫到最老活跃事务 <code>start</code>，把 <code>undo-list</code> 里全恢复旧值！</li></ul></li></ol>
+<hr>
+<h2 id="sec-4">四、英文高频简答题满分背诵模板（中英对照）</h2>
+<h3>模板 1：Why do we need 3NF?（为什么需要 3NF？）</h3>
+<div class="callout"><p><strong>EN</strong>: There are situations where BCNF is not dependency-preserving, and efficient checking for FD violations on updates is important. Although 3NF allows some redundancy, functional dependencies can be checked on individual relations without computing a join. Furthermore, there always exists a lossless-join, dependency-preserving decomposition into 3NF.</p><p><strong>中文</strong>：某些情况下 BCNF 无法保持依赖，而更新时高效检查函数依赖非常重要。3NF 虽允许少量冗余，但函数依赖可在单表内直接校验而无需连接；且任意关系模式都必定存在无损连接且保持依赖的 3NF 分解。</p></div>
+<h3>模板 2：Two-Phase Locking (2PL) &amp; Two Proofs（2PL 定义及两项证明）</h3>
+<div class="callout"><p><strong>EN</strong>: 2PL requires each transaction to issue lock/unlock requests in two phases: a <strong>growing phase</strong> (may obtain locks, may not release) and a <strong>shrinking phase</strong> (may release locks, may not obtain).</p><ul><li><em>Conflict Serializability</em>: For any precedence edge <span class="math-inline">T<sub>i</sub> → T<sub>j</sub></span> on item <span class="math-inline">Q</span>, <span class="math-inline">T<sub>i</sub></span> must unlock <span class="math-inline">Q</span> before <span class="math-inline">T<sub>j</sub></span> locks <span class="math-inline">Q</span>, so <span class="math-inline">LP(T<sub>i</sub>) &lt; <span class="mtext">unlock</span><sub>i</sub>(Q) &lt; <span class="mtext">lock</span><sub>j</sub>(Q) ≤ LP(T<sub>j</sub>)</span>. Since every edge strictly increases lock points, no cycle can exist, and transactions serialize in <strong>lock-point order</strong>.</li><li><em>No Deadlock Freedom</em>: <span class="math-inline">T<sub>1</sub></span> holds <code>lock-X(A)</code> and requests <code>lock-X(B)</code>, while <span class="math-inline">T<sub>2</sub></span> holds <code>lock-X(B)</code> and requests <code>lock-X(A)</code> — both obey 2PL yet deadlock.</li></ul><p><strong>中文</strong>：2PL 分增长阶段（只加锁不解锁）和收缩阶段（只解锁不加锁）。任意冲突边 <span class="math-inline">T<sub>i</sub> → T<sub>j</sub></span> 必满足锁点严格递增 <span class="math-inline">LP(T<sub>i</sub>) &lt; LP(T<sub>j</sub>)</span>，故无环必可串行化；但两事务在增长阶段交叉申请对方已持有的锁会导致死锁。</p></div>
+<h3>模板 3：Cost-Based Query Optimization（基于代价的查询优化）</h3>
+<div class="callout"><p><strong>EN</strong>: Cost-based query optimization proceeds in three steps: (1) Generate logically equivalent expressions using <strong>equivalence rules</strong>; (2) <strong>Annotate</strong> the resultant expressions with specific algorithms to get alternative query-evaluation plans; (3) <strong>Choose the cheapest plan</strong> based on estimated costs computed from relation statistics, intermediate result size estimates, and algorithm cost formulae.</p><p><strong>中文</strong>：基于代价的优化分三步：（1）用等价规则生成逻辑等价表达式；（2）为表达式标注具体算法生成备选执行计划；（3）利用基表统计信息、中间结果估算和算法代价公式选出代价最低的计划。</p></div>
+<h3>模板 4：Sequential Index vs. Hash Index（顺序索引 vs. 散列索引）</h3>
+<div class="callout"><p><strong>EN</strong>: A <strong>sequential (ordered) index</strong> stores search keys in sorted order, while a <strong>hash index</strong> distributes keys uniformly across buckets via a hash function. Hash indices are faster for <strong>equality queries</strong> (<span class="math-inline">O(1)</span> vs. <span class="math-inline">O(log n)</span>), whereas sequential indices are far better for <strong>range queries</strong> (locate the start key and scan sequentially, while hashing must scan all buckets).</p><p><strong>中文</strong>：顺序索引按搜索码有序存储，散列索引通过散列函数均匀分布到桶中。散列索引适合等值查询（<span class="math-inline">O(1)</span>），顺序索引（B+ 树）同时支持等值和高效的范围查询（散列不支持范围查询）。</p></div>
+      <div class="pager">
+        <a href="12%20%E5%8E%86%E5%B9%B4%E9%80%89%E6%8B%A9%E5%88%A4%E6%96%AD%E4%B8%8E%E5%A1%AB%E7%A9%BA%E7%9C%9F%E9%A2%98%E5%85%A8%E9%9B%86.html">← 上一章：小题总汇 · 选择/判断/填空（2006–2026）</a>
+        <a href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">完成！返回索引目录 →</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
