@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ch 11 · 项目风险管理 — 软件项目管理期末速通复习指南</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">📊 软件项目管理 · 速通索引</a>
+<div class="part-label">Part I · 项目管理基础与生命周期</div><ul>
+<li><a href="01%20Chapter%2001%20Introduction%20to%20Project%20Management.html">Ch 01 · 项目管理导论</a>
+</li>
+<li><a href="02%20Chapter%2002%20%26%2003%20IT%20Context%2C%20SDLC%20%26%20Process%20Groups.html">Ch 02–03 · 组织环境、SDLC 与五大过程组</a>
+</li>
+</ul>
+<div class="part-label">Part II · 核心知识领域（占分 60–75%！）</div><ul>
+<li><a href="03%20Chapter%2004%20Project%20Integration%20Management.html">Ch 04 · 项目集成（综合）管理</a>
+</li>
+<li><a href="04%20Chapter%2005%20Project%20Scope%20Management.html">Ch 05 · 项目范围管理与 WBS</a>
+</li>
+<li><a href="05%20Chapter%2006%20Project%20Schedule%20Management.html">Ch 06 · 项目进度（时间）管理（15分大题！）</a>
+</li>
+<li><a href="06%20Chapter%2007%20Project%20Cost%20Management%20%26%20EVM.html">Ch 07 · 项目成本管理与 EVM（15分大题！）</a>
+</li>
+</ul>
+<div class="part-label">Part III · 支撑知识领域（名词/简答/小计算）</div><ul>
+<li><a href="07%20Chapter%2008%20Project%20Quality%20Management.html">Ch 08 · 项目质量管理</a>
+</li>
+<li><a href="08%20Chapter%2009%20Project%20Resource%20Management.html">Ch 09 · 项目资源（人力资源）管理</a>
+</li>
+<li><a href="09%20Chapter%2010%20Project%20Communications%20Management.html">Ch 10 · 项目沟通管理</a>
+</li>
+<li><a href="10%20Chapter%2011%20Project%20Risk%20Management.html" class="active">Ch 11 · 项目风险管理</a>
+<ul class="sub-toc">
+<li><a href="#sec-1">11.1 Core Concepts, Risk Utility &amp; Seven Processes / 核心概念、风险效用与七大过程</a></li>
+<li><a href="#sec-2">11.2 Quantitative Risk Analysis: Decision Trees, EMV, Simulation &amp; Sensitivity / 定量风险分析与 EMV 计算（必考！）</a></li>
+<li><a href="#sec-3">11.3 Risk Response Strategies (Negative &amp; Positive) / 风险应对策略大全（简答高频！）</a></li>
+<li><a href="#sec-4">11.4 Real Exam Calculations &amp; Practice Questions / 历年真题计算与精选例题</a></li>
+</ul>
+</li>
+<li><a href="11%20Chapter%2012%20%26%2013%20Procurement%20%26%20Stakeholder%20Management.html">Ch 12–13 · 采购管理与干系人管理</a>
+</li>
+</ul>
+<div class="part-label">Part IV · 考前刷题与急救模板</div><ul>
+<li><a href="12%20%E8%AF%BE%E6%9C%AC%E5%AE%98%E6%96%B9%E9%80%89%E6%8B%A9%E9%A2%98%E4%B8%8E%E5%8E%86%E5%B9%B4%E5%AE%A2%E8%A7%82%E9%A2%98%E5%85%A8%E9%9B%86.html">客观题总汇 · 全 13 章 130 题 + 24/25 真题</a>
+</li>
+<li><a href="13%20%E9%AB%98%E9%A2%91%E5%90%8D%E8%AF%8D%E8%A7%A3%E9%87%8A40%E8%AF%8D%E4%B8%8E%E7%AE%80%E7%AD%94%E6%A1%88%E4%BE%8B%E6%A8%A1%E6%9D%BF.html">文字题满分库 · 40 名词解释 + 过程总表</a>
+</li>
+<li><a href="14%20%E8%80%83%E5%89%8D%E6%80%A5%E6%95%91%E9%80%9F%E8%AE%B0%E8%A1%A8%EF%BC%9A%E6%A0%B8%E5%BF%83%E8%AE%A1%E7%AE%97%E5%85%AC%E5%BC%8F%E5%A4%A7%E5%85%A8.html">考前急救速记表 · 全部公式与大题步骤</a>
+</li>
+</ul>
+  </aside>
+  <div class="content-wrap">
+    
+<nav class="topbar">
+  <a href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">📖 本指南索引目录</a>
+  <a href="../00%20%E8%AF%BE%E7%A8%8B%E6%A6%82%E8%A7%88.html">课程概览</a>
+  <a href="../04%20%E7%9C%9F%E9%A2%98%E8%A7%A3%E6%9E%90.html">原版真题解析</a>
+  <a href="../02%202025%20%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86%E8%80%83%E7%94%9F%E5%9B%9E%E5%BF%86%E7%89%88.html">2025 考生回忆</a>
+  <a href="../%E8%BD%AF%E4%BB%B6%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86%E6%9C%9F%E6%9C%AB%E9%80%9F%E9%80%9A%E5%A4%8D%E4%B9%A0%E6%8C%87%E5%8D%97.html">整本单页版</a>
+  <a href="../../%E8%AF%BE%E7%A8%8B%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html">总资料索引</a>
+  <button class="print-btn" onclick="window.print()">打印 / 导出本页 PDF</button>
+</nav>
+
+    <main>
+      <div style="font-size:0.84rem;color:#64748b;margin-bottom:6px;">Part III · 支撑知识领域（名词/简答/小计算） &nbsp;·&nbsp; 重要度 ★★★★</div>
+      <h1 class="chapter-title">Chapter 11 · Project Risk Management / 项目风险管理</h1>
+<div class="callout"><p><strong>💡 小白通俗理解（零基础一分钟抓主线）</strong></p><p>很多人以为“风险”全都是坏事——<strong>错！</strong> 在项目管理里，风险是<strong>“可能带来负面威胁，也可能带来正面机会的不确定性”</strong>（比如提前用上开源新框架，工期缩短一半，这就是<strong>积极风险/机会</strong>！）。</p><p>本章在期末考里横跨客观题、名词解释、简答题和计算题四大阵地：① <strong>三种风险态度与效用曲线</strong>（厌恶 / 中性 / 喜好）；② <strong>7 大过程</strong>（尤其区分<strong>定性风险分析</strong>[按概率×影响排序] vs. <strong>定量风险分析</strong>[量化数值：决策树 EMV、蒙特卡洛模拟、敏感性分析]）；③ <strong>EMV 预期货币价值计算</strong>（送分计算题！<span class="math-inline">∑ P<sub>i</sub> × <span class="mtext">Outcome</span><sub>i</sub></span>）；④ <strong>消极风险 5 大应对策略 &amp; 积极风险 5 大应对策略</strong>（简答高频！）。</p></div>
+<hr>
+<h2 id="sec-1">11.1 Core Concepts, Risk Utility &amp; Seven Processes / 核心概念、风险效用与七大过程</h2>
+<h3>What Is Project Risk? (什么是风险 — 单选 &amp; 名词解释！)</h3>
+<ul><li><strong>EN:</strong> <strong>Risk (风险)</strong> is an <strong>uncertainty</strong> that can have a <strong>negative or positive</strong> effect on meeting project objectives.</li><li><strong>ZH:</strong> <strong>风险</strong>是可能对实现项目目标产生<strong>负面或正面</strong>影响的不确定性。</li><li><strong>EN:</strong> <strong>Negative risks (threats)</strong> involve potential problems that could hurt the project; <strong>Positive risks (opportunities)</strong> are uncertain events that could benefit the project (e.g., finishing early or under budget).</li><li><strong>ZH:</strong> <strong>消极风险（威胁）</strong>可能导致项目受损；<strong>积极风险（机会）</strong>则可能为项目带来额外收益。</li></ul>
+<h3>Risk Appetite, Risk Tolerance &amp; Three Risk Utility Attitudes (风险偏好、承受力与三种风险态度)</h3>
+<ul><li><strong>EN:</strong> <strong>Risk Appetite (风险偏好):</strong> The degree of uncertainty an entity is willing to take on in anticipation of a reward. <strong>Risk Tolerance (风险承受力):</strong> The maximum acceptable deviation/impact on objectives.</li><li><strong>ZH:</strong> <strong>风险偏好</strong>是实体为获得期望回报愿意承担的不确定性程度；<strong>风险承受力</strong>是实体能接受的最大偏差限度。</li><li><strong>EN:</strong> <strong>Risk Utility (风险效用):</strong> The amount of satisfaction or pleasure received from a potential payoff (Y-axis = Utility, X-axis = Potential Payoff at stake):<ol><li><strong>Risk-Averse (风险厌恶型):</strong> Concave curve — marginal satisfaction <em>decreases</em> as more money is at stake; avoids risk. / 凹曲线，风险越大新增满意度越低，倾向规避风险。</li><li><strong>Risk-Neutral (风险中性型):</strong> Straight line — balances risk and payoff linearly. / 直线，在风险与回报之间理性平衡。</li><li><strong>Risk-Seeking (风险喜好型 — 单选原题！):</strong> Convex curve — receives <strong>greater satisfaction when more payoff is at stake</strong> and is <strong>willing to pay a penalty to take risks</strong>. / 凸曲线，<strong>风险回报越高越兴奋，甚至愿意付出代价去冒险</strong>。</li></ol></li></ul>
+<figure class="image"><a href="../%E7%B4%A0%E6%9D%90/12.01%20%E4%B8%8A%E5%8D%8A%E5%9C%BA/%E5%8E%9F%E5%9B%BE/%E5%9B%BE%E7%89%87%20006.png" target="_blank" rel="noopener" title="点击查看高清原图"><img src="../%E7%B4%A0%E6%9D%90/12.01%20%E4%B8%8A%E5%8D%8A%E5%9C%BA/%E5%8E%9F%E5%9B%BE/%E5%9B%BE%E7%89%87%20006.png" alt="三种风险态度的效用函数曲线（Figure 11-2）" loading="lazy" decoding="async"></a><figcaption>三种风险态度的效用函数曲线（Figure 11-2）</figcaption></figure>
+<h3>Seven Processes of Project Risk Management (风险管理七大过程 — PMBOK 6e / 5e 为 6 个)</h3>
+<ol><li><strong>Plan Risk Management (规划风险管理 — Planning):</strong> Decide how to approach and plan risk activities → Output: <strong>Risk Management Plan</strong> (includes <strong>Contingency Plans 应急计划</strong>, <strong>Fallback Plans 退路计划</strong>, <strong>Contingency Reserves 应急储备</strong>).<ul><li><em>Contingency Plans (应急计划):</em> Predefined actions taken if an identified risk occurs (e.g., if a new software release is unavailable on time, use the current release — classic Quick Quiz Q4!). / 事前制定的备用行动方案（如新版本赶不上就改用当前版本）。</li><li><em>Fallback Plans (退路计划):</em> Backup plans developed for high-impact risks if initial mitigation/contingency efforts fail. / 当主要降低风险措施失效时启用的兜底退路。</li></ul></li><li><strong>Identify Risks (识别风险 — Planning):</strong> Determine which risks are likely to affect the project and document their characteristics → Output: <strong>Risk Register (风险登记册)</strong> (table/spreadsheet documenting risk ID, rank, description, category, root cause, <strong>triggers 触发器</strong>, responses, owner, status).<ul><li><strong>Risk Identification Tools:</strong> <strong>Brainstorming (头脑风暴)</strong>, <strong>Delphi Technique (德尔菲技术 — anonymous multi-round expert consensus! 匿名多轮专家共识 — 单选必考！)</strong>, <strong>Interviewing (访谈)</strong>, <strong>Root Cause Analysis</strong>, <strong>SWOT Analysis</strong>, <strong>Checklists</strong>, <strong>Risk Breakdown Structure (RBS)</strong>.</li><li><strong>Triggers (风险触发器 — 单选原题！):</strong> Indicators or early warning symptoms of actual risk events (e.g., cost overruns on early tasks signaling poor cost estimating). / 风险事件即将发生的征兆或预警指标。</li></ul></li><li><strong>Perform Qualitative Risk Analysis (实施定性风险分析 — Planning — 名词解释 &amp; 单选高频！):</strong> Assess the likelihood and impact of identified risks to <strong>prioritize</strong> them (using <strong>Probability/Impact Matrix 概率/影响矩阵</strong>, <strong>Top Ten Risk Item Tracking</strong>, and placing low-priority risks on a <strong>Watch List 观察清单</strong>). → Output: Updated Risk Register.</li><li><strong>Perform Quantitative Risk Analysis (实施定量风险分析 — Planning):</strong> <strong>Numerically</strong> estimate the effect of top risks on project objectives using <strong>Decision Trees &amp; EMV</strong>, <strong>Simulation (Monte Carlo)</strong>, and <strong>Sensitivity Analysis</strong>. → Output: Updated Risk Register.</li><li><strong>Plan Risk Responses (规划风险应对 — Planning):</strong> Develop options and strategies to reduce threats and enhance opportunities; identify <strong>Residual Risks (残余风险 — risks remaining after responses)</strong> and <strong>Secondary Risks (次生风险 — new risks created directly by implementing a response)</strong>.</li><li><strong>Implement Risk Responses (实施风险应对 — Executing, added in PMBOK 6e):</strong> Execute agreed-upon risk response plans.</li><li><strong>Monitor / Control Risks (监督/控制风险 — M&amp;C):</strong> Track identified risks, monitor triggers, identify new risks, execute responses, and evaluate effectiveness throughout the life cycle.</li></ol>
+<hr>
+<h2 id="sec-2">11.2 Quantitative Risk Analysis: Decision Trees, EMV, Simulation &amp; Sensitivity / 定量风险分析与 EMV 计算（必考！）</h2>
+<h3>1. Decision Trees &amp; Expected Monetary Value (EMV / 决策树与预期货币价值)</h3>
+<ul><li><strong>EN:</strong> A <strong>Decision Tree</strong> is a diagramming method that helps select the best course of action when future outcomes are uncertain.</li><li><strong>ZH:</strong> <strong>决策树</strong>是一种在未来结果不确定时辅助选择最优决策路径的图形工具。</li><li><strong>EN:</strong> <strong>Expected Monetary Value (EMV)</strong> is the product of each risk event&#x27;s probability and its monetary payoff, summed across all mutually exclusive outcomes (probabilities on each branch must sum to <span class="math-inline">1.0</span> / <span class="math-inline">100%</span>):</li></ul>
+<div class="math-block"><span class="mtext">EMV</span> = ∑<sub>i</sub> P<sub>i</sub> × <span class="mtext">Outcome</span><sub>i</sub></div>
+<ul><li><strong>ZH:</strong> <strong>预期货币价值（EMV）</strong>等于各互斥结果的概率乘以对应货币损益之和（同一方案各分支概率之和必须等于 <span class="math-inline">100%</span>）。<strong>EMV 越高越值得选择（风险中性准则）！</strong></li></ul>
+<figure class="image"><a href="../%E7%B4%A0%E6%9D%90/09%20%E8%AF%BE%E6%9C%AC%E5%8E%9F%E6%96%87%20Chapter%2011%20~%2013/%E5%8E%9F%E5%9B%BE/%E5%9B%BE%E7%89%87%20013.png" target="_blank" rel="noopener" title="点击查看高清原图"><img src="../%E7%B4%A0%E6%9D%90/09%20%E8%AF%BE%E6%9C%AC%E5%8E%9F%E6%96%87%20Chapter%2011%20~%2013/%E5%8E%9F%E5%9B%BE/%E5%9B%BE%E7%89%87%20013.png" alt="决策树与预期货币价值计算示例（Figure 11-7 — 注：原中文教材印刷图最底行误把 +$60,000 印成了 -$60,000，正下方算式 +$42,000 = $30,000 才是正确的！）" loading="lazy" decoding="async"></a><figcaption>决策树与预期货币价值计算示例（Figure 11-7 — 注：原中文教材印刷图最底行误把 +<span class="math-inline">60,000 印成了 -</span>60,000，正下方算式 +<span class="math-inline">42,000 =</span>30,000 才是正确的！）</figcaption></figure>
+<h3>2. Simulation &amp; Monte Carlo Analysis (模拟与蒙特卡洛分析 — 单选原题！)</h3>
+<ul><li><strong>EN:</strong> <strong>Simulation (模拟)</strong> uses a <strong>model of a system</strong> to analyze its expected behavior or performance.</li><li><strong>ZH:</strong> <strong>模拟法</strong>利用<strong>系统模型</strong>来分析系统的预期行为或绩效（课后第 9 题答案就是 <strong>Simulation</strong>！）。</li><li><strong>EN:</strong> <strong>Monte Carlo Analysis (蒙特卡洛分析)</strong> runs a deterministic model thousands of times (e.g., 5,000 iterations) with randomly sampled values from each variable&#x27;s probability distribution to generate a <strong>statistical distribution</strong> (S-curve) of completion dates or costs.</li><li><strong>ZH:</strong> <strong>蒙特卡洛分析</strong>按各变量的概率分布随机抽样并重复运行数千次，得到完工日期或成本的概率分布曲线（例如算出“10 月 1 日前完工的概率为 65%”）。</li></ul>
+<h3>3. Sensitivity Analysis (敏感性分析 / What-If Analysis)</h3>
+<ul><li><strong>EN:</strong> Shows the effect of changing one or more input variables on a target outcome (e.g., break-even point or loan payment in Excel using Goal Seek / Data Tables).</li><li><strong>ZH:</strong> 分析改变一个或多个输入变量对最终结果的影响（例如盈亏平衡点分析）。</li></ul>
+<hr>
+<h2 id="sec-3">11.3 Risk Response Strategies (Negative &amp; Positive) / 风险应对策略大全（简答高频！）</h2>
+<h3>Five Strategies for Negative Risks / Threats (消极风险五大应对策略)</h3>
+<ol><li><strong>Risk Avoidance (风险规避):</strong> Eliminate a specific threat completely, usually by eliminating its cause (e.g., <strong>deciding NOT to use a buggy upcoming software release</strong> to prevent schedule slip — Quick Quiz Q10!). / 彻底消除威胁或其根源（如放弃使用不稳定的新版本软件）。</li><li><strong>Risk Acceptance (风险接受):</strong> Accept the consequences if the risk occurs (passive acceptance = do nothing; active acceptance = set up contingency plans/reserves). / 接受风险后果（消极接受或预留应急储备）。</li><li><strong>Risk Transference (风险转移):</strong> Shift the financial consequence and management responsibility of a risk to a <strong>third party</strong> (e.g., buying <strong>insurance</strong>, warranties, or signing a <strong>fixed-price contract</strong> with a vendor). / 将风险后果与管理责任转移给<strong>第三方</strong>（买保险、签固定总价合同）。</li><li><strong>Risk Mitigation (风险缓解/减轻):</strong> Reduce the <strong>probability</strong> and/or <strong>impact</strong> of a risk event to an acceptable threshold (e.g., running prototypes, hiring experienced staff, more frequent testing). / 采取措施降低风险发生的<strong>概率</strong>或<strong>影响程度</strong>。</li><li><strong>Risk Escalation (风险上报 — PMBOK 6e):</strong> Notify a higher-level authority when the threat lies outside the project manager&#x27;s scope/authority. / 当风险超出项目经理职权范围时上报更高管理层。</li></ol>
+<h3>Five Strategies for Positive Risks / Opportunities (积极风险五大应对策略)</h3>
+<ol><li><strong>Risk Exploitation (风险开拓):</strong> Do everything possible to <strong>ensure the positive risk definitely happens</strong> (e.g., assigning the firm&#x27;s best engineers to finish a key product early and beat competitors). / 采取果断行动确保积极机会<strong>必定发生</strong>。</li><li><strong>Risk Sharing (风险分享):</strong> Allocate partial or full ownership of the opportunity to a <strong>third party</strong> best positioned to capture it (e.g., forming a joint venture or risk-sharing partnership). / 与更有能力把握机会的<strong>第三方共享</strong>机会与收益（如成立合资企业）。</li><li><strong>Risk Enhancement (风险提高/增强):</strong> Increase the <strong>probability</strong> and/or <strong>positive impact</strong> of the opportunity by maximizing its key drivers. / 通过强化关键驱动因素提高机会发生的<strong>概率</strong>或<strong>收益规模</strong>。</li><li><strong>Risk Acceptance (风险接受):</strong> Take advantage of the opportunity if it occurs, without actively pursuing it. / 顺其自然，机会发生时欣然接纳但不主动投入。</li><li><strong>Risk Escalation (风险上报 — PMBOK 6e):</strong> Escalate an organizational-level opportunity to higher management. / 将超出本项目范围的组织级机会上报高层。</li></ol>
+<hr>
+<h2 id="sec-4">11.4 Real Exam Calculations &amp; Practice Questions / 历年真题计算与精选例题</h2>
+<h3>Q11.1 [Calculation / 计算题 · Textbook Ch 11 EMV 4-Project Bidding Exercise]</h3>
+<ul><li><strong>EN:</strong> Your company must choose which of <strong>4 projects</strong> to bid on (negative values represent unrecovered upfront bid investments):<ul><li><strong>Project 1:</strong> 50% chance of <span class="math-inline">+$120,000</span>; 50% chance of <span class="math-inline">-$50,000</span></li><li><strong>Project 2:</strong> 30% chance of <span class="math-inline">+$100,000</span>; 40% chance of <span class="math-inline">+$50,000</span>; 30% chance of <span class="math-inline">-$60,000</span></li><li><strong>Project 3:</strong> 70% chance of <span class="math-inline">+$20,000</span>; 30% chance of <span class="math-inline">-$5,000</span></li><li><strong>Project 4:</strong> 30% chance of <span class="math-inline">+$40,000</span>; 30% chance of <span class="math-inline">+$30,000</span>; 20% chance of <span class="math-inline">+$20,000</span>; 20% chance of <span class="math-inline">-$50,000</span><span class="cn-line">Calculate the <strong>EMV</strong> of each project and justify which project(s) you would bid on based on EMV and risk tolerance.</span></li></ul></li><li><strong>ZH:</strong> 计算 4 个投标项目的预期货币价值（EMV），并结合 EMV 与风险承受力说明你的投标决策。</li><li><strong>Step-by-Step Solution / 详细解答：</strong><ul><li><strong>EN:</strong><ul><li><strong>Project 1:</strong> <span class="math-inline"><span class="mtext">EMV</span><sub>1</sub> = 0.50(120,000) + 0.50(-50,000) = 60,000 - 25,000 = <strong>+$35,000</strong></span></li><li><strong>Project 2:</strong> <span class="math-inline"><span class="mtext">EMV</span><sub>2</sub> = 0.30(100,000) + 0.40(50,000) + 0.30(-60,000) = 30,000 + 20,000 - 18,000 = <strong>+$32,000</strong></span></li><li><strong>Project 3:</strong> <span class="math-inline"><span class="mtext">EMV</span><sub>3</sub> = 0.70(20,000) + 0.30(-5,000) = 14,000 - 1,500 = <strong>+$12,500</strong></span></li><li><strong>Project 4:</strong> <span class="math-inline"><span class="mtext">EMV</span><sub>4</sub> = 0.30(40,000) + 0.30(30,000) + 0.20(20,000) + 0.20(-50,000) = 12,000 + 9,000 + 4,000 - 10,000 = <strong>+$15,000</strong></span></li><li><strong>Decision Analysis:</strong> All four projects have positive EMV. A <strong>risk-neutral</strong> (or <strong>risk-seeking</strong>) manager aiming to maximize expected return selects <strong>Project 1</strong> (highest EMV = <strong>$35,000</strong> and highest upside $120,000, despite 50% chance of losing $50,000). A strongly <strong>risk-averse</strong> manager who cannot afford a $50,000–$60,000 loss might prefer <strong>Project 3</strong> (max downside only $5,000 and 70% win rate) or <strong>Project 2</strong> (70% combined chance of positive profit with strong $32,000 EMV).</li></ul></li><li><strong>ZH:</strong> 四个项目的 EMV 依次为 <strong>$35,000、$32,000、$12,500、$15,000</strong>。按风险中性准则应选 EMV 最高的<strong>项目 1（$35,000）</strong>；若公司极度风险厌恶、无法承受 5–6 万亏损，则倾向选最大亏损仅 $5,000 的<strong>项目 3</strong>；若兼顾高胜率（70% 盈利）与高期望，则<strong>项目 2</strong>也是极佳选择。</li></ul></li></ul>
+<h3>Q11.2 [Single Choice / 单选 · Textbook Quick Quiz — Complete Highlights]</h3>
+<ol><li><strong>EN:</strong> Suppose there is a 30% chance of losing $10,000 and a 70% chance of earning $100,000. What is the EMV?<span class="cn-line">→ <strong>Answer:</strong> <strong>$67,000</strong> (<span class="math-inline">0.30 × (-10,000) + 0.70 × 100,000 = -3,000 + 70,000 = $67,000</span>).</span></li><li><strong>EN:</strong> Prioritizing risks by probability and impact is _______; anonymous multi-round expert consensus is _______; early symptoms of risk events are _______; and deciding NOT to use a risky new software version is _______.<span class="cn-line">→ <strong>Answer:</strong> <strong>Performing qualitative risk analysis (定性风险分析); Delphi technique (德尔菲技术); Triggers (触发器); Risk avoidance (风险规避)</strong>.</span></li><li><strong>EN:</strong> Using a system model to analyze expected behavior is _______; and having a backup plan to use the current software version if a new release isn&#x27;t ready is a _______ plan.<span class="cn-line">→ <strong>Answer:</strong> <strong>Simulation (模拟); Contingency (应急) plan</strong>.</span></li></ol>
+<h3>Q11.3 [Short Answer / 简答题 · High Frequency]</h3>
+<ul><li><strong>EN:</strong> Contrast the four classic response strategies for <strong>negative risks</strong> with the four classic response strategies for <strong>positive risks</strong>, giving one concrete IT example for each.</li><li><strong>ZH:</strong> 对比<strong>消极风险</strong>与<strong>积极风险</strong>的四大经典应对策略，并各举一个 IT 项目实例。</li><li><strong>Model Answer / 参考答案：</strong><ul><li><strong>EN:</strong><ul><li><strong>Negative Risks (Threats):</strong><ol><li><em>Avoidance:</em> Drop an unstable beta framework and switch to a mature technology.</li><li><em>Acceptance:</em> Keep a contingency reserve to handle minor cloud price fluctuations.</li><li><em>Transference:</em> Sign a firm-fixed-price (FFP) contract or buy cybersecurity insurance.</li><li><em>Mitigation:</em> Conduct early load testing and code reviews to lower crash probability.<span class="cn-line"><em>(+ Escalation in PMBOK 6e)</em></span></li></ol></li><li><strong>Positive Risks (Opportunities):</strong><ol><li><em>Exploitation:</em> Assign top architects to a high-value AI feature so it ships ahead of competitors.</li><li><em>Sharing:</em> Form a joint venture with a specialized cloud partner to capture a larger contract.</li><li><em>Enhancement:</em> Increase automated testing resources to maximize the chance of early launch bonuses.</li><li><em>Acceptance:</em> Accept an unexpected drop in GPU cloud rental prices without extra action.<span class="cn-line"><em>(+ Escalation in PMBOK 6e)</em></span></li></ol></li></ul></li><li><strong>ZH:</strong> 消极风险四策略为<strong>规避（放弃不稳定技术）、接受（留应急储备）、转移（买保险/签固定总价合同）、缓解（提前压测降风险）</strong>；积极风险四策略为<strong>开拓（调配王牌确保提前上线）、分享（建合资企业共赢）、提高（增投关键资源放大收益）、接受（顺势笑纳利好）</strong>（PMBOK 6e 两者均补充了第 5 项“上报 Escalation”）。</li></ul></li></ul>
+      <div class="pager">
+        <a href="09%20Chapter%2010%20Project%20Communications%20Management.html">← 上一章：Ch 10 · 项目沟通管理</a>
+        <a href="11%20Chapter%2012%20%26%2013%20Procurement%20%26%20Stakeholder%20Management.html">下一章：Ch 12–13 · 采购管理与干系人管理 →</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
