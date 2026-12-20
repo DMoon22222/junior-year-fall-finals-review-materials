@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026 新增 · V4 Ch 16–18 虚拟化、云计算与移动系统 — 软件体系结构期末速通复习指南</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">📚 软件体系结构 · 速通索引</a>
+<div class="part-label">Part I · 软件体系结构导论</div><ul>
+<li><a href="01%20Chapter%2001%20What%20Is%20Software%20Architecture.html">Ch 01 · 什么是软件体系结构？</a>
+</li>
+<li><a href="02%20Chapter%2002%20Why%20Is%20Software%20Architecture%20Important.html">Ch 02 · 为什么软件体系结构重要？</a>
+</li>
+</ul>
+<div class="part-label">Part II · 质量属性（考试最核心）</div><ul>
+<li><a href="03%20Chapter%2004%20Understanding%20Quality%20Attributes.html">Ch 04 · 理解质量属性</a>
+</li>
+<li><a href="04%20Chapter%2005%20Availability.html">Ch 05 · 可用性 Availability</a>
+</li>
+<li><a href="05%20Chapter%2006%20Interoperability.html">Ch 06 · 互操作性 Interoperability</a>
+</li>
+<li><a href="06%20Chapter%2007%20Modifiability%20%26%20Pub-Sub.html">Ch 07 · 可修改性与发布订阅</a>
+</li>
+<li><a href="07%20Chapter%2008%20Performance%20%26%20Scheduling.html">Ch 08 · 性能与任务调度</a>
+</li>
+<li><a href="08%20Chapter%2009%20Security.html">Ch 09 · 安全性 Security</a>
+</li>
+<li><a href="09%20Chapter%2010%20Testability.html">Ch 10 · 可测试性 Testability</a>
+</li>
+<li><a href="10%20Chapter%2011%20Usability.html">Ch 11 · 易用性 Usability</a>
+</li>
+<li><a href="11%20Chapter%2012%20Other%20Quality%20Attributes.html">Ch 12 · 其他质量属性 &amp; ISO 25010</a>
+</li>
+</ul>
+<div class="part-label">Part III · 架构模式、策略与建模分析</div><ul>
+<li><a href="12%20Chapter%2013%20Patterns%20and%20Tactics.html">Ch 13 · 架构模式与策略</a>
+</li>
+<li><a href="13%20Chapter%2014%20Modeling%20and%20Analysis.html">Ch 14 · 质量属性建模与分析</a>
+</li>
+</ul>
+<div class="part-label">Part IV · 生命周期中的软件架构</div><ul>
+<li><a href="14%20Chapter%2015%20Architectures%20in%20Agile%20Projects.html">Ch 15 · 敏捷项目中的架构</a>
+</li>
+<li><a href="15%20Chapter%2016%20Architecture%20and%20Requirements.html">Ch 16 · 架构与需求（ASR / QAW / Utility Tree）</a>
+</li>
+<li><a href="16%20Chapter%2017%20Designing%20an%20Architecture%20%28ADD%29.html">Ch 17 · 设计架构（ADD）</a>
+</li>
+<li><a href="17%20Chapter%2019%20Implementation%20and%20Testing.html">Ch 19 · 架构、实现与测试</a>
+</li>
+<li><a href="18%20Chapter%2021%20Architecture%20Evaluation%20%28ATAM%29.html">Ch 21 · 架构评估（ATAM）</a>
+</li>
+</ul>
+<div class="part-label">Part V · 综合大题实战与考前急救</div><ul>
+<li><a href="19%20%E7%BB%BC%E5%90%88%E5%A4%A7%E9%A2%98%E5%AE%9E%E6%88%98%202025%20mHealth%20%26%20%E6%94%BF%E5%8A%A1%E5%A4%A7%E6%95%B0%E6%8D%AE%E5%B9%B3%E5%8F%B0.html">综合大题实战（2025 mHealth &amp; 政务大数据）</a>
+</li>
+<li><a href="20%20%E8%80%83%E5%89%8D%E6%80%A5%E6%95%91%E9%80%9F%E8%AE%B0%E8%A1%A8%E4%B8%8E%E4%B8%87%E8%83%BD%E5%8F%A5%E5%BC%8F.html">考前急救速记表与万能英文句式</a>
+</li>
+</ul>
+<div class="part-label">Part VI · 2026 考纲新增与强化补丁（必读！）</div><ul>
+<li><a href="21%202026%20%E6%96%B0%E5%A2%9E%E4%B8%93%E9%A2%98%EF%BC%9AV4%20Ch%2016%E2%80%9318%20%E8%99%9A%E6%8B%9F%E5%8C%96%E3%80%81%E4%BA%91%E8%AE%A1%E7%AE%97%E4%B8%8E%E7%A7%BB%E5%8A%A8%E7%B3%BB%E7%BB%9F.html" class="active">2026 新增 · V4 Ch 16–18 虚拟化、云计算与移动系统</a>
+<ul class="sub-toc">
+<li><a href="#sec-1">1. V4 Ch 16 Virtualization（虚拟化、VM、容器、Pod 与 Serverless）</a></li>
+<li><a href="#sec-2">2. V4 Ch 17 & V3 Ch 26 Cloud & Distributed Computing（云计算与多实例架构）</a></li>
+<li><a href="#sec-3">3. V4 Ch 18 Mobile Systems & 实验联动（移动系统与计算切分）</a></li>
+<li><a href="#sec-4">4. 2026 综合题预测实战：云/虚拟化 + P409 ATAM 完整闭环</a></li>
+</ul>
+
+</li>
+<li><a href="22%202026%20%E8%80%83%E7%BA%B2%E6%9F%A5%E6%BC%8F%E8%A1%A5%E7%BC%BA%EF%BC%9ACh%203.5%E3%80%81Broker%2B%2B%E3%80%81%E5%8A%A8%E6%80%81%E6%97%B6%E5%BA%8F%E5%9B%BE%E4%B8%8E%E6%95%8F%E6%8D%B7%20ADD.html">2026 补强 · Ch 3.5、Broker++、时序图与敏捷 ADD</a>
+</li>
+</ul>
+  </aside>
+  <div class="content-wrap">
+    
+<nav class="topbar">
+  <a href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">📖 本指南索引目录</a>
+  <a href="../00%20%E8%AF%BE%E7%A8%8B%E6%A6%82%E8%A7%88.html">课程概览</a>
+  <a href="../%E8%BD%AF%E4%BB%B6%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84%E6%9C%9F%E6%9C%AB%E9%80%9F%E9%80%9A%E5%A4%8D%E4%B9%A0%E6%8C%87%E5%8D%97.html">整本单页版</a>
+  <a href="../../%E8%AF%BE%E7%A8%8B%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html">总资料索引</a>
+  <button class="print-btn" onclick="window.print()">打印 / 导出本页 PDF</button>
+</nav>
+
+    <main>
+      <div style="font-size:0.84rem;color:#64748b;margin-bottom:6px;">Part VI · 2026 考纲新增与强化补丁 &nbsp;·&nbsp; 重要度 ★★★★★</div>
+      <h1 class="chapter-title">2026 新增专题：V4 Ch 16–18 虚拟化、云计算与移动系统（Virtualization, Cloud &amp; Mobile）</h1>
+
+<div class="callout">
+  <p><strong>🔥 2026 考纲重大新增警告（依据 2026/09/24 课程公告 &amp; 12/03 复习课原话）</strong></p>
+  <ul>
+    <li><strong>教材口径升级</strong>：<code>V3 为主（Ch 4–13, 21），V4 为辅（Part III Ch 16–18）</code>；公告明确指出 <strong>V4 Part III（16–18 章）是新内容，也是重难点和考点</strong>。</li>
+    <li><strong>复习课原话</strong>：<em>“虚拟化和云技术可能考综合题（第四版）；第三版如果考虚拟机会比较基础”</em>，且强调综合题核心质量属性为 <strong>Performance（性能）、Security（安全）、Availability（可用性）</strong> 的<strong>量化场景 + ATAM（P409 表）评估</strong>。</li>
+    <li><strong>小白通俗理解</strong>：以前一台物理机只跑一个程序太浪费；于是有了<strong>虚拟机（VM）</strong>在一台物理机上切出多台“假电脑”，后来又有了更轻量的<strong>容器（Container）</strong>共享宿主机内核、用 <strong>Pod</strong> 编排协同容器、用 <strong>Serverless</strong> 按函数调用自动扩缩容；把这些放在成千上万台机器的数据中心里就是<strong>云计算（Cloud）</strong>；再连上电量/网络都受限的手机端做<strong>计算切分（Mobile Offloading）</strong>——这正是本学期课程实验的完整技术底座！</li>
+  </ul>
+</div>
+
+<h2 id="sec-1">1. V4 Ch 16 Virtualization（虚拟化：VM、容器、Pod 与 Serverless）★★★★★</h2>
+
+<h3>16.1 Shared Resources &amp; Virtual Machines（共享资源、Hypervisor 与虚拟机）</h3>
+<ul>
+  <li><strong>Core Motivation（核心动机）:</strong> Virtualization decouples software from physical hardware so multiple isolated workloads can share the same physical server, dramatically improving <strong>hardware utilization</strong>, <strong>elasticity</strong>, and <strong>fault/security isolation</strong>.
+    <span class="cn-line">虚拟化将软件与物理硬件解耦，使多个相互隔离的工作负载共享同一物理服务器，大幅提升硬件利用率、弹性伸缩能力与故障/安全隔离性。</span></li>
+  <li><strong>Hypervisor（虚拟机监控器 / VMM）:</strong> Software layer that virtualizes CPU, memory (via two-level page tables: Guest virtual address → Guest physical → Host physical), storage, and network for guest VMs.
+    <ul>
+      <li><strong>Type 1 (Bare-Metal Hypervisor，裸金属型):</strong> Runs directly on physical hardware (e.g., VMware ESXi, KVM, Xen) → lower overhead, higher performance &amp; security, standard in cloud data centers.</li>
+      <li><strong>Type 2 (Hosted Hypervisor，宿主型):</strong> Runs on top of a host OS (e.g., VirtualBox, VMware Workstation) → easier for desktop dev/test, higher overhead.</li>
+    </ul>
+  </li>
+  <li><strong>VM Images（虚拟机镜像）:</strong> Immutable template files containing a complete Guest OS, libraries, runtime, and application binaries, enabling rapid cloning, consistent deployment, and rollback across servers.
+    <span class="cn-line">虚拟机镜像包含完整客户机操作系统、依赖库与应用二进制文件的不可变模板，支持快速克隆、一致部署与版本回滚。</span></li>
+</ul>
+
+<h3>16.2 Containers vs. Virtual Machines（容器 vs. 虚拟机 — 必考对比！）</h3>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>Dimension（对比维度）</th><th>Virtual Machines（虚拟机 VM）</th><th>Containers（容器，如 Docker）</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Architecture（隔离层）</strong></td><td>Hardware-level virtualization via <strong>Hypervisor</strong>; each VM runs a full independent <strong>Guest OS</strong>.</td><td>OS-level virtualization using kernel <strong>Namespaces</strong> (isolation) &amp; <strong>cgroups</strong> (resource limits); all containers share the <strong>Host OS Kernel</strong>.</td></tr>
+    <tr><td><strong>Image Size &amp; Overhead（体积开销）</strong></td><td>Heavy (GBs — includes full Guest OS kernel &amp; drivers).</td><td>Lightweight (MBs — app + minimal user-space libraries only).</td></tr>
+    <tr><td><strong>Startup Time（启动速度）</strong></td><td>Slow (tens of seconds to minutes).</td><td>Very fast (milliseconds to a few seconds) → ideal for <strong>rapid auto-scaling</strong> &amp; microservices.</td></tr>
+    <tr><td><strong>Isolation &amp; Security（隔离与安全）</strong></td><td><strong>Stronger isolation</strong> (separate OS kernels; harder to break across tenants, though VM escape is a theoretical risk).</td><td><strong>Weaker isolation</strong> than VMs because a host OS kernel vulnerability can affect all co-located containers.</td></tr>
+    <tr><td><strong>OS Heterogeneity（异构 OS 支持）</strong></td><td>Can run Windows and Linux VMs side-by-side on the same physical host.</td><td>Must match the Host OS kernel type (e.g., Linux containers require a Linux kernel).</td></tr>
+    <tr><td><strong>Typical Cloud Practice（工程组合）</strong></td><td colspan="2"><strong>Containers inside VMs（VM 内跑容器）:</strong> Best of both worlds — VMs provide strong multi-tenant security boundaries while containers provide fast deployment and high density inside each tenant's VM.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>16.3 Container Portability, Pods &amp; Serverless Architecture（可移植性、Pod 与无服务器）</h3>
+<ul>
+  <li><strong>Container Portability（容器可移植性及其边界）:</strong> Containers package code + dependencies so apps behave consistently across dev/test/prod ("build once, run anywhere"). <em>Limitations（局限性）:</em> Still constrained by CPU architecture (x86 vs. ARM), Host OS kernel version/features, external configuration/secrets, and persistent storage bindings.</li>
+  <li><strong>Pods（Kubernetes 最小部署单元）:</strong> A Pod encapsulates one or more tightly coupled containers that are <strong>co-located and co-scheduled</strong> on the same host, sharing the same <strong>network namespace (IP address &amp; ports)</strong> and <strong>storage volumes</strong> (e.g., main app container + Sidecar container for logging, metrics, or TLS proxy).
+    <span class="cn-line">Pod 是容器编排（如 K8s）的最小调度单元，把紧密协作的一个或多个容器绑定在同一主机，共享网络命名空间（同一 IP/端口）与存储卷（典型如业务主容器 + 日志/监控/代理 Sidecar 边车容器）。</span></li>
+  <li><strong>Serverless Architecture / FaaS（无服务器架构，如 AWS Lambda）:</strong>
+    <ul>
+      <li><strong>Characteristics（特点）:</strong> Developers deploy small <strong>stateless functions</strong> triggered by events (HTTP, message queue, timer); the cloud provider manages all server provisioning, auto-scaling (including <strong>scale-to-zero</strong>), and patching; billing is strictly <strong>pay-per-execution</strong> (compute time &amp; invocations).</li>
+      <li><strong>Trade-offs（架构权衡 — 高频考点！）:</strong>
+        <ul>
+          <li><em>Pros（优势）:</em> Zero idle cost, automatic fine-grained elasticity for bursty traffic, high developer productivity.</li>
+          <li><em>Cons（劣势）:</em> <strong>Cold Start Latency（冷启动延迟）</strong> hurts tail latency for real-time/latency-sensitive workloads; <strong>statelessness &amp; execution time limits</strong>; <strong>Vendor Lock-in（厂商锁定）</strong>; harder distributed debugging &amp; testing.</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<hr>
+
+<h2 id="sec-2">2. V4 Ch 17 &amp; V3 Ch 26 The Cloud and Distributed Computing（云计算与多实例架构）★★★★★</h2>
+
+<h3>17.1 Cloud Basics: NIST 7 Characteristics, Service &amp; Deployment Models（云基础必背概念）</h3>
+<ul>
+  <li><strong>7 NIST Cloud Characteristics（NIST 云七大特征）:</strong> (1) <strong>On-demand self-service</strong>（按需自助）, (2) <strong>Ubiquitous network access</strong>（泛在网络接入）, (3) <strong>Resource pooling</strong>（资源池化）, (4) <strong>Location independence</strong>（位置无关）, (5) <strong>Rapid elasticity</strong>（快速弹性）, (6) <strong>Measured service</strong>（按量计费）, (7) <strong>Multi-tenancy</strong>（多租户共享）。</li>
+  <li><strong>Three Service Models（三大服务模型 — 责任边界区分！）:</strong>
+    <ul>
+      <li><strong>IaaS (Infrastructure as a Service):</strong> Provider manages hardware/network/hypervisor; consumer manages OS, middleware, runtime, apps (e.g., AWS EC2, Aliyun ECS). Key services: <em>auto-scaling</em> &amp; <em>automatic IP reallocation on VM failure</em>.</li>
+      <li><strong>PaaS (Platform as a Service):</strong> Provider also manages OS and execution stack (e.g., LAMP, App Engine); consumer only deploys application code and data.</li>
+      <li><strong>SaaS (Software as a Service):</strong> End users consume complete cloud-hosted applications (e.g., Gmail, Salesforce, Feishu).</li>
+    </ul>
+  </li>
+  <li><strong>Four Deployment Models（四大部署模型）:</strong> <strong>Public Cloud</strong>（公有云）, <strong>Private Cloud</strong>（私有云）, <strong>Community Cloud</strong>（社区云）, <strong>Hybrid Cloud</strong>（混合云 — 敏感核心数据放私有云 + 弹性峰值放公有云）。</li>
+  <li><strong>Economic Justification（经济动因，V3 Ch 26）:</strong> ① <strong>Economies of Scale</strong>（大型数据中心 &gt;10 万台服务器在电费 15%–20%、运维人效 1000 vs 150 台、硬件折扣 30%、安全容灾摊销上具压倒优势）；② <strong>Higher Utilization</strong>（虚拟化混部错峰：CPU 密集 + I/O 密集、跨时区、办公 vs 消费负载）；③ <strong>Multi-tenancy</strong>（单版本统一升级与运维）。</li>
+</ul>
+
+<h3>17.2 Failure in the Cloud &amp; Multi-Instance Architecture（云中故障与多实例提升性能/可用性 — 综合题核心！）</h3>
+<div class="callout">
+  <p><strong>核心铁律（V4 Ch 17.2 &amp; V3 Ch 26 必背）：</strong>In a cloud with thousands of commodity servers, <strong>hardware and instance failures are normal, everyday occurrences—not rare exceptions!</strong> Therefore, cloud applications must <strong>Design for Failure（面向故障设计）</strong> rather than assuming reliable hardware.</p>
+</div>
+<ul>
+  <li><strong>Using Multiple Instances for Performance &amp; Availability（多实例架构核心战术）:</strong>
+    <ol>
+      <li><strong>Horizontal Scaling (Scale-out 水平扩展) vs. Vertical Scaling (Scale-up 垂直扩展):</strong> Cloud prefers scaling out by adding identical stateless instances behind a <strong>Load Balancer（负载均衡器）</strong> rather than buying one giant server (eliminates single point of failure &amp; hardware ceiling).</li>
+      <li><strong>Stateless Services &amp; Externalized State（服务无状态化与状态外置）:</strong> Keep application instances stateless; store sessions/state in distributed caches (Redis) or replicated databases so any instance can crash or be replaced without losing user state.</li>
+      <li><strong>Auto-Scaling &amp; Its Performance Pitfall（自动弹性伸缩的延迟陷阱）:</strong> Reactive auto-scaling takes time to spin up new VMs/containers; under sudden spikes, <strong>provisioning lag causes SLA violations</strong> → Mitigate via <em>warm pools / pre-scaling / predictive scaling / containerization (faster boot than VMs) / queue buffering</em>.</li>
+      <li><strong>Fault Detection &amp; Isolation Across Failure Domains（跨故障域容灾）:</strong> Deploy replicas across multiple <strong>Availability Zones (AZs)</strong> or <strong>Regions</strong>; use <strong>Health Checks / Heartbeat</strong> to remove unhealthy instances from the Load Balancer pool; apply <strong>Timeout, Retry with Exponential Backoff, Circuit Breaker（熔断器）, and Graceful Degradation</strong>.</li>
+      <li><strong>Cloud Storage Redundancy (HDFS / NoSQL &amp; CAP):</strong> Distributed file systems (like <strong>HDFS</strong>) replicate every block <strong>3x across racks</strong> (NameNode + backup NameNode + pipelined DataNode writes); cloud NoSQL databases (Key-Value like HBase, Document like MongoDB) trade strict ACID/Joins for <strong>Eventual Consistency (AP in CAP)</strong> and horizontal scalability.</li>
+    </ol>
+  </li>
+</ul>
+
+<h3>17.3 Three Quality Attributes Transformed by the Cloud（云环境下三大核心 QA 特殊挑战 — 必背！）</h3>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>Quality Attribute（质量属性）</th><th>Cloud-Specific Challenges（云环境特有挑战）</th><th>Key Architectural Tactics（核心应对战术）</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Availability（可用性）</strong></td><td>Commodity server/VM crashes, AZ outages, network partitions, noisy neighbors.</td><td>Multi-instance Active/Active across AZs, Stateless instances + Externalized state, Health Check/Heartbeat + Auto-replacement, Automatic IP reallocation, Circuit Breaker, Retry &amp; Degradation, 3x Data Replication.</td></tr>
+    <tr><td><strong>Performance（性能）</strong></td><td>Sudden traffic bursts, VM/Serverless cold-start &amp; auto-scaling lag, multi-hop WAN latency, shared I/O contention.</td><td>Horizontal Auto-scaling (proactive/predictive), Load Balancing, Containers over VMs for fast boot, Distributed Caching (CDN / Redis), Asynchronous Queuing (Bound Queue Size), Data Locality.</td></tr>
+    <tr><td><strong>Security（安全性 — 多租户四大风险！）</strong></td><td><strong>1. Inadvertent Information Sharing</strong>（磁盘/内存复用残留泄露）；<br><strong>2. VM Escape</strong>（突破 Hypervisor 逃逸）；<br><strong>3. Side-Channel Attacks</strong>（共享 CPU 缓存侧信道探测）；<br><strong>4. DoS / Resource Exhaustion</strong>（恶意租户耗尽共享资源）。</td><td>Encrypt data at rest &amp; in transit (TLS + KMS), Strict Tenant Isolation (Dedicated VPC / VM boundary / IAM RBAC), Zero-Trust AuthN/AuthZ, Rate Limiting &amp; WAF against DoS, Audit Trails &amp; Key Rotation.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<hr>
+
+<h2 id="sec-3">3. V4 Ch 18 Mobile Systems &amp; 课程实验联动（移动系统与计算切分）★★★★</h2>
+
+<h3>18.1 Five Core Architectural Concerns of Mobile Systems（移动系统五大特有约束）</h3>
+<ol>
+  <li><strong>Energy（能耗 / 电池寿命）:</strong> Battery is strictly finite; CPU-intensive inference, screen, GPS, and cellular radio transmission (4G/5G tail energy) rapidly drain battery → Trade off local computation energy vs. wireless transmission energy.</li>
+  <li><strong>Network Connectivity（网络连接不稳定性）:</strong> Intermittent connectivity, high jitter, bandwidth fluctuations, and handoffs (WiFi ↔ 4G ↔ 5G) → Require <strong>local caching, offline/degraded mode, adaptive bitrate/payload compression, and dynamic offloading</strong>.</li>
+  <li><strong>Sensors and Actuators（传感器与执行器约束）:</strong> Camera, microphone, GPS, accelerometer are physically bound to the mobile device → Capture/UI modules are <strong>pinned to local execution</strong> (cannot be offloaded to the cloud!).</li>
+  <li><strong>Limited Resources（受限算力/内存/散热）:</strong> Mobile SoCs suffer from memory limits and thermal throttling under sustained load → Offload heavy computation (AI inference, ASR, vision) to Edge/Cloud when network conditions permit.</li>
+  <li><strong>App Life Cycle（应用生命周期约束）:</strong> Mobile OS aggressively suspends or kills background processes to save battery/RAM → Architectures must persist transient state safely on pause/stop and restore cleanly on resume.</li>
+</ol>
+
+<h3>18.2 联动本学期课程实验：移动端计算切分与运行时自适应（简答/综合题绝佳素材！）</h3>
+<ul>
+  <li><strong>Standard Two-Layer DAG Partitioning Model（标准两层 DAG 切分成本模型）:</strong> Model an app as <em>G = (V, E)</em> where each module <em>i</em> has local cost <em>L<sub>i</sub></em>, remote cost <em>R<sub>i</sub></em>, and each cross-end edge <em>(i, j)</em> incurs transmission cost <em>C<sub>ij</sub></em>:
+    <ul>
+      <li><code>All-Local</code> = &Sigma;<em>L<sub>i</sub></em>；<code>All-Remote</code> = &Sigma;<em>R<sub>i</sub></em> + <em>C</em><sub>upload</sub>（传感器采集节点强制本地）；<code>Optimal Cut</code> = min [&Sigma;(local <em>L<sub>i</sub></em> or remote <em>R<sub>i</sub></em>) + &Sigma;<em>C</em><sub>cross</sub>]（通过图割/最小割把中间计算密集段卸载至云端、首尾轻量与传感器节点留本地）。</li>
+    </ul>
+  </li>
+  <li><strong>Runtime Adaptive Offloading Trade-off（“性能—能耗—带宽”三维权衡）:</strong>
+    <ul>
+      <li><strong>高带宽 + 高电量 / 高负载</strong> → 卸载重计算模块至云端（降低端到端延迟与本地 CPU 过热）；</li>
+      <li><strong>弱网 / 高 RTT / 断网</strong> → 动态切回本地执行或降级轻量模型（保障可用性与延迟底线）；</li>
+      <li><strong>低电量</strong> → 优先卸载高功耗计算（在合理带宽下省电，必要时牺牲少量延迟换续航）。</li>
+    </ul>
+  </li>
+</ul>
+
+<hr>
+
+<h2 id="sec-4">4. 2026 综合题预测实战：云/虚拟化 + P409 ATAM 完整闭环（20 分示范）★★★★★</h2>
+
+<div class="callout">
+  <p><strong>🎯 命题预测依据</strong>：结合林连南老师 12/03 复习课原话——① <em>“把 SA 分析、设计、架构评估 Review 综合起来”</em>；② <em>“Performance、Security、Availability 重点，量化表述出来”</em>；③ <em>“P409 这张表是整个综合题的思路”</em>；④ <em>“虚拟化和云技术可能考综合题（第四版）”</em>。</p>
+</div>
+
+<h3>Scenario Context（模拟考题背景）</h3>
+<p>A university deploys a cloud-native <strong>AI Mock Interview Platform</strong> supporting <strong>50,000 concurrent students</strong> during peak exam season. Students stream video/audio from mobile apps through an API Gateway to containerized AI inference microservices (Expression Analysis, ASR, Scoring) running in Kubernetes Pods across a public cloud, with user profiles and recordings stored in a multi-tenant cloud database.</p>
+<p><span class="cn-line">某高校部署云原生 <strong>AI 模拟面试平台</strong>，高峰期需支撑 <strong>5 万名并发学生</strong>。移动端上传音视频，经 API 网关转发至公有云 Kubernetes Pod 中的容器化 AI 推理微服务（表情分析、语音转写、评分），用户档案与录像存入多租户云数据库。</span></p>
+
+<h3>Part (1) Quantified Concrete Scenarios for Performance, Availability &amp; Security（三大核心 QA 量化具体场景）</h3>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>QA</th><th>Source</th><th>Stimulus</th><th>Environment</th><th>Artifact</th><th>Response</th><th>Response Measure（必须量化！）</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Performance</strong></td><td>50,000 concurrent mobile students</td><td>Submit real-time video/audio chunks for AI feedback</td><td>Peak exam season (10x normal traffic spike)</td><td>API Gateway &amp; K8s AI Inference Pods</td><td>Auto-scale Pods, balance traffic, and return AI feedback</td><td>95% of requests complete with end-to-end latency <strong>&le; 300 ms</strong> and throughput <strong>&ge; 10,000 req/s</strong>.</td></tr>
+    <tr><td><strong>Availability</strong></td><td>Cloud infrastructure</td><td>One Availability Zone (AZ) or 20% of AI worker nodes crash</td><td>Normal peak operation</td><td>Multi-AZ K8s Cluster &amp; Load Balancer</td><td>Health check detects failure, reroutes traffic to healthy AZ Pods, and spawns replacement Pods</td><td>Failover completes within <strong>5 seconds</strong>; annual service availability <strong>&ge; 99.95%</strong> with zero lost active sessions.</td></tr>
+    <tr><td><strong>Security</strong></td><td>Malicious tenant / external attacker</td><td>Attempts cross-tenant access or intercepts student interview videos</td><td>Multi-tenant public cloud normal operation</td><td>API Gateway, Container Runtime &amp; Cloud DB</td><td>Authenticate/authorize requests, isolate tenant namespaces, encrypt data, and log access</td><td><strong>100%</strong> of unauthorized cross-tenant accesses blocked and logged; <strong>100%</strong> of PII/video encrypted (TLS 1.3 + AES-256).</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Part (2) P409-Style ATAM Analysis Table（套用教材 P409 Figure 21.1 满分评估表！）</h3>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>Architectural Decision（云/虚拟化设计决策）</th><th>Sensitivity（敏感点）</th><th>Tradeoff（权衡点）</th><th>Risk（风险）</th><th>Non-Risk（非风险）</th><th>Reasoning（分析推理）</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Stateless Containers in K8s Pods + Horizontal Pod Autoscaler (HPA)</strong></td><td>S1 (Perf &amp; Avail)</td><td>T1 (Perf vs. Cost)</td><td>R1</td><td></td><td>Fast container boot (~2s) improves elasticity, but reactive HPA still faces cold-start spikes under 10x bursts (<strong>R1</strong>) unless warm standby Pods are pre-provisioned (higher cloud cost → <strong>T1</strong>).</td></tr>
+    <tr><td><strong>Multi-AZ Active-Active Deployment + Health Check / Failover Routing</strong></td><td>S2 (Avail)</td><td>T2 (Avail vs. Latency/Cost)</td><td></td><td>N1</td><td>Cross-AZ redundancy tolerates single-AZ outage and meets 99.95% SLA (<strong>N1</strong>), while synchronous cross-AZ DB replication adds write latency and cloud billing (<strong>T2</strong>).</td></tr>
+    <tr><td><strong>Containers Co-located on Shared Multi-Tenant Host Kernel (No Dedicated VM Boundary)</strong></td><td>S3 (Security &amp; Perf)</td><td>T3 (Density vs. Security)</td><td>R2</td><td></td><td>Sharing Host OS kernel maximizes density and lowers cost, but weakens tenant isolation against kernel vulnerabilities / noisy-neighbor DoS (<strong>R2</strong>) → mitigate via <em>Containers inside dedicated tenant VMs</em> or strict cgroups + network policies.</td></tr>
+    <tr><td><strong>Serverless FaaS for Asynchronous Post-Interview Report Generation</strong></td><td>S4 (Cost &amp; Perf)</td><td>T4 (Cost vs. Cold-Start)</td><td></td><td>N2</td><td>Batch report generation tolerates 1–2s cold starts while saving 70%+ idle compute cost via scale-to-zero (<strong>N2</strong>); must <em>not</em> be used for the 300ms real-time path.</td></tr>
+    <tr><td><strong>End-to-End TLS 1.3 + Externalized Encrypted State (Redis + KMS)</strong></td><td>S5 (Security)</td><td>T5 (Security vs. Latency)</td><td></td><td>N3</td><td>Protects confidentiality &amp; allows stateless Pod replacement (<strong>N3</strong>); TLS handshake overhead is amortized via keep-alive/session resumption (<strong>T5</strong>).</td></tr>
+  </tbody>
+</table>
+</div>
+
+      <div class="pager">
+        <a href="20%20%E8%80%83%E5%89%8D%E6%80%A5%E6%95%91%E9%80%9F%E8%AE%B0%E8%A1%A8%E4%B8%8E%E4%B8%87%E8%83%BD%E5%8F%A5%E5%BC%8F.html">← 上一章：考前急救速记表与万能英文句式</a>
+        <a href="22%202026%20%E8%80%83%E7%BA%B2%E6%9F%A5%E6%BC%8F%E8%A1%A5%E7%BC%BA%EF%BC%9ACh%203.5%E3%80%81Broker%2B%2B%E3%80%81%E5%8A%A8%E6%80%81%E6%97%B6%E5%BA%8F%E5%9B%BE%E4%B8%8E%E6%95%8F%E6%8D%B7%20ADD.html">下一章：2026 补强 · Ch 3.5、Broker++、时序图与敏捷 ADD →</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

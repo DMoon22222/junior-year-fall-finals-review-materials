@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026 补强 · Ch 3.5、Broker++、时序图与敏捷 ADD — 软件体系结构期末速通复习指南</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">📚 软件体系结构 · 速通索引</a>
+<div class="part-label">Part I · 软件体系结构导论</div><ul>
+<li><a href="01%20Chapter%2001%20What%20Is%20Software%20Architecture.html">Ch 01 · 什么是软件体系结构？</a>
+</li>
+<li><a href="02%20Chapter%2002%20Why%20Is%20Software%20Architecture%20Important.html">Ch 02 · 为什么软件体系结构重要？</a>
+</li>
+</ul>
+<div class="part-label">Part II · 质量属性（考试最核心）</div><ul>
+<li><a href="03%20Chapter%2004%20Understanding%20Quality%20Attributes.html">Ch 04 · 理解质量属性</a>
+</li>
+<li><a href="04%20Chapter%2005%20Availability.html">Ch 05 · 可用性 Availability</a>
+</li>
+<li><a href="05%20Chapter%2006%20Interoperability.html">Ch 06 · 互操作性 Interoperability</a>
+</li>
+<li><a href="06%20Chapter%2007%20Modifiability%20%26%20Pub-Sub.html">Ch 07 · 可修改性与发布订阅</a>
+</li>
+<li><a href="07%20Chapter%2008%20Performance%20%26%20Scheduling.html">Ch 08 · 性能与任务调度</a>
+</li>
+<li><a href="08%20Chapter%2009%20Security.html">Ch 09 · 安全性 Security</a>
+</li>
+<li><a href="09%20Chapter%2010%20Testability.html">Ch 10 · 可测试性 Testability</a>
+</li>
+<li><a href="10%20Chapter%2011%20Usability.html">Ch 11 · 易用性 Usability</a>
+</li>
+<li><a href="11%20Chapter%2012%20Other%20Quality%20Attributes.html">Ch 12 · 其他质量属性 &amp; ISO 25010</a>
+</li>
+</ul>
+<div class="part-label">Part III · 架构模式、策略与建模分析</div><ul>
+<li><a href="12%20Chapter%2013%20Patterns%20and%20Tactics.html">Ch 13 · 架构模式与策略</a>
+</li>
+<li><a href="13%20Chapter%2014%20Modeling%20and%20Analysis.html">Ch 14 · 质量属性建模与分析</a>
+</li>
+</ul>
+<div class="part-label">Part IV · 生命周期中的软件架构</div><ul>
+<li><a href="14%20Chapter%2015%20Architectures%20in%20Agile%20Projects.html">Ch 15 · 敏捷项目中的架构</a>
+</li>
+<li><a href="15%20Chapter%2016%20Architecture%20and%20Requirements.html">Ch 16 · 架构与需求（ASR / QAW / Utility Tree）</a>
+</li>
+<li><a href="16%20Chapter%2017%20Designing%20an%20Architecture%20%28ADD%29.html">Ch 17 · 设计架构（ADD）</a>
+</li>
+<li><a href="17%20Chapter%2019%20Implementation%20and%20Testing.html">Ch 19 · 架构、实现与测试</a>
+</li>
+<li><a href="18%20Chapter%2021%20Architecture%20Evaluation%20%28ATAM%29.html">Ch 21 · 架构评估（ATAM）</a>
+</li>
+</ul>
+<div class="part-label">Part V · 综合大题实战与考前急救</div><ul>
+<li><a href="19%20%E7%BB%BC%E5%90%88%E5%A4%A7%E9%A2%98%E5%AE%9E%E6%88%98%202025%20mHealth%20%26%20%E6%94%BF%E5%8A%A1%E5%A4%A7%E6%95%B0%E6%8D%AE%E5%B9%B3%E5%8F%B0.html">综合大题实战（2025 mHealth &amp; 政务大数据）</a>
+</li>
+<li><a href="20%20%E8%80%83%E5%89%8D%E6%80%A5%E6%95%91%E9%80%9F%E8%AE%B0%E8%A1%A8%E4%B8%8E%E4%B8%87%E8%83%BD%E5%8F%A5%E5%BC%8F.html">考前急救速记表与万能英文句式</a>
+</li>
+</ul>
+<div class="part-label">Part VI · 2026 考纲新增与强化补丁（必读！）</div><ul>
+<li><a href="21%202026%20%E6%96%B0%E5%A2%9E%E4%B8%93%E9%A2%98%EF%BC%9AV4%20Ch%2016%E2%80%9318%20%E8%99%9A%E6%8B%9F%E5%8C%96%E3%80%81%E4%BA%91%E8%AE%A1%E7%AE%97%E4%B8%8E%E7%A7%BB%E5%8A%A8%E7%B3%BB%E7%BB%9F.html">2026 新增 · V4 Ch 16–18 虚拟化、云计算与移动系统</a>
+</li>
+<li><a href="22%202026%20%E8%80%83%E7%BA%B2%E6%9F%A5%E6%BC%8F%E8%A1%A5%E7%BC%BA%EF%BC%9ACh%203.5%E3%80%81Broker%2B%2B%E3%80%81%E5%8A%A8%E6%80%81%E6%97%B6%E5%BA%8F%E5%9B%BE%E4%B8%8E%E6%95%8F%E6%8D%B7%20ADD.html" class="active">2026 补强 · Ch 3.5、Broker++、时序图与敏捷 ADD</a>
+<ul class="sub-toc">
+<li><a href="#sec-1">1. Ch 1.2 架构定义公式与选择题高频干扰项（含作业 1 避坑）</a></li>
+<li><a href="#sec-2">2. V3 Ch 3.5 Stakeholders（干系人）与四大 Context</a></li>
+<li><a href="#sec-3">3. V3 Ch 13.3 Broker++ 战术增强（顺丰例）与 11 大模式优缺点总表</a></li>
+<li><a href="#sec-4">4. 动态时序图（UML Sequence Diagram）考场速画模板</a></li>
+<li><a href="#sec-5">5. V3 Ch 15 敏捷与 ADD/原型/早期决策联动（2026 必考简答满分模板）</a></li>
+</ul>
+
+</li>
+</ul>
+  </aside>
+  <div class="content-wrap">
+    
+<nav class="topbar">
+  <a href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">📖 本指南索引目录</a>
+  <a href="../00%20%E8%AF%BE%E7%A8%8B%E6%A6%82%E8%A7%88.html">课程概览</a>
+  <a href="../%E8%BD%AF%E4%BB%B6%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84%E6%9C%9F%E6%9C%AB%E9%80%9F%E9%80%9A%E5%A4%8D%E4%B9%A0%E6%8C%87%E5%8D%97.html">整本单页版</a>
+  <a href="../../%E8%AF%BE%E7%A8%8B%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html">总资料索引</a>
+  <button class="print-btn" onclick="window.print()">打印 / 导出本页 PDF</button>
+</nav>
+
+    <main>
+      <div style="font-size:0.84rem;color:#64748b;margin-bottom:6px;">Part VI · 2026 考纲新增与强化补丁 &nbsp;·&nbsp; 重要度 ★★★★★</div>
+      <h1 class="chapter-title">2026 考纲查漏补缺：Ch 1.2 陷阱、Ch 3.5 干系人、Broker++、动态时序图与敏捷 ADD</h1>
+
+<div class="callout">
+  <p><strong>🎯 本页用途</strong>：精准补齐 <strong>2026/12/03 复习课</strong>上林连南老师逐条点名、而旧速通指南未写全或偏浅的 5 块必考点，直接服务<strong>选择题 30 分 + 简答题 20 分 + 综合题画图与权衡</strong>！</p>
+</div>
+
+<h2 id="sec-1">1. V3 Ch 1.2 架构核心公式与选择题高频干扰项 ★★★★★</h2>
+
+<h3>1.1 黑板核心等式与三家经典定义对比（作业 2 Q1 &amp; 12/03 板书）</h3>
+<div class="callout">
+  <p><strong>12/03 老师黑板核心等式（务必记住！）：</strong></p>
+  <p><code>SA = { Component, Connector, Constraint } = { Design Decisions }</code></p>
+  <p>软件架构既可以从<strong>结构视角</strong>表示为“组件 + 连接器 + 约束”的集合（Shaw &amp; Garlan 经典观点），也可以从<strong>决策视角</strong>表示为一系列关键的“架构设计决策”的集合（Bass 教材核心思想：架构是最早、最难修改的设计决策集合）。</p>
+</div>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>Scholar / Source（学者/来源）</th><th>Core Emphasis（核心侧重点）</th><th>Exam Keyword（高频关键词）</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Parnas (1972)</strong></td><td>Module decomposition &amp; <strong>Information Hiding</strong>（模块划分与信息隐藏，隔离易变细节）。</td><td>Modularity, Information Hiding</td></tr>
+    <tr><td><strong>Shaw &amp; Garlan (1993)</strong></td><td>High-level structure as <strong>Components, Connectors, and Constraints/Configurations</strong>; Architectural Styles.</td><td><code>{Component, Connector, Constraint}</code></td></tr>
+    <tr><td><strong>Len Bass et al. (Textbook)</strong></td><td>Set of <strong>structures</strong> (elements, relations, properties) needed to <strong>reason about</strong> the system &amp; quality attributes.</td><td>Structures, Reasoning, QA, Early Decisions</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>1.2 Ch 1.2 选择题常见错误与高频干扰项清单（12/03 复习课重点点名！）</h3>
+<ul>
+  <li>❌ <strong>干扰项 1：</strong>“画几个方框和连线（Box-and-line drawing）就是软件架构。” → <strong>错！</strong>缺少图例（Key/Legend）、元素类型、关系语义与行为说明的盒线图<strong>不是架构</strong>，读者只能靠猜。</li>
+  <li>❌ <strong>干扰项 2：</strong>“一个系统只有一个架构结构（或单一视图就足够描述架构）。” → <strong>错！</strong>架构是<strong>多种结构的集合</strong>（Module / C&amp;C / Allocation），不同干系人需不同视图推理不同 QA。</li>
+  <li>❌ <strong>干扰项 3：</strong>“Module（静态模块）和 Component（运行时组件）是一一对应的。” → <strong>错！</strong>二者是<strong>多对多（Many-to-Many）</strong>映射：一个模块可编译进多个运行时组件，一个组件也可由多个模块组成。</li>
+  <li>❌ <strong>干扰项 4：</strong>“Work Assignment（团队分工）或 Implementation（文件目录）属于 Module Structure。” → <strong>错！</strong>凡是映射到外部环境（硬件/CPU、文件系统目录、开发团队）的都属于 <strong>Allocation Structure（分配结构）</strong>！</li>
+  <li>❌ <strong>干扰项 5：</strong>“没有写架构文档的系统就没有软件架构。” → <strong>错！</strong>每个软件系统都存在架构，只是可能未被文档化或传播。</li>
+  <li>❌ <strong>干扰项 6：</strong>“架构必须包含每个模块的内部算法与私有实现细节。” → <strong>错！</strong>架构是一种<strong>抽象（Abstraction）</strong>，专门隐藏对外部推理无影响的私有内部细节，但<strong>包含影响外部交互的行为（Behavior）</strong>。</li>
+  <li>❌ <strong>干扰项 7（作业 1 特别强调！）：</strong>“回溯（Backtracking）是一种软件体系结构风格。” → <strong>错！</strong>回溯只是<strong>搜索算法</strong>，位于调用/返回（Call-and-Return）架构的求解层内部，<strong>不是独立架构风格</strong>！另外，<strong>黑板（Blackboard）架构</strong>必须具备三要素：<strong>黑板存储（共享状态）、独立知识源、控制器</strong>，且知识源间禁止直接通信。</li>
+</ul>
+
+<hr>
+
+<h2 id="sec-2">2. V3 Ch 3.5 Stakeholders（干系人）与四大上下文（今年新增必考选择！）★★★★★</h2>
+
+<h3>2.1 Architecture in Four Contexts &amp; Architecture Influence Cycle（四大上下文与影响循环）</h3>
+<ul>
+  <li><strong>Four Contexts of Software Architecture（架构的四大上下文）:</strong>
+    <ol>
+      <li><strong>Technical Context（技术上下文）:</strong> Quality attribute requirements + current industry practices &amp; technology stack.</li>
+      <li><strong>Project Life-Cycle Context（项目生命周期上下文）:</strong> Regardless of Waterfall / Iterative / Agile / Model-Driven, <strong>7 core architecture activities</strong> always occur: (1) Making a business case → (2) Understanding ASRs → (3) Creating/selecting architecture → (4) Documenting &amp; communicating → (5) Analyzing/evaluating → (6) Implementing &amp; testing → (7) Ensuring conformance.</li>
+      <li><strong>Business Context（商业上下文）:</strong> Systems exist to satisfy business goals of vested organizations; QAs trace back to higher business value (<em>added value</em>). Note: <em>Not all business goals appear as requirements, and not all business goals affect architecture</em> (e.g., turning down office thermostats to save money).</li>
+      <li><strong>Professional Context（职业上下文）:</strong> Architects need technical mastery <em>plus</em> diplomacy, negotiation, leadership, communication, and business acumen.</li>
+    </ol>
+  </li>
+  <li><strong>Architecture Influence Cycle（架构影响循环）:</strong> External technical/business/social/professional factors shape the architecture → once built, the architecture in turn reshapes the organization (Conway's Law), future customer requirements (e.g., shrinkwrapped software), business strategy, and the architect's experience for future systems.
+    <span class="cn-line">架构影响循环：外部技术/商业/社会因素塑造架构；架构建成后又反过来重塑组织结构、客户需求预期、商业战略和架构师经验，从而影响下一代架构。</span></li>
+</ul>
+
+<h3>2.2 Ch 3.5 Stakeholders（干系人定义、分类与核心关切 — Table 3.1 必背！）</h3>
+<ul>
+  <li><strong>Definition（定义）:</strong> A <strong>stakeholder</strong> is <em>anyone who has a stake in the success of the system</em>（任何对系统成功有利害关系的个人或组织）. Note: <strong>Customer &sub; Stakeholder</strong>（客户只是干系人之一！）。</li>
+  <li><strong>Why engage stakeholders early?（为何尽早接触干系人？）</strong> To discover the nature, source, and priority of constraints early, manage expectations, negotiate priorities, and make informed <strong>tradeoffs</strong> when stakeholder concerns conflict.</li>
+</ul>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>Stakeholder（干系人角色）</th><th>Primary Concerns / Interests（核心关切与关注的质量属性）</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Customer（客户/出资方）</strong></td><td>Schedule, budget/cost, ROI, business goals alignment, delivery on time.</td></tr>
+    <tr><td><strong>End User（最终用户）</strong></td><td>Functionality, <strong>Usability</strong>, <strong>Performance</strong> (fast response), <strong>Availability</strong>, data privacy/<strong>Security</strong>.</td></tr>
+    <tr><td><strong>Project Manager（项目经理）</strong></td><td><strong>Work Assignment</strong> (Allocation), schedule, budget, team coordination, risk tracking, incremental milestones.</td></tr>
+    <tr><td><strong>Developer / Implementer（开发人员）</strong></td><td>Clear <strong>Module</strong> boundaries, unambiguous interfaces, coding constraints, frameworks/reusable components, <strong>Modifiability</strong>.</td></tr>
+    <tr><td><strong>Tester / Integrator（测试/集成人员）</strong></td><td><strong>Testability</strong> (controllability &amp; observability), clear component dependencies (Uses structure), incremental integration plan.</td></tr>
+    <tr><td><strong>Maintainer（维护人员）</strong></td><td><strong>Modifiability</strong>, low coupling, high cohesion, clear documentation &amp; design rationale.</td></tr>
+    <tr><td><strong>System Admin / Operator（运维人员）</strong></td><td><strong>Deployability</strong> (Deployment view), <strong>Availability</strong>, monitoring/logging, backup/recovery, <strong>Security</strong>.</td></tr>
+    <tr><td><strong>Architect（架构师）</strong></td><td>Conceptual integrity, meeting prioritized <strong>ASRs</strong>, balancing quality attribute <strong>tradeoffs</strong> across all stakeholders.</td></tr>
+    <tr><td><strong>Regulator / Auditor（监管/审计机构）</strong></td><td>Compliance, safety standards, <strong>Security</strong>, privacy protection, audit trails.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<hr>
+
+<h2 id="sec-3">3. V3 Ch 13.3 Broker++ 战术增强（顺丰快递例）与 11 大模式优缺点总表 ★★★★★</h2>
+
+<h3>3.1 Broker Pattern &amp; How Tactics Augment Broker（用战术完善 Broker → <code>Broker++</code>）</h3>
+<p><strong>Broker 五大核心元素（对应 V3 P233 投影 UML 图）:</strong> <code>Client</code>（客户端）、<code>Client-Side Proxy</code>（客户端代理：封包/解包 marshaling）、<code>Broker</code>（中介：服务注册、服务发现、请求转发、结果回传）、<code>Server-Side Proxy</code>（服务端代理）、<code>Server</code>（服务提供者），以及跨异构 Broker 互联的 <code>Bridge</code>（桥接器）。</p>
+<p><strong>生活类比（12/03 老师原例：顺丰快递）:</strong> 寄件人（Client）不需要知道收件网点/飞机货车怎么调度（Server），只需把包裹交给顺丰分拣调度中心（Broker）；但当双十一包裹暴增、分拣中心停电、有人寄违禁品、或对接国际物流时，原始 Broker 就会暴露四大短板，必须用战术升级为 <strong><code>Broker++</code></strong>：</p>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>Broker 短板（12/03 老师点名四大问题）</th><th>对应受损 QA</th><th>升级为 <code>Broker++</code> 的具体 Tactics（战术增强方案）</th><th>顺丰快递 / 工程类比</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>1. 性能瓶颈（Communication Bottleneck &amp; Indirection Latency）</strong></td><td>Performance</td><td><strong>Increase Resources</strong>（多 Broker 水平集群 + 负载均衡）、<strong>Introduce Concurrency</strong>（异步非阻塞 I/O）、<strong>Maintain Multiple Copies of Data</strong>（缓存路由表/热点结果）、<strong>Bound Queue Sizes / Prioritize Events</strong>。</td><td>全国建多个区域分拣中心并发分流 + 热门路由本地缓存 + 加急件优先通道。</td></tr>
+    <tr><td><strong>2. 单点故障（Single Point of Failure, SPOF）</strong></td><td>Availability</td><td><strong>Active/Passive Redundancy</strong>（主备 Broker 集群）、<strong>Heartbeat / Ping-Echo</strong>（健康监测）、<strong>Failover Routing / Reconfiguration</strong>（故障自动切流）。</td><td>主分拣中心宕机时，备用中心通过心跳检测立即接管转运。</td></tr>
+    <tr><td><strong>3. 安全性攻击靶点（Target for Security Attacks）</strong></td><td>Security</td><td><strong>Identify / Authenticate / Authorize Actors</strong>（统一鉴权网关）、<strong>Encrypt Data</strong>（TLS 传输加密）、<strong>Limit Access / Exposure &amp; Validate Input</strong>（防 DoS 限流与注入过滤）。</td><td>寄件实名认证 + X 光安检违禁品 + 隐私面单加密。</td></tr>
+    <tr><td><strong>4. 信息衔接与平台监管（Interoperability &amp; Governance）</strong></td><td>Interoperability / Modifiability / Auditability</td><td><strong>Tailor Interface / Bridge</strong>（协议转换桥接异构系统）、<strong>Discover Service</strong>（注册中心动态发现）、<strong>Maintain Audit Trail &amp; Condition Monitoring</strong>（全链路追踪、计量计费与合规监管）。</td><td>对接海外清关协议桥接 + 全程扫码物流轨迹审计与平台监管。</td></tr>
+  </tbody>
+</table>
+</div>
+<ul>
+  <li><strong><code>Broker++</code> 与 Layered、MVC 协同设计（黑板 <code>Arch Pattern → Broker++ / Layer / MVC</code>）：</strong>
+    <ul>
+      <li><strong>前端交互层用 MVC</strong>（解耦界面 View、控制 Controller 与数据 Model，提升易用性与界面可修改性）；</li>
+      <li><strong>跨服务通信层用 Broker++ / API Gateway / ESB</strong>（隐藏后端微服务位置与协议细节，并叠加负载均衡/冗余/鉴权/审计战术解决瓶颈与安全）；</li>
+      <li><strong>每个后端服务内部用 Layered 分层</strong>（表现/接口层 → 业务逻辑层 → 数据访问层，单向依赖保障高内聚低耦合与可移植性）。</li>
+    </ul>
+  </li>
+</ul>
+
+<h3>3.2 教材 Ch 13 十一大架构模式优缺点与适用场景总表（12/03 老师强调“课本那张优缺点表也重要”！）</h3>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>Pattern（模式）</th><th>Structure（结构归类）</th><th>Primary Strengths（核心优势 / 促进的 QA）</th><th>Key Weaknesses / Trade-offs（核心弱点 / 受损的 QA）</th><th>Typical Use Cases（典型场景）</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Layered（分层）</strong></td><td>Module</td><td>Separation of concerns, high <strong>Modifiability</strong>, <strong>Portability</strong>, independent dev &amp; reuse.</td><td>Up-front complexity; extra layer traversal causes <strong>Performance latency penalty</strong>.</td><td>OS, TCP/IP stack, JavaWeb 三层架构</td></tr>
+    <tr><td><strong>Broker（代理）</strong></td><td>C&amp;C</td><td>Location transparency, dynamic binding, <strong>Interoperability</strong> &amp; <strong>Modifiability</strong> in distributed systems.</td><td>Indirection latency / <strong>Performance bottleneck</strong>, <strong>SPOF</strong>, security attack target, hard to test.</td><td>RPC/CORBA, API Gateway, 顺丰调度中心</td></tr>
+    <tr><td><strong>MVC</strong></td><td>C&amp;C</td><td>Decouples UI from business logic; supports multiple synchronized views; high UI <strong>Modifiability</strong> &amp; <strong>Usability</strong>.</td><td>Overkill/complexity for simple UIs; may not fit every UI toolkit tightly.</td><td>SpringMVC, Web/Desktop interactive apps</td></tr>
+    <tr><td><strong>Pipe-and-Filter（管道过滤器）</strong></td><td>C&amp;C</td><td>Loosely coupled, highly reusable filters; supports <strong>Concurrency / parallel stream processing</strong>; high <strong>Modifiability</strong>.</td><td>Not suitable for interactive/stateful apps; data parsing overhead between filters; poor error handling across pipes.</td><td>Compilers, Unix shell pipes, ETL / 作业 1 风格 1</td></tr>
+    <tr><td><strong>Client-Server（客户端-服务器）</strong></td><td>C&amp;C</td><td>Centralized resource control, easier <strong>Modifiability/Security</strong> on server side, scalable clients.</td><td>Server is a <strong>Performance bottleneck</strong> &amp; <strong>SPOF</strong>; hard to relocate functionality (fat vs. thin client) later.</td><td>Web apps, Banking ATM, Email</td></tr>
+    <tr><td><strong>Peer-to-Peer（P2P）</strong></td><td>C&amp;C</td><td>No central SPOF, high <strong>Scalability</strong> &amp; <strong>Availability</strong> for resource sharing.</td><td>Hard to manage <strong>Security</strong>, data consistency, backup/recovery; unstable QoS in small networks.</td><td>Gnutella, BitTorrent, Blockchain</td></tr>
+    <tr><td><strong>SOA（面向服务）</strong></td><td>C&amp;C</td><td>Cross-platform / cross-org <strong>Interoperability</strong>, loose coupling, service reuse.</td><td>Complex to build; middleware (ESB) <strong>Performance overhead</strong>; no control over external service evolution.</td><td>政务大数据平台, Enterprise integration</td></tr>
+    <tr><td><strong>Publish-Subscribe（发布订阅）</strong></td><td>C&amp;C</td><td>Time/space/sync decoupling; extreme <strong>Modifiability</strong> &amp; extensibility for adding consumers.</td><td>Unpredictable <strong>Latency</strong>, broker bottleneck, no guaranteed message ordering/delivery, hard <strong>Testability</strong>.</td><td>Kafka/RabbitMQ, 电商订单→物流/邮件解耦</td></tr>
+    <tr><td><strong>Shared-Data（共享数据/黑板）</strong></td><td>C&amp;C</td><td>Data persistence &amp; consistency; independent accessors/knowledge sources share large data easily.</td><td>Data store is a <strong>Performance bottleneck</strong> &amp; <strong>SPOF</strong>; schema coupling between producers &amp; consumers.</td><td>DBMS, Data Warehouse, AI 黑板系统（作业 1 风格 4）</td></tr>
+    <tr><td><strong>Map-Reduce</strong></td><td>Allocation</td><td>Massive parallel throughput &amp; <strong>Scalability</strong> on commodity hardware; built-in fault tolerance (<strong>Availability</strong>).</td><td>High overhead for small datasets; data skew breaks parallelism; complex multi-reduce orchestration; <strong>not for low-latency real-time</strong>.</td><td>PB-scale log/big data analytics（作业 1 风格 5）</td></tr>
+    <tr><td><strong>Multi-Tier（多层部署）</strong></td><td>Allocation</td><td>Isolates execution/hardware tiers; improves <strong>Security</strong> (DMZ), <strong>Scalability</strong>, and <strong>Availability</strong>.</td><td>Substantial up-front deployment cost, network hop latency, and operational complexity.</td><td>Web Tier / App Tier / DB Tier</td></tr>
+  </tbody>
+</table>
+</div>
+
+<hr>
+
+<h2 id="sec-4">4. 动态时序图表达（UML Sequence Diagram）考场速画模板 ★★★★</h2>
+
+<div class="callout">
+  <p><strong>💡 为什么 12/03 老师专门点名“动态时序图表达”？</strong><br>
+  静态 C&amp;C 组件图只能看到“谁连着谁”，看不出<strong>时间先后顺序、同步等待 vs 异步回调、超时检测与主备故障切换流程</strong>。如果综合题要求用<strong>动态视图 / 时序图</strong>解释 Broker 请求、性能延迟分解或可用性故障恢复，按下面标准元素画图即可稳拿满分！</p>
+</div>
+<ul>
+  <li><strong>UML Sequence Diagram 四大必备元素（考场手画不扣分规范）：</strong>
+    1. 顶部方框 = <strong>参与对象/组件（Lifelines 生命线）</strong> + 向下虚线；
+    2. 实心箭头 <code>────▶</code> = <strong>同步调用（Synchronous Call）</strong>，虚线箭头 <code>◀ - - -</code> = <strong>返回消息（Return）</strong>，开口箭头 <code>───&gt;</code> = <strong>异步消息（Async）</strong>；
+    3. 虚线上的细长矩形 = <strong>激活条（Activation Bar，执行耗时）</strong>；
+    4. 组合片段框 = <code>alt</code>（条件分支，如缓存命中 vs 未命中 / 正常 vs 超时故障）、<code>loop</code>（循环，如周期心跳）、<code>opt</code>（可选）。</li>
+</ul>
+
+<h3>范例 A · Broker++ 请求转发与缓存/鉴权动态时序图（适用于性能/安全分析）</h3>
+<pre><code class="lang-text">Client        ClientProxy      Broker++ (Gateway/Auth/Cache)      ServerProxy       Server
+  |                |                        |                          |               |
+  |--request()----&gt;|                        |                          |               |
+  |                |--marshal &amp; TLS send---&gt;|                          |               |
+  |                |                        |--[AuthN/AuthZ check]     |               |
+  |                |                        |                          |               |
+  |                |                        |== alt [Cache Hit] =======|===============|
+  |                |                        |--return cached resp----&gt; | (fast path)   |
+  |                |                        |== else [Cache Miss] =====|===============|
+  |                |                        |--locate &amp; forward-------&gt;|--unmarshal---&gt;|
+  |                |                        |                          |               |--compute()
+  |                |                        |&lt;--response---------------|--marshal------|
+  |                |                        |--update cache &amp; audit    |               |
+  |                |&lt;--TLS response---------|                          |               |
+  |&lt;--unmarshal----|                        |                          |               |</code></pre>
+
+<h3>范例 B · P409 Scenario A12 主备 CPU 心跳超时与 Watchdog 故障切换时序图（适用于可用性分析）</h3>
+<pre><code class="lang-text">Primary CPU (OS1)         Backup CPU + Watchdog (OS2)         Switch CPU (OS1)
+       |                               |                             |
+       |=== loop [every 1 sec] ========|=============================|
+       |------- heartbeat(1s) --------&gt;|                             |
+       |                               |                             |
+       X  &lt;-- [HW Failure / Crash!]    |                             |
+       |                               |--[No heartbeat &gt; 2s]        |
+       |                               |--Watchdog triggers failover |
+       |                               |---- failover routing ------&gt;|
+       |                               |== take over (&lt;= 4s worst) ==|
+       |                               |&lt;======= active traffic ====&gt;|</code></pre>
+
+<hr>
+
+<h2 id="sec-5">5. V3 Ch 15 敏捷与 ADD/早期决策/架构原型联动（2026 简答题必背模板！）★★★★★</h2>
+
+<div class="callout">
+  <p><strong>🔥 12/03 复习课明确剧透（09:44–09:51）</strong>：<code>ch15 简答题会出现</code>；<code>要能说明架构在敏捷开发中是更重要的</code>；<code>会跟 ADD 结合、属性设计、架构原型、早期设计</code>；<code>想之前实验过程经验，联系早期设计决策、ADD 两个系统的关系、联系真实做项目情况</code>！</p>
+</div>
+
+<h3>5.1 为什么说“架构在敏捷开发中反而是更重要的”？（核心四点满分论证）</h3>
+<ol>
+  <li><strong>反驳误区（Refuting the Myth — Boehm &amp; Turner Sweet Spot, V3 P301）:</strong> Agile does <em>not</em> mean "no architecture." As shown by the Boehm &amp; Turner curve, skipping up-front architecture on medium/large systems (100 KSLOC–10,000 KSLOC) causes massive rework later, pushing total schedule cost much higher than investing up-front time in architecture and risk resolution.
+    <span class="cn-line">敏捷绝不等于“不需要架构”。正如 Boehm &amp; Turner 甜蜜点曲线所示，在中大型项目（100–10,000 KSLOC）中跳过前期架构会导致后期灾难性返工，总进度代价远高于前期投入架构与风险消解的时间。</span></li>
+  <li><strong>高频变更更需要稳固的边界（Enabling Safe Rapid Change）:</strong> Agile embraces frequent requirement changes and short sprints. Without clear modular boundaries, encapsulation, and well-defined interfaces established by architecture, rapid iterations quickly accumulate technical debt and tight coupling, making later sprints slow and fragile.
+    <span class="cn-line">敏捷拥抱频繁变更与短周期迭代；若没有架构提前划定清晰的模块边界、封装与稳定接口，快速迭代会迅速堆积技术债与强耦合，反而让系统越来越改不动。</span></li>
+  <li><strong>支撑敏捷团队并行协作（Team Coordination &amp; Allocation）:</strong> Architecture defines the work assignment structure and communication contracts so multiple agile sub-teams can develop, test, and integrate features independently in parallel without blocking each other.
+    <span class="cn-line">架构规定了模块分工与接口契约，是多个敏捷子团队并行开发、独立测试与持续集成的前提。</span></li>
+  <li><strong>保障系统级质量属性（Protecting System-Wide QAs）:</strong> Local code refactoring in agile sprints cannot easily fix system-wide quality attributes like <strong>Availability, Performance, or Security</strong>—those must be anchored by early architectural decisions.
+    <span class="cn-line">敏捷中的局部代码重构很难事后补救性能、可用性、安全性等系统级质量属性，这些必须靠早期架构决策奠基。</span></li>
+</ol>
+
+<h3>5.2 敏捷如何与 ADD、早期设计决策及架构原型（Prototype）协同？（结合课程实验满分答法）</h3>
+<ul>
+  <li><strong>1. 早期设计决策（Early Design Decisions + 7 Categories &amp; 4 ATAM Points）:</strong> In Sprint 0 (or early iterations), architects do <em>not</em> design every detail; instead, they lock down only the highest-risk <strong>ASRs</strong> and key early decisions (from the 7 categories <code>ACDMMBC</code>—such as system decomposition, communication/coordination model, deployment/offloading boundary) while checking for major <strong>Risks / Sensitivity / Tradeoff / Non-Risk</strong> points.</li>
+  <li><strong>2. 结合 ADD 迭代演化（Iterative ADD in Agile）:</strong> Because <strong>each ADD iteration designs only a prioritized part of the system</strong> (not the whole system at once), ADD fits Agile naturally! Each sprint selects the next high-priority ASR/element, applies patterns &amp; tactics, verifies it, and defers low-risk decisions to later sprints.</li>
+  <li><strong>3. 构建架构原型 / 骨架系统（Architecture Prototype / Walking Skeleton）:</strong> Build an executable minimal end-to-end prototype early to validate risky assumptions with real data rather than paper guesses.</li>
+  <li><strong>4. 联系本学期实验实例（考场举这个例子极加分！）:</strong>
+    <span class="cn-line"><em>以本学期“移动端 AI 面试计算切分”课程实验为例：</em>我们在早期并非一次性写完复杂动态调度，而是先通过 <strong>早期设计决策（SAD V0.1）</strong> 明确了模块分解视图（视频采集强制本地 + 预处理/表情/ASR/评分）与 <strong>DAG 切分原型（架构技术原型系统）</strong>；随后通过 <strong>迭代实验（V0.1 → V0.2 → V0.3 → V1.0）</strong> 实测不同网络带宽（WiFi/4G）与设备档位下的端到端延迟与能耗数据，验证“性能—能耗—带宽”权衡点，最终在稳定骨架上迭代演化出 Part C 的<strong>运行时动态重切分架构</strong>。这充分证明：<strong>前期轻量化架构 + ADD 迭代演进 + 可执行原型验证</strong>，才是敏捷项目成功的基石！</span></li>
+</ul>
+
+<h3>5.3 顺带备考：作业 2 附加思考题 Q5（生成式 AI 时代架构师不可替代的价值）</h3>
+<div class="callout">
+  <p><strong>4 句高分模板（若简答题/开放题问到 AI 与软件架构）：</strong></p>
+  <p>Generative AI excels at generating boilerplate code, standard pattern templates, and draft diagrams, <strong>but it cannot replace human architects</strong> because: (1) <strong>Business &amp; Stakeholder Context</strong>—AI lacks true accountability and deep understanding of unspoken business goals, organizational politics, and regulatory constraints; (2) <strong>Quality Attribute Trade-offs</strong>—architecture has no single "right answer," requiring human negotiation among conflicting ASRs (e.g., latency vs. security vs. cost); (3) <strong>Risk Judgment &amp; Verification</strong>—AI outputs can hallucinate or hide subtle single points of failure, so architects must evaluate designs rigorously (via ATAM and executable prototypes); (4) <strong>AI-Native Systems Still Need Architecture</strong>—RAG and Agent systems still rely on classic patterns, tactics, caching, security isolation, and cloud scalability.</p>
+</div>
+
+      <div class="pager">
+        <a href="21%202026%20%E6%96%B0%E5%A2%9E%E4%B8%93%E9%A2%98%EF%BC%9AV4%20Ch%2016%E2%80%9318%20%E8%99%9A%E6%8B%9F%E5%8C%96%E3%80%81%E4%BA%91%E8%AE%A1%E7%AE%97%E4%B8%8E%E7%A7%BB%E5%8A%A8%E7%B3%BB%E7%BB%9F.html">← 上一章：2026 新增 · V4 Ch 16–18 虚拟化、云计算与移动系统</a>
+        <a href="00%20%E7%B4%A2%E5%BC%95%E7%9B%AE%E5%BD%95.html">完成！返回索引目录 →</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
