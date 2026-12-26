@@ -1,0 +1,143 @@
+<title>机器学习 Ch 02 — 线性回归与梯度下降（飞书导入版）</title>
+
+<callout background-color="light-blue" emoji="📌">
+  <p><b>本篇覆盖范围与考情定位</b></p>
+  <ul>
+    <li><b>资料来源</b>：SMIL 课程课件 <code>2 linear regression and gradient descent-v8.1.pptx</code>（63 页）+ 飞书讲义（一）第二章 + <b>今年实验一《线性回归与梯度下降》</b> + 2024 真题。</li>
+    <li><b>考情定位（重要度 ★★★★★，讲义一核心！）</b>：全书优化推导的基石。必考<b>最小二乘损失与闭式解推导（含矩阵求导转置）</b>、<b>闭式解两大缺陷与 RLS（岭回归）闭式解</b>、<b>梯度下降 5 步法与学习率影响</b>、<b>LIBSVM 数据格式</b>。</li>
+  </ul>
+</callout>
+
+<callout background-color="light-green" emoji="💡">
+  <p><b>小白通俗导读（Intuitive Overview）</b></p>
+  <p><b>线性回归（Linear Regression）</b>就是画一条直线（高维下是超平面），去尽量贴合所有数据点——比如根据房子面积、房间数去预测房价。怎么评判直线画得好不好？看所有点到直线的竖直误差平方和（<b>MSE 均方误差</b>）谁最小。找到最优直线有两种办法：第一种叫<b>闭式解（Closed-form Solution）</b>，像解一元二次方程求根公式一样直接一步套公式算出最优权重，但特征维度太大时矩阵求逆算不动；第二种叫<b>梯度下降（Gradient Descent）</b>，像蒙眼下山，每步顺着坡度最陡的下坡方向（负梯度方向）迈出一小步（学习率 η），一步步迭代走到山谷最低点！</p>
+</callout>
+
+<hr/>
+
+<h1>一、线性回归模型与损失函数</h1>
+
+<h2>1.1 问题定义与矩阵表示</h2>
+<p>给定 <latex>N</latex> 个训练样本 <latex>{(xᵢ, yᵢ)} (i = 1, …, N)</latex>，每个样本有 <latex>m</latex> 个特征（惯例写为<b>列向量</b> <latex>xᵢ ∈ ℝᵐ</latex>）。为把偏置项 <latex>b</latex> 合并进权重向量，可在每个样本末尾（或开头）补一个常数 <code>1</code>（增广特征向量）。线性预测函数为：</p>
+<latex>ŷᵢ = f(xᵢ) = wᵀ xᵢ + b   （增广形式：ŷ = X w，其中 X ∈ ℝ^(N×d)，w ∈ ℝ^d，y ∈ ℝ^N）</latex>
+
+<h2>1.2 回归常用损失函数</h2>
+<ul>
+  <li><b>绝对值损失（L1 / MAE Loss）</b>：<latex>L₁(w) = (1/N) ∑ᵢ |yᵢ − wᵀ xᵢ|</latex>（对异常值更鲁棒，但在 0 点不可导）。</li>
+  <li><b>最小二乘损失 / 均方误差（Least Squares / MSE Loss）</b>：最常用，处处光滑可导、凸函数有唯一全局最优：</li>
+</ul>
+<latex>L(w) = (1 / 2N) ∑ᵢ₌₁ᴺ (yᵢ − wᵀ xᵢ)² = (1 / 2N) ‖y − Xw‖₂² = (1 / 2N) (y − Xw)ᵀ (y − Xw)</latex>
+<p><i>注：系数 1/2 是为了求导时与平方指数 2 抵消，不改变最优解 w* 的位置（有些教材也直接写 ‖y − Xw‖₂² 或 (1/N)‖y − Xw‖₂²）。</i></p>
+
+<img path="@./机器学习/飞书导入文档/figs_ch02/ch02_s041_1.png" caption="图 2-1：线性回归拟合示意图（源自 SMIL Ch 02 Slide 41）"/>
+
+<hr/>
+
+<h1>二、闭式解（Closed-form Solution）与 RLS 正则化（必考推导！）</h1>
+
+<h2>2.1 普通最小二乘（OLS）闭式解推导</h2>
+<p>记目标函数 <latex>L(w) = (y − Xw)ᵀ (y − Xw) = yᵀy − 2wᵀXᵀy + wᵀXᵀXw</latex>。</p>
+<p>根据一阶最优性条件，令梯度 <latex>∇_w L(w) = 0</latex>：</p>
+<latex>∇_w L(w) = −2Xᵀy + 2XᵀXw = 0
+⟹   XᵀX w = Xᵀy   （正规方程 Normal Equation）
+⟹   w* = (XᵀX)⁻¹ Xᵀy</latex>
+
+<callout background-color="light-yellow" emoji="⚠️">
+  <p><b>矩阵求导防错必背规则（飞书讲义重点提醒）</b>：设列向量 <latex>w ∈ ℝ^d</latex>，矩阵 <latex>A</latex> 对称，则：</p>
+  <ul>
+    <li><latex>∂(aᵀw) / ∂w = ∂(wᵀa) / ∂w = a</latex></li>
+    <li><latex>∂(wᵀ A w) / ∂w = 2 A w</latex>（若 A 不对称则为 <latex>(A + Aᵀ)w</latex>）</li>
+    <li>切记：当按样本行堆叠 <latex>X ∈ ℝ^(N×d)</latex> 时，<latex>w* = (XᵀX)⁻¹ Xᵀy</latex>；若按课程某几页将样本按列堆叠 <latex>X ∈ ℝ^(d×N)</latex>，则写作 <latex>w* = (XXᵀ)⁻¹ Xy</latex>，考试前看清题干中 <latex>X</latex> 的维度定义！</li>
+  </ul>
+</callout>
+
+<img path="@./机器学习/飞书导入文档/figs_ch02/ch02_s048_1.png" caption="图 2-2：线性回归解析解/闭式解推导（源自 SMIL Ch 02 Slide 48）"/>
+
+<h2>2.2 闭式解的两大致命缺点（高频简答/选择）</h2>
+<ol>
+  <li><b>不可逆问题（Non-invertibility）</b>：当特征维度大于样本数（<latex>d &gt; N</latex>）或特征间存在多重共线性时，<latex>XᵀX</latex> 奇异（行列式为 0），<b>矩阵不可逆</b>，导致存在无穷多组解或数值极不稳定。</li>
+  <li><b>计算与内存开销极大</b>：对 <latex>d × d</latex> 矩阵求逆的时间复杂度高达 <latex>O(d³)</latex>、空间复杂度 <latex>O(d²)</latex>，当特征数很大（如图像像素或深度学习百万参数）时根本算不动！</li>
+</ol>
+
+<h2>2.3 正则化最小二乘回归（RLS / Ridge Regression 岭回归）</h2>
+<p>为解决 <latex>XᵀX</latex> 不可逆并防止过拟合，在损失函数中加入 <b>L2 正则项</b> <latex>λ‖w‖₂²</latex>（<latex>λ &gt; 0</latex> 为正则化权衡参数）：</p>
+<latex>min_w  L_RLS(w) = (y − Xw)ᵀ(y − Xw) + λ wᵀw
+求导令为 0： −2Xᵀy + 2XᵀXw + 2λIw = 0
+⟹   w*_RLS = (XᵀX + λI)⁻¹ Xᵀy</latex>
+<ul>
+  <li><b>核心作用</b>：① 因为 <latex>XᵀX</latex> 半正定、且 <latex>λI</latex>（国内教材常写作 <latex>λE</latex>）严格正定，所以 <b><latex>XᵀX + λI</latex> 必然严格正定且必然可逆</b>；② 惩罚过大权重，有效降低模型方差、抑制过拟合。</li>
+  <li><i>注：线性回归（含 RLS）是少数能直接写出精确闭式解的模型，但大规模场景仍需用梯度下降。</i></li>
+</ul>
+
+<hr/>
+
+<h1>三、梯度下降法（Gradient Descent）</h1>
+
+<h2>3.1 通用优化三步走与梯度下降五步走</h2>
+<p>为什么负梯度方向 <latex>d = −∇L(w)</latex> 是函数下降最快的方向？由一阶泰勒展开：</p>
+<latex>L(w + ηd) ≈ L(w) + η · (∇L(w))ᵀ d</latex>
+<p>要使 <latex>L(w + ηd) &lt; L(w)</latex>，需使内积 <latex>(∇L(w))ᵀ d &lt; 0</latex>；由柯西-施瓦茨不等式，当方向 <latex>d = −∇L(w)</latex>（夹角 180°）时下降最快！</p>
+
+<pre>
+【梯度下降标准五步法（考试写伪代码/步骤必背）】
+初始化：w[0] = 0（或随机小值）
+For k = 0, 1, ..., epochs - 1:
+  ① 前向计算损失：L(w[k])
+  ② 反向计算梯度：g[k] = ∇L(w[k])
+  ③ 确定下降方向：d[k] = -g[k]
+  ④ 选择合适步长（学习率）η[k]（可采用衰减策略，如 η[k] = η₀ / (k + 1) 或 η₀ / √(k + 1)）
+  ⑤ 更新参数：w[k + 1] = w[k] + η[k] · d[k] = w[k] - η[k] · ∇L(w[k])
+</pre>
+
+<img path="@./机器学习/飞书导入文档/figs_ch02/ch02_s061_1.png" caption="图 2-3：通用梯度下降五步迭代框架（源自 SMIL Ch 02 Slide 61）"/>
+
+<h2>3.2 学习率（Learning Rate η）的影响</h2>
+<table>
+  <thead>
+    <tr>
+      <th>学习率设置</th>
+      <th>训练表现与后果</th>
+      <th>常见调优策略</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><b>η 过小</b></td><td>每次挪动极小，<b>收敛速度极慢</b>，有限迭代次数内难以到达最优点</td><td>适当增大初始学习率</td></tr>
+    <tr><td><b>η 过大</b></td><td>在山谷两侧剧烈来回跨越，<b>振荡甚至发散（Loss 爆炸为 NaN）</b></td><td>减小学习率或使用梯度裁剪</td></tr>
+    <tr><td><b>自适应衰减学习率</b></td><td>前期用较大学习率快速逼近，后期逐步减小学习率精细收敛</td><td><latex>η_k = η₀ / (k+1)</latex>、阶梯衰减、余弦退火、Adam</td></tr>
+  </tbody>
+</table>
+
+<h2>3.3 LIBSVM 数据格式（实验一/二 &amp; 讲义考点）</h2>
+<p>LIBSVM 稀疏文本格式为每行一个样本：<code>&lt;label&gt; &lt;index1&gt;:&lt;value1&gt; &lt;index2&gt;:&lt;value2&gt; ...</code></p>
+<ul>
+  <li><code>&lt;label&gt;</code>：回归任务为实数，分类任务为整数（如 +1/-1）。</li>
+  <li><code>&lt;index&gt;</code>：从 <b>1</b> 开始递增的特征编号（可跳过值为 0 的稀疏特征，节省存储）；Python 中可用 <code>sklearn.datasets.load_svmlight_file</code> 读取。</li>
+</ul>
+
+<img path="@./机器学习/飞书导入文档/figs_ch02/ch02_s026_1.png" caption="图 2-4：LIBSVM 稀疏数据格式规范（源自 SMIL Ch 02 Slide 26）"/>
+
+<hr/>
+
+<h1>四、今年实验一联动：Housing 房价线性回归与梯度下降</h1>
+
+<callout background-color="light-purple" emoji="🧪">
+  <p><b>本地实验一《线性回归与梯度下降》核心复盘（可作 2025 开放题素材）</b></p>
+  <ul>
+    <li><b>数据集</b>：LIBSVM <code>Housing</code>（506 样本 × 13 特征，固定 80/20 划分，严格仅在训练集拟合标准化器再变换测试集，防止数据泄露）。</li>
+    <li><b>三组核心实验</b>：① 13 维特征 NumPy 正规方程闭式解；② 13 维 <code>sklearn.linear_model.LinearRegression</code> 对照；③ 提取单变量“平均房间数 RM”手写批量梯度下降（推导偏导 <latex>∂L/∂w = (2/N)∑(wxᵢ+b−yᵢ)xᵢ</latex>，<latex>∂L/∂b = (2/N)∑(wxᵢ+b−yᵢ)</latex>，零初始化更新 1000 轮）。</li>
+    <li><b>实测结果</b>：13 维闭式解与 sklearn 测试 MSE 完全一致（<code>24.291119</code>）；RM 单变量手写 GD 与库函数测试 MSE 一致（<code>46.144775</code>）。</li>
+    <li><b>学习率敏感性结论</b>：1000 轮更新下，<code>lr=0.1</code> 与 <code>lr=0.01</code> 均收敛到同一最优点，而 <code>lr=0.001</code> 仍远未收敛——直观验证了课堂上学习率过小导致收敛缓慢的理论！</li>
+  </ul>
+</callout>
+
+<hr/>
+
+<h1>五、本章计算与高频考题自测</h1>
+<ol>
+  <li><b>【推导题】</b>已知单变量线性回归损失 <latex>L(w, b) = (1 / 2N) ∑ᵢ₌₁ᴺ (w xᵢ + b − yᵢ)²</latex>，求 <latex>∂L/∂w</latex> 与 <latex>∂L/∂b</latex>。<br/>
+    <b>答</b>：<latex>∂L/∂w = (1/N) ∑ᵢ₌₁ᴺ (w xᵢ + b − yᵢ) xᵢ</latex>，<latex>∂L/∂b = (1/N) ∑ᵢ₌₁ᴺ (w xᵢ + b − yᵢ)</latex>。
+  </li>
+  <li><b>【简答题】</b>为什么线性回归有了闭式解，实际中仍常引入 RLS 并使用梯度下降？<br/>
+    <b>答</b>：① 普通闭式解要求 <latex>XᵀX</latex> 可逆，当特征冗余或 <latex>d &gt; N</latex> 时不可逆，加入正则项 <latex>λI</latex>（RLS）保证可逆且防过拟合；② 矩阵求逆复杂度 <latex>O(d³)</latex>、显存开销大，高维与海量数据下梯度下降每步仅需 <latex>O(Nd)</latex>（SGD 更低），扩展性远胜闭式解。
+  </li>
+</ol>

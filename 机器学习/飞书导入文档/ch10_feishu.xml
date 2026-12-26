@@ -1,0 +1,96 @@
+<title>机器学习 Ch 10 — 图像处理与计算机视觉基础（飞书导入版）</title>
+
+<callout background-color="light-blue" emoji="📌">
+  <p><b>本篇覆盖范围与考情定位（补齐原飞书讲义缺失章节！）</b></p>
+  <ul>
+    <li><b>资料来源</b>：SMIL 课程课件 <code>10 Image Processing-V1-2020.pptx</code>（99 页）+ 考点集合（Image Processing / 图像识别）+ <b>今年实验六《MTCNN 人脸检测》联动</b>。</li>
+    <li><b>考情定位（重要度 ★★☆）</b>：本章是学习 Ch 11 卷积神经网络（CNN）的先修铺垫，重点掌握<b>数字图像像素矩阵表示、常见色彩空间（RGB/HSV/YCbCr/CIE L*a*b*）、空间域线性滤波与卷积定义、经典滤波核（均值/高斯/锐化/边缘检测）作用、高斯滤波的可分离性（Separability）与边界处理</b>。</li>
+  </ul>
+</callout>
+
+<callout background-color="light-green" emoji="💡">
+  <p><b>小白通俗导读（Intuitive Overview）</b></p>
+  <p>在计算机眼里，一张照片根本不是“猫”或“人脸”，而是一张写满 0~255 数字的大表格（<b>像素矩阵</b>）：灰度图是 1 张二维表，彩色图是红绿蓝（RGB）3 张表叠在一起。所谓<b>图像滤波 / 卷积（Filtering / Convolution）</b>，就是拿一块 3×3 或 5×5 的“小模板（Mask/Kernel）”在整张大图上逐格滑动，每次把盖住区域的像素按权重加权求和得到新像素：权重全正且求平均 → 图像变模糊去噪（<b>低通平滑滤波</b>）；权重有正有负求差值 → 找出明暗突变轮廓（<b>边缘检测与锐化</b>）！这正是 Ch 11 CNN 卷积层的数学前身！</p>
+</callout>
+
+<hr/>
+
+<h1>一、数字图像表示与色彩空间</h1>
+
+<h2>1.1 图像的数字矩阵表示</h2>
+<ul>
+  <li><b>灰度图像（Grayscale / Intensity Image）</b>：二维矩阵 <latex>I(x, y) ∈ ℝ^(H × W)</latex>，每个元素（像素 Pixel）代表该位置的光强/亮度（通常归一化为 <code>[0, 1]</code> 或 8-bit 整数 <code>0–255</code>）。</li>
+  <li><b>彩色图像（Color Image）</b>：三维张量 <latex>ℝ^(H × W × 3)</latex>，由三个通道（如 R、G、B）叠加而成。</li>
+</ul>
+
+<img path="@./机器学习/飞书导入文档/figs_ch10/ch10_s007_1.png" caption="图 10-1：光栅图像（像素矩阵）数值表示（源自 SMIL Ch 10 Slide 7）"/>
+
+<h2>1.2 四大常见色彩空间对比（概念选择）</h2>
+<table>
+  <thead>
+    <tr>
+      <th>色彩空间</th>
+      <th>通道组成</th>
+      <th>核心特点与应用场景</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><b>RGB</b></td><td>Red, Green, Blue</td><td>最常用的显示与采集色彩空间，但三通道高度耦合（亮度与色彩混在一起）。</td></tr>
+    <tr><td><b>HSV</b></td><td>Hue（色相）、Saturation（饱和度）、Value（明度）</td><td><b>直观（Intuitive）</b>，符合人类对颜色的直觉描述，便于按颜色分割目标。</td></tr>
+    <tr><td><b>YCbCr</b></td><td>Y（亮度 Luminance）、Cb/Cr（色度 Chrominance）</td><td>将亮度与色度解耦，广泛应用于 JPEG 压缩、视频编码与肤色检测。</td></tr>
+    <tr><td><b>CIE L*a*b*</b></td><td>L*（明度）、a*（红绿）、b*（黄蓝）</td><td><b>感知均匀（Perceptually uniform）</b>色彩空间，空间中的欧氏距离近似人眼感知色差。</td></tr>
+  </tbody>
+</table>
+
+<h2>1.3 常见图像处理任务与计算机视觉难点</h2>
+<ul>
+  <li><b>经典任务</b>：图像去噪（Denoising）、图像增强（Enhancement）、图像修复（Inpainting）、纹理合成（Texture Synthesis）、图像分类、目标检测、语义分割。</li>
+  <li><b>为什么计算机视觉很难（Why CV is Hard?）</b>：从三维世界投影到二维图像丢失了深度信息，反推三维场景是典型的<b>不适定逆问题（Inverse Problem）</b>；同时受光照变化、视角形变、遮挡、尺度变化与背景杂乱等因素干扰。</li>
+</ul>
+
+<hr/>
+
+<h1>二、空间域图像滤波与二维卷积（衔接 Ch 11 CNN！）</h1>
+
+<h2>2.1 线性滤波（Correlation）与卷积（Convolution）</h2>
+<ul>
+  <li><b>线性滤波定义</b>：对图像中每个像素，用大小为奇数（如 <latex>3×3, 5×5, 7×7</latex>）的滤波模板（Mask / Kernel）覆盖其局部邻域，计算像素值的<b>加权线性组合</b>作为输出新像素。</li>
+  <li><b>核心数学性质（Slide 89）</b>：
+    <ol>
+      <li><b>线性性（Linearity）</b>：<latex>filter(f₁ + f₂) = filter(f₁) + filter(f₂)</latex></li>
+      <li><b>平移不变性（Shift Invariance）</b>：无论目标出现在图像哪个位置，滤波器行为完全一致：<latex>filter(shift(f)) = shift(filter(f))</latex>（这正是 CNN 权值共享赋予的优良特性！）。</li>
+    </ol>
+  </li>
+  <li><b>Filtering（互相关）vs. Convolution（严格数学卷积）</b>：数学上的二维卷积需先把滤波核<b>水平与垂直翻转 180°</b>再滑动点积；当核上下左右对称时（如 Box/Gaussian 核），二者完全等价（深度学习框架中的“卷积层”实际实现多为不翻转的互相关）。</li>
+</ul>
+
+<img path="@./机器学习/飞书导入文档/figs_ch10/ch10_s088_1.png" caption="图 10-2：二维滤波（互相关）与严格卷积的公式对比（源自 SMIL Ch 10 Slide 88）"/>
+
+<h2>2.2 四大经典滤波核及其效果对照表</h2>
+<table>
+  <thead>
+    <tr>
+      <th>滤波器类型</th>
+      <th>典型核结构</th>
+      <th>功能与频域含义</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><b>盒式/均值滤波（Box Filter）</b></td><td>全 1 矩阵乘以 <latex>1/9</latex>（权值和为 1）</td><td>用邻域像素平均值替代中心像素，<b>平滑图像、去除噪声</b>，但会模糊尖锐边缘且易出现块状伪影。</td></tr>
+    <tr><td><b>高斯滤波（Gaussian Filter）</b></td><td>中心权重大、越往边缘权重按高斯钟形衰减至接近 0</td><td><b>空间加权平均（低通滤波器 Low-pass Filter）</b>：滤除高频噪声与细节，平滑效果远比 Box Filter 自然。</td></tr>
+    <tr><td><b>锐化滤波（Sharpening）</b></td><td>原图 + (原图 − 平滑图)，如中心 5、四邻域 -1</td><td>增强高频细节与边缘对比度，使图像更清晰。</td></tr>
+    <tr><td><b>边缘检测核（Edge / Sobel / Gradient）</b></td><td>如水平 <code>[-1, 0, 1]</code>、垂直 <code>[-1, -2, -1; 0, 0, 0; 1, 2, 1]</code>（权值和为 0）</td><td>计算相邻像素差分，突出灰度剧烈变化处（垂直/水平边缘）。</td></tr>
+  </tbody>
+</table>
+
+<img path="@./机器学习/飞书导入文档/figs_ch10/ch10_s093_1.png" caption="图 10-3：高斯低通滤波去除高频分量实现自然平滑（源自 SMIL Ch 10 Slide 93）"/>
+
+<h2>2.3 两大实用工程细节（课件 Slide 94–98）</h2>
+<ol>
+  <li><b>高斯滤波的可分离性（Separability of Gaussian Filter）</b>：二维 <latex>k × k</latex> 高斯核可以分解为<b>一个 <latex>k × 1</latex> 纵向一维核与一个 <latex>1 × k</latex> 横向一维核的卷积</b>！对每像素的乘法次数从 <b><latex>O(k²)</latex> 骤降至 <latex>O(2k)</latex></b>，极大加速计算！</li>
+  <li><b>边界处理（Padding near the edge）</b>：当滤波窗口滑到图像边缘会超出边界，常见填充策略包括：<b>零填充（Zero Padding，CNN 最常用）</b>、边界像素复制（Clamp/Replicate）、镜像反射（Reflect/Wrap）。</li>
+</ol>
+
+<callout background-color="light-purple" emoji="🧪">
+  <p><b>今年实验联动（实验四 &amp; 实验六）</b>：实验四采用经典计算机视觉手工特征（<b>积分图 + Haar 矩形差分特征</b>，本质是矩形盒滤波加速）配 AdaBoost 检测人脸；实验六则升级为深度学习端到端 <b>MTCNN 图像金字塔 + 卷积级联检测</b>，完整体现了从传统图像处理到深度视觉的演进！</p>
+</callout>

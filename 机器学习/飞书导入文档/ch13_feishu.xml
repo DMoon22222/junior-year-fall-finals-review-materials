@@ -1,0 +1,169 @@
+<title>机器学习 Ch 13 — 强化学习、Bellman 方程与 ChatGPT 原理（飞书导入版）</title>
+
+<callout background-color="light-blue" emoji="📌">
+  <p><b>本篇覆盖范围与考情定位</b></p>
+  <ul>
+    <li><b>资料来源</b>：SMIL 课程课件 <code>13 reinforcement learning-v7-20231106.pptx</code>（62 页）+ 飞书讲义（四）第十三章 + 2024 真题与考纲重点表。</li>
+    <li><b>考情定位（重要度 ★★★★★，概念与公式必考大户！）</b>：历年考纲明确说明<b>“强化学习的所有复杂推导不考（范围到 Slide 38）”</b>，但以下几个核心点几乎<b>年年必考</b>：① <b>ChatGPT / LLM 训练三个阶段与 RLHF</b>；② <b>Agent-Environment 交互循环图</b>；③ <b>强化学习与监督学习的四大本质区别</b>；④ <b>MP / MRP / MDP 与折扣因子 γ 的作用</b>；⑤ <b>Bellman 方程（必背！）及 DP / MC / TD 三种求解思路</b>；⑥ 策略梯度基本思想与 AlphaGo 架构概念。</li>
+  </ul>
+</callout>
+
+<callout background-color="light-green" emoji="💡">
+  <p><b>小白通俗导读（Intuitive Overview）</b></p>
+  <p>监督学习像老师手把手批改作业（每题都有标准答案），而<b>强化学习（Reinforcement Learning）</b>像训练一只小狗或让 AI 下围棋：没有标准答案，只有<b>智能体（Agent）</b>在<b>环境（Environment）</b>里不断试错——做出一个<b>动作（Action）</b>，环境变到下一个<b>状态（State）</b>并给一个标量打分（<b>奖励 Reward</b>，可能下完 100 步棋才知道输赢！）。智能体的终极目标不是贪图眼前小利，而是学会一套<b>策略（Policy）</b>让未来的<b>长期累计折扣回报（Return）最大化</b>！大名鼎鼎的 ChatGPT 也是靠最后一步<b>人类反馈强化学习（RLHF）</b>才变得如此懂人话！</p>
+</callout>
+
+<hr/>
+
+<h1>一、ChatGPT / 大模型训练三阶段与 RLHF（必考大点！）</h1>
+
+<p>现代大语言模型（如 ChatGPT）的底层训练分为经典的<b>三个递进阶段</b>（类比人类成长的三个时期，课件 Slide 3 原图必记！）：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>训练阶段</th>
+      <th>名称（中/英）</th>
+      <th>核心机制与学习范式</th>
+      <th>通俗类比</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>阶段一（SFT）</b></td>
+      <td><b>监督微调 / 监督训练（Supervised Fine-Tuning）</b></td>
+      <td>收集海量“问题-人类高质量示范回答”标注对，用<b>有监督学习</b>训练初始策略模型，让模型学会基本对话格式与知识表达。</td>
+      <td>0–3 岁：家长手把手教说话认字</td>
+    </tr>
+    <tr>
+      <td><b>阶段二（RM）</b></td>
+      <td><b>奖励模型训练（Reward Modeling）</b></td>
+      <td>让模型对同一问题生成多个回答，由<b>人类标注员对回答质量排序打分</b>，训练一个<b>奖励模型（Reward Model）</b>来模拟人类价值判断并输出标量奖励值。</td>
+      <td>3–12 岁：学会什么是“好”什么是“坏”的评价标准</td>
+    </tr>
+    <tr>
+      <td><b>阶段三（RL / PPO）</b></td>
+      <td><b>基于人类反馈的强化学习（RLHF）</b></td>
+      <td>将大模型视为 Agent、奖励模型作为反馈环境，利用<b>强化学习（如 PPO 策略优化）</b>不断生成回答并根据奖励模型打分迭代优化策略，使输出更符合人类偏好（有用、诚实、无害）。</td>
+      <td>12 岁以上：在社会反馈中自主试错自我进化</td>
+    </tr>
+  </tbody>
+</table>
+
+<img path="@./机器学习/飞书导入文档/figs_ch13/ch13_s003_2.png" caption="图 13-1：ChatGPT 三阶段训练与 RLHF 流程图（SMIL Ch 13 Slide 3 — 期末必考图！）"/>
+
+<hr/>
+
+<h1>二、强化学习核心框架与四大特征（必考！）</h1>
+
+<h2>2.1 Agent-Environment 交互循环（考纲点名必看图！）</h2>
+<p>在每个时间步 <latex>t</latex>，智能体（Agent）与环境（Environment）完成一次闭环交互：</p>
+<ul>
+  <li><b>智能体（Agent）</b>：接收当前观测/状态 <latex>O_t / S_t</latex> 和上一动作带来的标量奖励 <latex>R_t</latex>，根据策略 <latex>π(a_t | s_t)</latex> 做出动作 <latex>A_t</latex>；</li>
+  <li><b>环境（Environment）</b>：接收动作 <latex>A_t</latex>，转移到下一状态 <latex>S_{t+1}</latex>，并反馈新的观测 <latex>O_{t+1}</latex> 与奖励 <latex>R_{t+1}</latex>；</li>
+  <li>由此形成一条<b>轨迹（Trajectory）</b>：<latex>τ = (s₁, a₁, r₁, s₂, a₂, r₂, …, s_T, a_T, r_T)</latex>。</li>
+</ul>
+
+<img path="@./机器学习/飞书导入文档/figs_ch13/ch13_s007_1.png" caption="图 13-2：强化学习 Agent 与 Environment 交互循环图（SMIL Ch 13 Slide 7 — 考纲点名必看图！）"/>
+
+<h2>2.2 强化学习与监督学习的四大本质区别（高频简答/选择！）</h2>
+<ol>
+  <li><b>没有监督老师，只有标量奖励信号</b>（There is no supervisor, only a reward signal）。</li>
+  <li><b>反馈是延迟的，而非即时的</b>（Feedback is delayed, not instantaneous——如围棋往往要走完上百手才知胜负）。</li>
+  <li><b>时间序列极其重要，样本非独立同分布（Non-i.i.d.）</b>（Sequential, non-i.i.d. data）。</li>
+  <li><b>智能体的动作会直接改变后续接收到的数据分布</b>（Agent's actions affect the subsequent data it receives）。</li>
+</ol>
+
+<img path="@./机器学习/飞书导入文档/figs_ch13/ch13_s012_1.png" caption="图 13-3：强化学习区别于其他机器学习范式的四大特征（源自 SMIL Ch 13 Slide 12）"/>
+
+<hr/>
+
+<h1>三、马尔可夫决策过程（MDP）与 Bellman 方程（必考！）</h1>
+
+<h2>3.1 从马尔可夫链到 MDP 的三级递进</h2>
+<table>
+  <thead>
+    <tr>
+      <th>模型名称</th>
+      <th>数学元组</th>
+      <th>核心含义</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>马尔可夫过程 / 链（MP / Markov Chain）</b></td>
+      <td><latex>⟨S, P⟩</latex></td>
+      <td>满足<b>马尔可夫性质（无后效性）</b>：给定当前状态，未来状态与过去历史条件独立：<latex>P(S_{t+1} | S_t) = P(S_{t+1} | S₁, …, S_t)</latex>；<latex>P</latex> 为状态转移概率矩阵。</td>
+    </tr>
+    <tr>
+      <td><b>马尔可夫奖励过程（MRP）</b></td>
+      <td><latex>⟨S, P, R, γ⟩</latex></td>
+      <td>在马尔可夫链上加上<b>奖励函数 R</b> 与<b>折扣因子 γ ∈ [0, 1]</b>。</td>
+    </tr>
+    <tr>
+      <td><b>马尔可夫决策过程（MDP）</b></td>
+      <td><latex>⟨S, A, P, R, γ⟩</latex></td>
+      <td>在 MRP 基础上加入智能体的<b>动作集合 A</b>，状态转移与奖励均取决于当前状态和所选动作！</td>
+    </tr>
+  </tbody>
+</table>
+
+<img path="@./机器学习/飞书导入文档/figs_ch13/ch13_s022_2.png" caption="图 13-4：马尔可夫决策过程（MDP）定义元组（源自 SMIL Ch 13 Slide 22）"/>
+
+<h2>3.2 累计回报（Return）与折扣因子 <latex>γ</latex></h2>
+<latex>累计折扣回报（Return）：   G_t = R_{t+1} + γ R_{t+2} + γ² R_{t+3} + … = ∑_{k=0}^∞ γᵏ R_{t+k+1}</latex>
+<ul>
+  <li><b>为什么必须引入折扣因子 <latex>γ ∈ [0, 1]</latex>？（高频选择/简答！）</b>：
+    <ol>
+      <li>数学上极其方便，<b>避免循环马尔可夫过程中的累计回报发散至无穷大</b>，保证动态规划迭代收敛；</li>
+      <li>反映未来的不确定性（金融/现实中“眼前的奖励比遥远未来的奖励更有价值”）；</li>
+      <li>调节远视程度：<latex>γ = 0</latex> 表示彻底“短视”（只看即时奖励），<latex>γ → 1</latex> 表示“极具远见”（同等看重长期回报）。</li>
+    </ol>
+  </li>
+</ul>
+
+<h2>3.3 ★ 状态价值函数与 Bellman 方程（考纲点名必背！）</h2>
+<p><b>状态价值函数 <latex>v(s)</latex></b> 定义为从状态 <latex>s</latex> 出发的期望累计回报：<latex>v(s) = E[ G_t | S_t = s ]</latex>。<b>Bellman 方程的核心美妙之处在于把长期价值递归拆解为“即时奖励 + 折扣后的下一状态价值”</b>：</p>
+
+<latex>MRP 的 Bellman 方程：
+  v(s) = E[ R_{t+1} + γ · v(S_{t+1}) | S_t = s ] = R_s + γ ∑_{s' ∈ S} P_{ss'} · v(s')
+
+矩阵简洁形式：
+  v = R + γ P v     ⟹   闭式解（仅限小规模且已知 P）：  v = (I − γ P)⁻¹ R
+
+MDP 策略 π 下的 Bellman 期望方程：
+  v_π(s) = ∑_{a ∈ A} π(a | s) · [ R_s^a + γ ∑_{s' ∈ S} P_{ss'}^a · v_π(s') ]</latex>
+
+<img path="@./机器学习/飞书导入文档/figs_ch13/ch13_s027_1.png" caption="图 13-5：Bellman 方程递归分解公式（SMIL Ch 13 Slide 27 — 必背！）"/>
+
+<h2>3.4 求解 Bellman 方程的四大方法对比（概念选择/填空）</h2>
+<table>
+  <thead>
+    <tr>
+      <th>求解方法</th>
+      <th>是否需已知环境模型 P</th>
+      <th>核心机制与适用场景</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><b>直接矩阵求逆</b></td><td>需要</td><td><latex>v = (I − γP)⁻¹ R</latex>，复杂度 <latex>O(n³)</latex>，仅适用于状态数极小的已知 MRP。</td></tr>
+    <tr><td><b>动态规划（Dynamic Programming, DP）</b></td><td>需要</td><td>像“填表”一样基于 Bellman 方程迭代更新（策略评估/价值迭代），利用子问题重叠。</td></tr>
+    <tr><td><b>蒙特卡洛评估（Monte-Carlo, MC）</b></td><td><b>无需模型（Model-free）</b></td><td>让智能体跑完<b>一整局完整轨迹（Complete Episode）</b>，直接用大量采样轨迹的平均回报 <latex>G_t</latex> 估计价值（无偏但方差大，无法用于永不终止任务）。</td></tr>
+    <tr><td><b>时序差分学习（Temporal-Difference, TD）</b></td><td><b>无需模型（Model-free）</b></td><td>结合 MC 与 DP 优点：<b>不必等整局结束，每走一步就用下一状态的当前估计值自举（Bootstrap）更新</b>：<latex>V(S_t) ← V(S_t) + α [ R_{t+1} + γ V(S_{t+1}) − V(S_t) ]</latex>（括号内称 <b>TD Error</b>）。</td></tr>
+  </tbody>
+</table>
+
+<hr/>
+
+<h1>四、策略梯度（Policy Gradient）与 AlphaGo 概念</h1>
+
+<h2>4.1 策略梯度基本思想（只考概念，不考推导！）</h2>
+<ul>
+  <li>用参数化神经网络 <latex>π_θ(a | s)</latex> 直接表示策略，定义目标函数 <latex>J(θ) = E_{τ ~ π_θ}[ R(τ) ]</latex>（期望轨迹总回报）。</li>
+  <li>与监督学习“梯度下降最小化损失”相反，强化学习采用<b>梯度上升（Gradient Ascent）最大化期望回报</b>：<latex>θ ← θ + α ∇_θ J(θ)</latex>——直观含义是：<b>提高带来高回报轨迹中动作的发生概率，压低低回报动作的概率</b>！</li>
+</ul>
+
+<h2>4.2 AlphaGo 核心组成速记（考点集合提及）</h2>
+<ul>
+  <li>结合了<b>监督学习策略网络（SL Policy Network，模仿人类棋谱）</b>、<b>强化学习策略网络（RL Policy Network，通过自我对弈 Self-play 进化）</b>、<b>价值网络（Value Network，评估盘面胜率）</b>，并在实战落子时通过<b>蒙特卡洛树搜索（MCTS）</b>高效缩减搜索分支！</li>
+</ul>

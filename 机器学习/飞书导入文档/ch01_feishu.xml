@@ -1,0 +1,168 @@
+<title>机器学习 Ch 01 — 机器学习基础、概率论与信息论（飞书导入版）</title>
+
+<callout background-color="light-blue" emoji="📌">
+  <p><b>本篇覆盖范围与考情定位</b></p>
+  <ul>
+    <li><b>资料来源</b>：SMIL 课程课件 <code>1 Basics of Machine Learning-V1-2023.pptx</code>（37 页）+ 飞书速通讲义（一）第一章 + 2024 历年真题回忆。</li>
+    <li><b>考情定位（重要度 ★★★）</b>：主要出现在<b>选择题、判断题与填空题</b>中，属于“送分保底区”。核心考点集中在<b>机器学习三要素、三大范式区分（监督/无监督/强化学习）、条件概率与贝叶斯公式、MLE 与 MAP 的关系、信息量与信息熵定义</b>。</li>
+  </ul>
+</callout>
+
+<callout background-color="light-green" emoji="💡">
+  <p><b>小白通俗导读（Intuitive Overview）</b></p>
+  <p>传统编程是人类把“规则（程序）”写死，电脑吃进数据吐出结果；而<b>机器学习（Machine Learning）</b>反过来——人类给电脑喂大量“数据 + 答案”，让电脑自己总结出背后的“规律（模型）”。整个过程可以概括为三件事：拿什么学（<b>Data 数据</b>）、用什么函数拟合（<b>Model 模型</b>）、怎么打分纠错（<b>Loss 损失函数</b>）。而<b>概率论</b>帮我们处理世界的不确定性，<b>信息论（熵）</b>帮我们衡量“一件事情有多令人意外/数据有多混乱”——后面 Ch 04 交叉熵和 Ch 06 决策树全靠它打底！</p>
+</callout>
+
+<hr/>
+
+<h1>一、机器学习核心概念与三要素</h1>
+
+<h2>1.1 传统编程 vs. 机器学习</h2>
+<table>
+  <thead>
+    <tr>
+      <th>范式</th>
+      <th>输入（Input）</th>
+      <th>核心处理</th>
+      <th>输出（Output）</th>
+      <th>典型例子</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><b>传统编程（Traditional Programming）</b></td><td>数据（Data）+ 人工规则程序（Program）</td><td>计算机按固定逻辑执行</td><td>结果（Output）</td><td>冒泡排序、税率计算器</td></tr>
+    <tr><td><b>机器学习（Machine Learning）</b></td><td>数据（Data）+ 期望结果（Labels/Feedback）</td><td>算法自动优化参数</td><td>学得的规则/模型（Model/Program）</td><td>房价预测、猫狗识别、围棋 AI</td></tr>
+  </tbody>
+</table>
+
+<h2>1.2 机器学习三要素（必考基础）</h2>
+<p>几乎所有机器学习系统都由三个核心部分构成（对应课件与飞书讲义）：</p>
+<ol>
+  <li><b>数据（Data）</b>：用于学习与评估的输入样本集合（图像、文本、表格、音频、序列等），通常用列向量 <latex>x ∈ ℝᵐ</latex> 表示单个样本。</li>
+  <li><b>模型（Model / Function）</b>：从输入到输出的映射函数族（假设空间 Hypothesis Space）<latex>f(x; w)</latex>，例如线性模型、决策树、神经网络。</li>
+  <li><b>损失函数 / 评估准则（Loss Function / Model Evaluation）</b>：用数学方式定量评价模型预测 <latex>ŷ</latex> 与真实值 <latex>y</latex> 的偏差；损失越小说明拟合越好。课程重点学习的三大分类损失为：<b>铰链损失（Hinge Loss，SVM）</b>、<b>逻辑损失（Logistic Loss，LR）</b>、<b>多分类交叉熵损失（Softmax Loss）</b>，以及回归中的<b>均方误差（MSE / Least Squares Loss）</b>。</li>
+</ol>
+
+<img path="@./机器学习/飞书导入文档/figs_ch01/ch01_s009_1.png" caption="图 1-1：机器学习宏观架构图（源自 SMIL Ch 01 Slide 9）"/>
+
+<h2>1.3 机器学习三大主要分类（高频选择/填空）</h2>
+<table>
+  <thead>
+    <tr>
+      <th>学习范式</th>
+      <th>英文名称</th>
+      <th>数据特征</th>
+      <th>学习目标</th>
+      <th>经典算法与案例</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>有监督学习</b></td>
+      <td>Supervised Learning</td>
+      <td>有标记数据 <latex>D = {(xᵢ, yᵢ)}</latex></td>
+      <td>学习输入到标签的映射（回归：连续值；分类：离散类）</td>
+      <td>线性回归（预测房价/GPA）、SVM、逻辑回归、决策树、CNN（猫狗识别）</td>
+    </tr>
+    <tr>
+      <td><b>无监督学习</b></td>
+      <td>Unsupervised Learning</td>
+      <td>无标记数据 <latex>D = {xᵢ}</latex></td>
+      <td>发掘数据内在隐藏结构、分布或低维表示</td>
+      <td>K-Means 聚类、层次聚类（HAC）、PCA 降维（文档归类、图像分割）</td>
+    </tr>
+    <tr>
+      <td><b>强化学习</b></td>
+      <td>Reinforcement Learning</td>
+      <td>交互轨迹（无标准答案，只有标量奖励）</td>
+      <td><b>Agent（智能体）</b>在<b>环境</b>中根据<b>状态</b>采取<b>行为</b>，最大化长期累积<b>奖励</b></td>
+      <td>AlphaGo 下围棋、AI 玩游戏、ChatGPT RLHF 对齐</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr/>
+
+<h1>二、机器学习中的概率论基础</h1>
+
+<h2>2.1 三大概率与两条基本规则</h2>
+<ul>
+  <li><b>联合概率（Joint Probability）</b>：<latex>P(X, Y)</latex>，表示事件 X 和 Y 同时发生的概率。</li>
+  <li><b>边缘概率（Marginal Probability）</b>：<latex>P(X)</latex>，在不考虑其他变量取值的情况下，X 单独发生的概率。</li>
+  <li><b>条件概率（Conditional Probability）</b>：<latex>P(Y | X)</latex>，在已知 X 发生的前提下，Y 发生的概率。</li>
+</ul>
+
+<latex>求和规则（Sum Rule / 边缘化）：   P(X) = ∑_Y P(X, Y)   （连续变量则改为积分 ∫ p(x, y) dy）
+乘法规则（Product Rule）：        P(X, Y) = P(Y | X) · P(X) = P(X | Y) · P(Y)</latex>
+
+<img path="@./机器学习/飞书导入文档/figs_ch01/ch01_s015_1.jpg" caption="图 1-2：概率论基础——联合概率与边缘概率（源自 SMIL Ch 01 Slide 15）"/>
+
+<h2>2.2 贝叶斯定理（Bayes' Theorem）与核心术语</h2>
+<p>由乘法规则联立 <latex>P(Y | X) · P(X) = P(X | Y) · P(Y)</latex> 直接得到<b>贝叶斯公式</b>：</p>
+<latex>P(h | D) = [ P(D | h) · P(h) ] / P(D)</latex>
+
+<table>
+  <thead>
+    <tr>
+      <th>符号</th>
+      <th>术语名称（中/英）</th>
+      <th>通俗含义（以医疗诊断为例）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><latex>P(h)</latex></td><td><b>先验概率（Prior）</b></td><td>在没有观测到任何新证据（如化验单/牙痛症状）之前，相信假设 h（患某病）成立的概率。</td></tr>
+    <tr><td><latex>P(D | h)</latex></td><td><b>似然（Likelihood）</b></td><td>假设 h 成立的前提下，观测到当前数据 D（出现牙痛症状）的概率。</td></tr>
+    <tr><td><latex>P(h | D)</latex></td><td><b>后验概率（Posterior）</b></td><td>观测到新证据 D 之后，修正后相信假设 h 成立的概率（<b>先验 × 似然 ∝ 后验</b>）。</td></tr>
+    <tr><td><latex>P(D)</latex></td><td><b>证据 / 边缘概率（Evidence）</b></td><td>归一化常数 <latex>∑_h P(D|h)P(h)</latex>，与具体假设 h 无关。</td></tr>
+  </tbody>
+</table>
+
+<img path="@./机器学习/飞书导入文档/figs_ch01/ch01_s020_1.png" caption="图 1-3：贝叶斯定理核心组成（源自 SMIL Ch 01 Slide 20）"/>
+
+<h2>2.3 最大似然估计（MLE）vs. 最大后验估计（MAP）</h2>
+<ul>
+  <li><b>最大似然估计（MLE, Maximum Likelihood Estimation）</b>：只看数据本身，寻找使观测数据出现概率最大的参数 <latex>θ</latex>：
+    <latex>θ_MLE = argmax_θ P(D | θ) = argmax_θ ∑ᵢ log P(xᵢ | θ)</latex>
+  </li>
+  <li><b>最大后验估计（MAP, Maximum A Posteriori Estimation）</b>：在 MLE 基础上引入参数的<b>先验分布 P(θ)</b>：
+    <latex>θ_MAP = argmax_θ P(θ | D) = argmax_θ P(D | θ) · P(θ) = argmax_θ [ log P(D | θ) + log P(θ) ]</latex>
+  </li>
+</ul>
+
+<callout background-color="light-yellow" emoji="⚠️">
+  <p><b>高频考题联系（MLE、MAP 与正则化的统一视角）</b></p>
+  <ul>
+    <li>当 MAP 中采用<b>均匀先验（Uniform Prior）</b>，即 <latex>P(θ) = const</latex> 时，<b>MAP 退化为 MLE</b>！</li>
+    <li>在 MAP 中，若对权重 <latex>w</latex> 施加<b>高斯先验（Gaussian Prior）</b>，等价于在损失函数中加入 <b>L2 正则化</b>；若施加<b>拉普拉斯先验（Laplace Prior）</b>，等价于加入 <b>L1 正则化</b>！</li>
+  </ul>
+</callout>
+
+<img path="@./机器学习/飞书导入文档/figs_ch01/ch01_s032_1.png" caption="图 1-4：MLE 与 MAP 的对比关系（源自 SMIL Ch 01 Slide 32）"/>
+
+<hr/>
+
+<h1>三、信息论基础：自信息与信息熵</h1>
+
+<h2>3.1 自信息（Self-Information / Information Content）</h2>
+<p>一个事件越罕见（概率 <latex>P(A)</latex> 越小），它一旦发生所包含的信息量（“惊讶程度”）就越大：</p>
+<latex>I(A) = −log_b P(A) = log_b (1 / P(A))</latex>
+<ul>
+  <li>当基底 <latex>b = 2</latex> 时，单位为 <b>bit（比特）</b>（决策树 ID3 默认以 2 为底）；当 <latex>b = e</latex> 时，单位为 <b>nat（奈特）</b>。</li>
+  <li><b>通俗举例（飞书讲义经典梗）</b>：“某国乒乓球队输球”概率极小，一旦发生 <latex>I(A)</latex> 极大（大新闻）；“必然事件” <latex>P(A)=1</latex> 则 <latex>I(A)=0</latex>（毫无新信息）。</li>
+</ul>
+
+<h2>3.2 信息熵（Entropy）</h2>
+<p><b>熵（Entropy）</b>是随机变量 <latex>X</latex> 信息量的<b>数学期望</b>（平均不确定度 / 混乱程度）：</p>
+<latex>H(X) = E[I(X)] = −∑ᵢ P(xᵢ) · log₂ P(xᵢ)</latex>
+<ul>
+  <li><b>核心性质</b>：① <latex>H(X) ≥ 0</latex>；② 当分布完全确定（某个事件概率为 1，其余为 0）时，<b>熵最小为 0</b>（最纯）；③ 当所有类别等概率（均匀分布，例如二分类 50%/50%）时，<b>熵达到最大值</b>（二分类最大熵为 <latex>log₂ 2 = 1</latex> bit，最混乱）。</li>
+  <li><b>后续章节衔接</b>：Ch 04 Softmax 多分类损失即<b>交叉熵（Cross-Entropy）</b>；Ch 06 ID3 决策树划分标准即<b>信息增益 = 划分前熵 − 划分后条件熵</b>。</li>
+</ul>
+
+<hr/>
+
+<h1>四、本章高频客观题速测</h1>
+<ol>
+  <li><b>【单选】</b>机器学习系统通常由哪三个基本组成部分构成？<br/><b>答</b>：<b>数据（Data）、模型（Model / Function）、损失函数（Loss Function / Evaluation）</b>。</li>
+  <li><b>【判断】</b>在 MAP（最大后验估计）中，如果参数的先验分布为均匀分布，那么 MAP 估计结果与 MLE（最大似然估计）完全等价。<br/><b>答</b>：<b>正确（True）</b>。因为常数先验不改变 argmax 的位置。</li>
+  <li><b>【填空】</b>某二分类数据集正负样本比例为 1:1 时，其信息熵为 ______ bit；当所有样本全为正例时，信息熵为 ______ bit。<br/><b>答</b>：<b>1</b>；<b>0</b>。</li>
+</ol>

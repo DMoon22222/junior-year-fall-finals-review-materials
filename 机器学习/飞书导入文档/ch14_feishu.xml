@@ -1,0 +1,124 @@
+<title>机器学习 Ch 14 — 正则化、防过拟合与数据增强专题（飞书导入版）</title>
+
+<callout background-color="light-blue" emoji="📌">
+  <p><b>本篇覆盖范围与考情定位（整合全书正则化 + 2025 真题高频点！）</b></p>
+  <ul>
+    <li><b>资料来源</b>：SMIL 课程课件 <code>14 Regularization_v1-2021.pptx</code>（24 页）+ 串联 Ch 02（RLS）、Ch 03（SVM）、Ch 04（LR）、Ch 05（λ 调优）、Ch 11（Dropout/BN）+ <b>2025 期末选择题原题（Data Augmentation &amp; 假设空间）</b>。</li>
+    <li><b>考情定位（重要度 ★★★★，贯穿全书的跨章节高频考点！）</b>：正则化在考纲中横跨讲义（一）（二）的二、三、四章，同时 <b>2025 真题专门考了“Data Augmentation 的特点与三种方法”以及“什么情况下不破坏假设空间”</b>！本专题帮你把所有抗过拟合手段一网打尽。</li>
+  </ul>
+</callout>
+
+<callout background-color="light-green" emoji="💡">
+  <p><b>小白通俗导读（Intuitive Overview）</b></p>
+  <p>模型容量太大、训练数据太少，就会“死记硬背噪点”发生<b>过拟合（Overfitting）</b>。给模型“治过拟合”有两大绝招：第一招叫<b>正则化（Regularization）</b>——在损失函数里给复杂参数贴“罚单”（L2 让所有权重变小更平滑，L1 直接把没用的特征权重罚成 0 做特征选择；Dropout 在训练时随机让一半神经元休假防过度依赖）；第二招叫<b>数据增强（Data Augmentation）</b>——既然真题不够刷，就把已有照片翻转、裁剪、旋转、微调亮度，低成本造出成倍的新训练样本，让模型见多识广！</p>
+</callout>
+
+<hr/>
+
+<h1>一、显式参数正则化：L1 vs. L2 正则化（必考对比！）</h1>
+
+<h2>1.1 统一数学框架</h2>
+<p>正则化通过在原始经验损失 <latex>L_data(w)</latex> 上叠加惩罚项 <latex>λ · Ω(w)</latex> 来约束模型复杂度（<latex>λ ≥ 0</latex> 为权衡超参数）：</p>
+<latex>min_w   J(w) = L_data(w) + λ · Ω(w)</latex>
+
+<table>
+  <thead>
+    <tr>
+      <th>对比维度</th>
+      <th>L2 正则化（Ridge / 岭回归 / Weight Decay）</th>
+      <th>L1 正则化（Lasso）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><b>惩罚项 <latex>Ω(w)</latex></b></td><td><latex>‖w‖₂² = ∑_j w_j²</latex>（平方和，常配系数 1/2）</td><td><latex>‖w‖₁ = ∑_j |w_j|</latex>（绝对值之和）</td></tr>
+    <tr><td><b>对权重的影响</b></td><td>将所有权重均匀向 0 收缩（权重衰减），但通常<b>不会精确等于 0</b></td><td><b>产生稀疏解（Sparse Solution）</b>：把不重要特征的权重精确压成 <b>0</b></td></tr>
+    <tr><td><b>核心作用</b></td><td>① 防止过拟合、平滑模型；② <b>在 RLS 中保证 <latex>(XᵀX + λI)</latex> 必然可逆！</b></td><td>兼具防过拟合与<b>自动特征选择（Feature Selection）</b>功能</td></tr>
+    <tr><td><b>贝叶斯先验视角（Ch 01 联动）</b></td><td>等价于对权重 <latex>w</latex> 施加零均值<b>高斯先验（Gaussian Prior）</b>的 MAP 估计</td><td>等价于对权重 <latex>w</latex> 施加<b>拉普拉斯先验（Laplace Prior）</b>的 MAP 估计</td></tr>
+    <tr><td><b>可导性</b></td><td>处处光滑可导，梯度为 <latex>λw</latex>（极为常用，Ch 02/03/04/09 标配）</td><td>在 <latex>w_j = 0</latex> 处不可导，需次梯度或坐标下降求解</td></tr>
+  </tbody>
+</table>
+
+<img path="@./机器学习/飞书导入文档/figs_ch14/ch14_s014_1.png" caption="图 14-1：正则化最小二乘（RLS）目标函数形式（源自 SMIL Ch 14 Slide 14）"/>
+
+<h2>1.2 正则化在全书各核心模型中的统一写法速查</h2>
+<ul>
+  <li><b>Ch 02 线性回归（RLS）</b>：<latex>L(w) = ‖y − Xw‖₂² + λ‖w‖₂²</latex>  ⟹  闭式解 <latex>w* = (XᵀX + λI)⁻¹ Xᵀy</latex></li>
+  <li><b>Ch 03 软间隔 SVM</b>：<latex>L(w) = (1/2)‖w‖₂² + C ∑ max(0, 1 − yᵢ(wᵀxᵢ + b))</latex>（注意：<b><latex>C</latex> 越大等价于 <latex>λ</latex> 越小</b>，正则化越弱、越易过拟合！）</li>
+  <li><b>Ch 04 逻辑回归 / Softmax</b>：<latex>L(w) = (λ/2)‖w‖₂² + (1/n) ∑ log(1 + exp(−yᵢ wᵀxᵢ))</latex></li>
+  <li><b>Ch 09 矩阵分解（MF）</b>：<latex>∑_{(u,i)∈Ω} (r_{ui} − p_uᵀ q_i)² + λ(‖P‖_F² + ‖Q‖_F²)</latex></li>
+</ul>
+
+<hr/>
+
+<h1>二、深度学习中的隐式与结构化正则化手段</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>技术名称</th>
+      <th>核心机制</th>
+      <th>抗过拟合原理与注意事项</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>Dropout（随机失活）</b></td>
+      <td>训练阶段每次前向传播以概率 <latex>p</latex> 随机将部分隐藏神经元置零；<b>测试推理阶段关闭 Dropout</b>（按 <latex>1−p</latex> 缩放或训练时 Inverted Dropout）。</td>
+      <td>打破神经元间的<b>共适应（Co-adapting）</b>，等价于同时训练大量共享权重的子网络并做集成平均！</td>
+    </tr>
+    <tr>
+      <td><b>Early Stopping（早停）</b></td>
+      <td>监控验证集损失 <latex>J_val</latex>，当验证误差不再下降反而连续上升时提前终止训练并回滚至最佳检查点。</td>
+      <td>在模型开始死记训练噪声之前及时刹车，几乎零额外成本。</td>
+    </tr>
+    <tr>
+      <td><b>Batch Normalization（BN）</b></td>
+      <td>按 mini-batch 统计均值与方差归一化中间层激活。</td>
+      <td>批统计量带来的轻微随机噪声起到附带正则化作用，并大幅加速深层训练。</td>
+    </tr>
+    <tr>
+      <td><b>参数共享（Parameter Sharing）</b></td>
+      <td>CNN 卷积核跨空间共享权重、RNN 跨时间步共享权重。</td>
+      <td>从架构先验上大幅缩减自由参数数量。</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr/>
+
+<h1>三、★ 数据增强（Data Augmentation — 2025 期末原题！）</h1>
+
+<callout background-color="light-orange" emoji="📝">
+  <p><b>【2025 真题原题回忆】Data Augmentation 的特点是什么？请列出三种 Data Augmentation 方法。</b></p>
+  <p><b>标准满分回答</b>：</p>
+  <ol>
+    <li><b>核心特点（Characteristics）</b>：
+      <ul>
+        <li><b>低成本扩充数据规模与多样性</b>：无需额外人工采集和重新标注，直接从现有训练样本合成新的有效训练样本；</li>
+        <li><b>语义标签不变性（Label-preserving）</b>：变换后的样本在语义上仍属于原类别（注意防翻车：例如手写数字 <code>6</code> 和 <code>9</code> 不可随意上下翻转！）；</li>
+        <li><b>显著抑制过拟合、增强泛化与不变性鲁棒性</b>：迫使模型学会对平移、尺度、旋转、光照等无关扰动保持不变，等价于一种隐式正则化。</li>
+      </ul>
+    </li>
+    <li><b>常见 Data Augmentation 方法（任选 3–5 种作答即可满分！）</b>：
+      <ul>
+        <li><b>几何变换类（图像最常用）</b>：① <b>随机水平/垂直翻转（Random Horizontal/Vertical Flip）</b>；② <b>随机裁剪与缩放（Random Crop &amp; Resize）</b>；③ <b>随机旋转与仿射/平移变换（Random Rotation / Translation）</b>；</li>
+        <li><b>色彩与噪声类</b>：④ <b>色彩抖动（Color Jitter：调整亮度、对比度、饱和度、色调）</b>；⑤ <b>添加随机高斯噪声 / 模糊（Gaussian Noise / Blur）</b>；</li>
+        <li><b>混合与遮挡类（进阶）</b>：⑥ <b>Random Erasing / Cutout（随机擦除遮挡块）</b>、<b>Mixup / CutMix（样本与标签线性混合）</b>；</li>
+        <li><b>文本/序列类（了解）</b>：同义词替换（Synonym Replacement）、随机插入/删除/交换词序、回译（Back-translation）。</li>
+      </ul>
+    </li>
+  </ol>
+</callout>
+
+<hr/>
+
+<h1>四、假设空间（Hypothesis Space）概念辨析（2025 选择题原题！）</h1>
+<ul>
+  <li><b>定义</b>：假设空间 <latex>ℋ</latex> 是模型在选定算法与架构后，所能表达的<b>所有候选函数 <latex>f(x; w)</latex> 的集合</b>（例如线性模型对应所有超平面，2 次多项式对应所有抛物面）。</li>
+  <li><b>什么情况下不会破坏/改变模型的假设空间？</b>
+    <ul>
+      <li><b>不会改变假设空间的操作</b>：更换优化算法（如 BGD → SGD / Adam）、调整学习率/批大小、增减训练样本或做数据增强、对损失函数做正数倍缩放或单调等价变形、对输入特征做可逆线性标准化（不改变线性函数族的表达能力）。</li>
+      <li><b>会改变/扩大/缩小假设空间的操作</b>：增减网络层数或隐藏单元数、更换多项式最高阶数、引入非线性核函数、对模型参数施加硬截断/剪枝约束。</li>
+    </ul>
+  </li>
+</ul>

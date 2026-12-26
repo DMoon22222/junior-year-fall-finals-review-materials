@@ -1,0 +1,236 @@
+<title>机器学习 Ch 00 — 考情总览、今年七大实验全解、历年真题与中英术语速查（飞书导入版）</title>
+
+<callout background-color="light-blue" emoji="📌">
+  <p><b>本篇覆盖范围（融合飞书考点表 + 2024/2025 历年真题回忆 + 今年 7 个本地实验 + 人工智能术语对照表）</b></p>
+  <ul>
+    <li><b>适用课程</b>：华南理工大学软件学院《机器学习》（谭明奎教授 SMIL 实验室全套 14 章 PPT）。</li>
+    <li><b>重要更新提醒</b>：原飞书讲义基于 2024 年 4 个实验编写，且缺少 Ch 09（推荐系统）、Ch 10（图像处理）和 Ch 14（正则化/数据增强专题）；本套资料已<b>完整补齐 Ch 01–Ch 14 全部 14 章</b>，并严格按照<b>今年实际完成的 7 个实验</b>更新了实验专题与 2025 开放题满分答题模板！</li>
+    <li><b>复习优先级排序</b>：<b>Ch 02/03/04（回归/SVM/LR/Softmax 梯度） &gt; Ch 05/06（验证/决策树/AdaBoost） &gt; Ch 11/13（CNN 计算/前反向传播/ChatGPT/Bellman） &gt; Ch 07/08（K-Means/HAC/PCA） &gt; Ch 01/09/10/12/14（概念与补漏）</b>。</li>
+  </ul>
+</callout>
+
+<callout background-color="light-green" emoji="💡">
+  <p><b>期末题型与拿分策略（一分钟摸清底牌）</b></p>
+  <p>期末卷面满分 100 分，常见题型为：<b>选择题 + 填空题 + 判断题 + 计算题（CNN 卷积/Padding/Stride、K-Means、神经网络前反向传播、AdaBoost/决策树、SVM/LR 梯度）+ 综合题 + 开放论述题（15 分，字多、分条、结合实验与优缺点对比即可拿高分！）</b>。平时 7 次实验报告全交 + 考前吃透计算模板与开放题，保底稳过、冲刺 85+ 非常现实。</p>
+</callout>
+
+<hr/>
+
+<h1>一、全课程 14 章考点分级与对应章节总表</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>章节</th>
+      <th>核心主题</th>
+      <th>重要度</th>
+      <th>高频题型与必考核心</th>
+      <th>对应今年实验</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><b>Ch 01</b></td><td>机器学习基础、概率论与信息论</td><td>★★★</td><td>三要素（Data/Model/Loss）、监督/无监督/强化学习、贝叶斯公式、MLE vs MAP、信息熵</td><td>—</td></tr>
+    <tr><td><b>Ch 02</b></td><td>线性回归与梯度下降</td><td>★★★★★</td><td><b>闭式解推导</b>、RLS 正则化最小二乘、梯度下降 5 步法、学习率影响、LIBSVM 格式</td><td><b>实验一</b>（Housing 闭式解 &amp; 手写 GD）</td></tr>
+    <tr><td><b>Ch 03</b></td><td>线性分类、SVM、SGD 与多分类</td><td>★★★★★</td><td>最大间隔、松弛变量、<b>Hinge Loss 与 SVM 梯度计算</b>、GD/SGD/MBGD/Adam/AdaGrad、OvR/OvO/DDAG/KNN/Label Tree</td><td><b>实验二</b>（Linear/RBF SVM 对比）</td></tr>
+    <tr><td><b>Ch 04</b></td><td>逻辑回归与 Softmax 回归</td><td>★★★★★</td><td>Sigmoid 性质、MLE 推导、<b>LR 梯度计算</b>、三大损失对比、<b>Softmax 函数与交叉熵求导</b>、L-Softmax/A-Softmax</td><td><b>实验二</b>（LR vs SVM 对比）</td></tr>
+    <tr><td><b>Ch 05</b></td><td>欠拟合、过拟合与交叉验证</td><td>★★★★★</td><td><b>Why We Need Validation（3 商业 + 3 数据科学理由）</b>、欠/过拟合对照表、Bias-Variance、K-Fold 选 λ</td><td><b>实验二</b>（5 折分层交叉验证）</td></tr>
+    <tr><td><b>Ch 06</b></td><td>决策树与集成学习（AdaBoost）</td><td>★★★★★</td><td><b>ID3 信息熵与信息增益手算</b>（打网球）、Bagging vs RF vs Boosting、<b>AdaBoost 必考手算</b>、GBDT 概念</td><td><b>实验四</b>（Haar + 手写 AdaBoost 人脸检测）</td></tr>
+    <tr><td><b>Ch 07</b></td><td>无监督学习与聚类（K-Means/HAC）</td><td>★★★★</td><td>距离度量、<b>K-Means Lloyd 手算（2025 12 分原题！）</b>、Elbow 选 K、HAC 4 种 linkage 与链式效应、维度灾难</td><td>—</td></tr>
+    <tr><td><b>Ch 08</b></td><td>主成分分析（PCA 降维）</td><td>★★★★</td><td>PCA 5 步法、最大方差拉格朗日推导、最小重构误差、协方差矩阵特征分解、与线性自编码器联系</td><td><b>实验三</b>（MNIST PCA 降维可视化与 SVM 加速）</td></tr>
+    <tr><td><b>Ch 09</b></td><td>推荐系统（协同过滤与矩阵分解）</td><td>★★★</td><td><b>Memory-based CF（User/Item）vs Model-based CF（MF）</b>（2024 真题考点）、ALS vs SGD 对比、MAE/RMSE</td><td>—</td></tr>
+    <tr><td><b>Ch 10</b></td><td>图像处理与计算机视觉基础</td><td>★★☆</td><td>像素矩阵、RGB/HSV/YCbCr/Lab 色彩空间、空间滤波 vs 卷积、Box/Gaussian/锐化/边缘滤波、可分离性</td><td><b>实验六</b>（MTCNN 人脸检测联动）</td></tr>
+    <tr><td><b>Ch 11</b></td><td>神经网络与卷积神经网络（CNN）</td><td>★★★★★</td><td><b>CNN 卷积/Padding/Stride/Pooling/FC 尺寸与数值手算</b>、<b>MLP+ReLU+Softmax 前反向传播（2025 15 分原题！）</b>、BN/ResNet</td><td><b>实验五</b>（NumPy MLP + PyTorch CNN）、<b>实验六</b>（MTCNN）</td></tr>
+    <tr><td><b>Ch 12</b></td><td>序列建模（RNN/Attention/Transformer）</td><td>★★★★</td><td>概念为主（不考 RNN 前反向推导）：长距离依赖、<b>RNN/LSTM/Transformer 优缺点对比（2025 6 分开放题！）</b>、Self-Attention 6 步与位置编码</td><td><b>实验七</b>（GRU + 全局注意力中译英）</td></tr>
+    <tr><td><b>Ch 13</b></td><td>强化学习与 ChatGPT 原理</td><td>★★★★★</td><td><b>ChatGPT 三阶段与 RLHF</b>、<b>Agent-Environment 交互图</b>、RL 与监督学习 4 大区别、MP/MRP/MDP、<b>Bellman 方程</b>、DP/MC/TD、AlphaGo</td><td>—</td></tr>
+    <tr><td><b>Ch 14</b></td><td>正则化与数据增强专题</td><td>★★★★</td><td>L1/L2 正则化、Dropout、Early Stopping、<b>Data Augmentation 特点与三种方法（2025 选择/简答原题！）</b>、假设空间不破坏条件</td><td>贯穿实验一～七防过拟合</td></tr>
+  </tbody>
+</table>
+
+<hr/>
+
+<h1>二、今年七大实验全景汇总（紧扣 2025 开放题 6 分必考！）</h1>
+
+<callout background-color="light-orange" emoji="⚠️">
+  <p><b>2025 期末开放题第一问原题（6 分）</b>：<em>“选取你做过的 7 个实验中的两个，写出：（1）实验名字；（2）具体描述实验；（3）你遇到的困难和解决方式。”</em></p>
+  <p><b>高分策略</b>：考前重点背熟下面 <b>2–3 个实验</b>的真实数据集、模型结构、关键定量指标（记住大概量级即可）以及 2 条技术困难与对应解法，考场上写满半页轻松拿满 6 分！</p>
+</callout>
+
+<table>
+  <thead>
+    <tr>
+      <th>实验编号</th>
+      <th>实验名称</th>
+      <th>数据集与划分</th>
+      <th>核心方法与实现</th>
+      <th>实测核心指标</th>
+      <th>高频困难与解决方式（答题素材）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>实验一</b></td>
+      <td>线性回归与梯度下降（Linear Regression &amp; GD）</td>
+      <td>LIBSVM Housing（506 样本 × 13 特征，80/20 划分）</td>
+      <td>NumPy 闭式解正规方程、单变量 RM 手写批量梯度下降（1000 轮）、sklearn 13 维线性回归对比</td>
+      <td>13 维闭式解与 sklearn 测试 MSE 均为 <code>24.29</code>；RM 单变量手写 GD 与库函数均为 <code>46.14</code></td>
+      <td>① 特征量纲差异大导致 GD 振荡/不收敛 → <b>仅在训练集拟合标准化参数再变换测试集</b>（防数据泄露）；② 学习率选择不当（0.001 未收敛、过大发散） → 对比 <code>α=0.1/0.01/0.001</code> 绘制损失曲线选型。</td>
+    </tr>
+    <tr>
+      <td><b>实验二</b></td>
+      <td>分类算法对比（Classification on Breast Cancer &amp; Iris）</td>
+      <td>LIBSVM Breast Cancer（二分类）与 Iris（三分类），70/30 分层划分 + 5 折交叉验证</td>
+      <td>Logistic Regression、Linear SVM、RBF SVM 超参数网格搜索与对比</td>
+      <td>Breast Cancer 三者测试准确率均为 <code>96.10%</code>（AUC <code>0.9918–0.9929</code>）；Iris 上 Linear SVM <code>93.33%</code>，LR 与 RBF SVM <code>91.11%</code></td>
+      <td>① 交叉验证中若全局标准化会导致验证集信息泄露 → <b>在每折内部独立拟合预处理 Pipeline</b>；② 过大的 C 或 γ 使训练准确率高但验证集过拟合 → 绘制验证曲线并用 5 折 CV 平衡泛化性能。</td>
+    </tr>
+    <tr>
+      <td><b>实验三</b></td>
+      <td>PCA 降维与可视化（PCA for MNIST Classification）</td>
+      <td>MNIST 均衡子集 1000 张（0–9 每类 100 张，28×28=784 维），700/300 分层划分</td>
+      <td>标准化后 PCA 特征分解、累计方差贡献率曲线、2D 散点可视化、降维前后 RBF SVM 精度与耗时对比</td>
+      <td>前 20 维保留 <code>48.41%</code> 方差，保留 <code>95%</code> 方差需 <code>171</code> 维；SVM 精度由 <code>83.00%</code> 微升至 <code>83.67%</code>，中位训练时间从 <code>67.66 ms</code> 降至 <code>29.21 ms</code>（提速 <code>2.32×</code>）</td>
+      <td>① 2D 投影仅保留少量方差导致数字类别重叠 → 通过累计方差曲线选择 95% 阈值（171 维）用于下游分类；② 计时受冷启动与系统抖动影响 → 采用预热 + 5 次交替运行取中位数。</td>
+    </tr>
+    <tr>
+      <td><b>实验四</b></td>
+      <td>基于 AdaBoost 算法的人脸检测（Haar + AdaBoost）</td>
+      <td>165 张 Yale B 人脸 + 100 张 CIFAR-10 非人脸（32×32），185 训练 / 80 验证</td>
+      <td>手写积分图（Integral Image）、2000 个 Haar-like 特征、加权决策树桩弱分类器、50 轮手写 AdaBoost + OpenCV 级联分类器对照</td>
+      <td>50 轮验证集 Precision <code>92.31%</code>、Recall <code>96.00%</code>、Accuracy <code>92.50%</code></td>
+      <td>① 逐像素重复计算 2000 个矩形特征极慢 → <b>引入积分图将矩形区域求和降至 O(1)</b>；② 单轮决策树桩阈值搜索易受权重归一化精度影响 → 排序后利用前缀和增量更新加权误差并严格归一化样本权重；③ OpenCV 级联在 32×32 裁图漏检且大图有误检 → 区分滑窗分类与整图多尺度检测场景。</td>
+    </tr>
+    <tr>
+      <td><b>实验五</b></td>
+      <td>MNIST 手写数字识别（手写 MLP vs PyTorch CNN）</td>
+      <td>MNIST 官方划分（60,000 训练 / 10,000 测试，28×28 灰度图）</td>
+      <td>NumPy 从零实现 784-128-10 MLP（手推前向、交叉熵与反向传播梯度） vs PyTorch CNN（卷积+池化+全连接+Adam）</td>
+      <td>手写 MLP 测试准确率 <code>90.78%</code>（参数量 <code>101,770</code>）；PyTorch CNN 测试准确率 <code>99.17%</code>（参数量仅 <code>28,938</code>）</td>
+      <td>① 手写 MLP 反向传播矩阵维度易错且 Softmax 易数值上溢 → <b>Softmax 输入减去行最大值（Log-Sum-Exp 稳定技巧）</b>并用梯度检查核对；② MLP 展平图像丢失空间局部相关性且参数冗余 → 改用 CNN 局部连接与权值共享，参数量降为约 1/3.5 而准确率提升 8.4%。</td>
+    </tr>
+    <tr>
+      <td><b>实验六</b></td>
+      <td>MTCNN 人脸检测与五点关键点定位</td>
+      <td>WIDER FACE（61 张留出验证集）+ CUHK 五点关键点人脸数据集</td>
+      <td>PyTorch 依次训练三级级联网络：PNet（12×12 全卷积提候选框）、RNet（24×24 筛选与边框回归）、ONet（48×48 精修框+五点定位）；分类用 BCE，框/点用 L2 损失</td>
+      <td>端到端验证 AP50 <code>24.80%</code>；ONet 五点关键点眼距归一化误差 NME <code>17.92%</code></td>
+      <td>① 三阶段样本高度依赖前级输出且同一原图裁剪易造成训练/验证泄露 → <b>严格按原图划分数据集</b>，并冻结前级网络动态生成后级难负样本；② 多任务（分类+边框+关键点）标注不全 → 按样本类型（正/负/部分/关键点）采用<b>掩码损失（Masked Loss）</b>联合优化。</td>
+    </tr>
+    <tr>
+      <td><b>实验七</b></td>
+      <td>GRU 注意力中译英（Seq2Seq + Global Attention）</td>
+      <td>课程中英平行语料 <code>eng-cmn.txt</code>（24,026 条，按规范化中文原句 7:3 划分，6,613 条测试）</td>
+      <td>PyTorch 搭建中文字符级 GRU 编码器 + 带全局注意力（Global Attention）的英文词级 GRU 解码器，Adam lr=0.002，hidden=128，贪心解码评估 BLEU-4</td>
+      <td>语料级 BLEU-4 <code>18.88</code>，平均平滑句级 BLEU-4 <code>18.28</code>，并绘制短句/长句/失败案例注意力热力图</td>
+      <td>① 同一中文原句对应多条英文参考译文，若随机按行划分会严重数据泄露 → <b>按规范化中文原句分组划分 7:3</b>，词表仅由训练集构建；② 长句编码易遗忘早期信息、低频词出现 OOV → 引入<b>全局注意力机制</b>动态对齐源端各时间步隐藏状态，并分析长度与未知词对 BLEU 的影响。</td>
+    </tr>
+  </tbody>
+</table>
+
+<callout background-color="light-purple" emoji="🏆">
+  <p><b>考场推荐背诵组合（2025 开放题 6 分万能满分模板）</b>：最推荐选 <b>实验五（NumPy 手写 MLP vs PyTorch CNN）</b> + <b>实验七（GRU 全局注意力中译英）</b>（或 <b>实验四 Haar+AdaBoost 人脸检测</b>），既能精准契合课程核心章节（Ch 06/11/12），又自带“参数量/精度/BLEU 数值对比 + 工程痛点与算法级解决方案”，阅卷老师一眼给满分！</p>
+</callout>
+
+<hr/>
+
+<h1>三、2024 &amp; 2025 历年真题回忆全解（考前必刷）</h1>
+
+<h2>3.1 2025 期末真题回忆精讲（2025-12-16）</h2>
+
+<h3>一、选择题高频回忆（4 题）</h3>
+<ol>
+  <li><b>什么情况下不会破坏模型的假设空间（Hypothesis Space）？</b>
+    <ul>
+      <li><b>解析</b>：假设空间 <latex>ℋ</latex> 由模型族结构（如线性函数、多项式次数、神经网络架构等）决定。<b>单纯调整优化算法（如 GD 换 SGD/Adam）、改变训练数据划分、对输入做可逆线性缩放/标准化、或在损失函数里做单调等价变换</b>，一般不会破坏原有的假设空间；而<b>改变模型结构、增加非线性核/隐藏层、或施加硬约束剪枝</b>则会改变或缩小假设空间。（注：正则化通过在目标函数中加惩罚项限制了“有效假设空间/参数搜索范围”，常被称为软约束。）</li>
+    </ul>
+  </li>
+  <li><b>Representation Learning（表征学习 / 特征学习）的特点是什么？</b>
+    <ul>
+      <li><b>解析</b>：区别于传统机器学习依赖专家手工设计特征（Hand-crafted Features / Feature Engineering），表征学习（以深度学习为代表）能够<b>直接从原始数据（如像素、文本）中自动学习多层次的抽象特征表示</b>（由浅层的边缘/纹理逐步组合为深层的语义部件与对象），实现<b>端到端（End-to-End）</b>联合优化特征提取器与分类器。</li>
+    </ul>
+  </li>
+  <li><b>AdaBoost 相关选择题</b>
+    <ul>
+      <li><b>高频正误点</b>：① 串行训练基学习器，每次提升被错分样本的权重、降低被分对样本的权重；② 误差率越小的弱分类器在最终投票中的权重 <latex>α_t = (1/2) ln((1 − e_t)/e_t)</latex> 越大；③ 虽使用线性组合，但配合 sign 函数/决策树桩能形成非线性决策边界；④ <b>主要缺点是对噪声数据和异常点（Outliers）敏感</b>（因为异常点权重会被持续指数放大）。</li>
+    </ul>
+  </li>
+  <li><b>Data Augmentation（数据增强）的特点是什么？请列出三种 Data Augmentation 方法。</b>
+    <ul>
+      <li><b>特点</b>：在不额外采集真实标注数据的前提下，通过对现有训练样本施加<b>保持语义标签不变（Label-preserving）</b>的变换来人工扩充训练集规模和多样性，从而<b>抑制过拟合、提升模型泛化能力与鲁棒性（平移/旋转/光照不变性）</b>，等价于在假设空间中注入先验不变性正则化。</li>
+      <li><b>常见方法（任写 3–5 种）</b>：<b>随机水平/垂直翻转（Random Flip）、随机裁剪与缩放（Random Crop &amp; Resize）、随机旋转（Random Rotation）、色彩抖动/亮度对比度调整（Color Jitter）、添加高斯噪声（Gaussian Noise）、Cutout / Mixup / CutMix</b>。</li>
+    </ul>
+  </li>
+</ol>
+
+<h3>二、计算题 3 道全解（详见各对应章节完整手算过程）</h3>
+<ul>
+  <li><b>计算题一（1x 分，对应 Ch 11 &amp; Ch 04）</b>：给定输入尺寸、<code>Padding</code>、<code>Stride</code>、卷积核大小、<code>Pooling</code>、<code>FC</code>，逐层计算输出特征图维度（公式 <latex>O = ⌊(W − K + 2P) / S⌋ + 1</latex>）与卷积数值；并写出 Softmax 函数、交叉熵损失及其链式法则求导（核心结论：<latex>∂L / ∂z_k = y_k − p_k</latex>）。</li>
+  <li><b>计算题二（12 分，对应 Ch 07）</b>：给定 4 个二维样本 (1,3), (2,4), (4,3), (5,4) 与初始聚类中心 c₁(1,2), c₂(4,2)：
+    <ol>
+      <li>计算每个样本到 c₁, c₂ 的欧氏距离（5 分）：
+        <ul>
+          <li>(1,3)：d(c₁)=1，d(c₂)=√10≈3.16 → 归入 C₁</li>
+          <li>(2,4)：d(c₁)=√5≈2.24，d(c₂)=√8≈2.83 → 归入 C₁</li>
+          <li>(4,3)：d(c₁)=√10≈3.16，d(c₂)=1 → 归入 C₂</li>
+          <li>(5,4)：d(c₁)=√20≈4.47，d(c₂)=√5≈2.24 → 归入 C₂</li>
+        </ul>
+      </li>
+      <li>分组结果：C₁ = {(1,3), (2,4)}，C₂ = {(4,3), (5,4)}。</li>
+      <li>重算聚类中心：<b>c₁' = ((1+2)/2, (3+4)/2) = (1.5, 3.5)</b>，<b>c₂' = ((4+5)/2, (3+4)/2) = (4.5, 3.5)</b>。</li>
+    </ol>
+  </li>
+  <li><b>计算题三（15 分，对应 Ch 11）</b>：单层 FC + ReLU + Softmax + Cross-Entropy 前向与反向传播（详细矩阵维度与逐元素链式求导推导见 <b>Ch 11 第 5 节真题精讲</b>！核心结论：<latex>∂L/∂z = y − p</latex>，<latex>∂L/∂u = (y − p) ⊙ 1(u &gt; 0)</latex>，<latex>∂L/∂W = (∂L/∂u) · xᵀ</latex>，<latex>∂L/∂b = ∂L/∂u</latex>）。</li>
+</ul>
+
+<h3>三、开放题 3 问全解（15 分）</h3>
+<ol>
+  <li><b>（6 分）任选 7 个实验中的 2 个（名称、具体描述、困难与解法）</b>：直接套用上文第二部分表格中的实验五 + 实验七（或实验四）。</li>
+  <li><b>（6 分）比较 RNN、LSTM、Transformer 处理序列数据（Sequential Data）的优缺点</b>：详见 <b>Ch 12 完整对照表与满分背诵模板</b>（核心关键词：RNN 参数少/顺序依赖难并行/梯度消失难建模长距离依赖；LSTM 引入遗忘/输入/输出门控与细胞状态缓解梯度消失/仍需串行计算且参数翻倍；Transformer 全自注意力并行度极高/任意两位置距离 O(1) 极擅捕捉长程依赖/但自注意力复杂度 O(n²) 显存大、需位置编码且小数据集易过拟合）。</li>
+  <li><b>（3 分）列举一个集成学习（Ensemble Learning）技术</b>：任答 <b>Bagging（随机森林 Random Forest）</b>、<b>Boosting（AdaBoost / GBDT / XGBoost）</b> 或 <b>Stacking</b> 即可（建议顺手补一句原理，如“AdaBoost 通过串行迭代调高错分样本权重并线性加权组合弱分类器”）。</li>
+</ol>
+
+<hr/>
+
+<h1>四、人工智能高频术语中英文对照速查表（源自群文件）</h1>
+
+<p>飞书原作者特别提醒：讲义为方便理解偏向口语化，<b>考试客观题与英文题干以官方术语对照表为准</b>。以下按高频考点精选整理（完整涵盖原文件核心词条）：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>缩写</th>
+      <th>英文术语（English）</th>
+      <th>中文名称</th>
+      <th>归属章节与常考语境</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>—</td><td>Supervised / Unsupervised Learning</td><td>监督学习 / 无监督学习</td><td>Ch 01/07：有无标签（Labels）</td></tr>
+    <tr><td>RL</td><td>Reinforcement Learning</td><td>强化学习</td><td>Ch 01/13：Agent、奖励、MDP</td></tr>
+    <tr><td>—</td><td>Linear Regression / Least Square Method</td><td>线性回归 / 最小二乘法</td><td>Ch 02：MSE、闭式解</td></tr>
+    <tr><td>GD / SGD</td><td>Gradient Descent / Stochastic Gradient Descent</td><td>梯度下降 / 随机梯度下降</td><td>Ch 02/03：批量/随机/小批量</td></tr>
+    <tr><td>SVM</td><td>Support Vector Machine</td><td>支持向量机</td><td>Ch 03：最大间隔、Hinge Loss</td></tr>
+    <tr><td>K-NN</td><td>K-Nearest Neighbours Algorithm</td><td>K-最近邻算法</td><td>Ch 03：无参多分类拓展</td></tr>
+    <tr><td>—</td><td>Logistic Regression / Cross Entropy</td><td>逻辑回归 / 交叉熵</td><td>Ch 04：Sigmoid、MLE、Softmax</td></tr>
+    <tr><td>MLE / NLL</td><td>Maximum Likelihood / Negative Log Likelihood</td><td>最大似然 / 负对数似然</td><td>Ch 01/04：参数估计目标</td></tr>
+    <tr><td>—</td><td>Bias-Variance Dilemma / Generalization</td><td>偏差-方差困境 / 泛化</td><td>Ch 05：欠拟合/过拟合</td></tr>
+    <tr><td>—</td><td>Decision Trees / Random Forest Algorithm</td><td>决策树 / 随机森林算法</td><td>Ch 06：ID3、信息增益、Bagging</td></tr>
+    <tr><td>—</td><td>K-Means Clustering / Cluster Analysis</td><td>K-均值聚类 / 聚类分析</td><td>Ch 07：Lloyd 算法、HAC</td></tr>
+    <tr><td>PCA / SVD</td><td>Principal Component Analysis / Singular Value Decomposition</td><td>主成分分析 / 奇异值分解</td><td>Ch 08/09：降维、特征分解</td></tr>
+    <tr><td>t-SNE</td><td>t-Distribution Stochastic Neighbour Embedding</td><td>t-分布随机近邻嵌入</td><td>Ch 08：非线性降维可视化</td></tr>
+    <tr><td>MLP / DNN</td><td>Multilayer Perceptron / Deep Neural Network</td><td>多层感知器 / 深度神经网络</td><td>Ch 11：全连接前馈网络</td></tr>
+    <tr><td>BP / BPTT</td><td>Backpropagation / Backpropagation Through Time</td><td>反向传播 / 通过时间的反向传播</td><td>Ch 11/12：链式法则求梯度</td></tr>
+    <tr><td>CNN</td><td>Convolutional Neural Network</td><td>卷积神经网络</td><td>Ch 11：局部连接、权值共享</td></tr>
+    <tr><td>ReLU</td><td>Rectified Linear Unit</td><td>线性修正单元（激活函数）</td><td>Ch 11：max(0, x) 及梯度</td></tr>
+    <tr><td>BN</td><td>Batch Normalization</td><td>批标准化（分批标准化）</td><td>Ch 11/14：缓解内部协变量偏移</td></tr>
+    <tr><td>—</td><td>Max-Pooling / Average-Pooling</td><td>最大池化 / 平均池化</td><td>Ch 11：下采样与平移不变性</td></tr>
+    <tr><td>—</td><td>Residual Mapping / Residual Network</td><td>残差映射 / 残差网络（ResNet）</td><td>Ch 11：跳跃连接缓解退化</td></tr>
+    <tr><td>—</td><td>Representation Learning / End-to-End</td><td>表征学习 / 端到端</td><td>Ch 11：2025 选择题原题！</td></tr>
+    <tr><td>RNN / LSTM</td><td>Recurrent Neural Network / Long-Short Term Memory</td><td>循环神经网络 / 长短期记忆</td><td>Ch 12：序列建模、填空必考</td></tr>
+    <tr><td>NMT / NLP</td><td>Neural Machine Translation / Natural Language Processing</td><td>神经机器翻译 / 自然语言处理</td><td>Ch 12：实验七任务背景</td></tr>
+    <tr><td>—</td><td>Attention Mechanism / Word Embedding</td><td>注意力机制 / 词嵌入</td><td>Ch 12：Q/K/V、位置编码</td></tr>
+    <tr><td>—</td><td>Vanishing / Exploding Gradient Problem</td><td>梯度消失 / 梯度爆炸问题</td><td>Ch 11/12：深层与长序列痛点</td></tr>
+    <tr><td>—</td><td>Dropout / Regularization / Hyperparameter</td><td>随机失活 / 正则化 / 超参数</td><td>Ch 05/14：防止过拟合</td></tr>
+    <tr><td>RBF</td><td>Radial Basis Function</td><td>径向基函数（高斯核）</td><td>Ch 03：实验二/三 RBF SVM</td></tr>
+    <tr><td>On/Off-Policy</td><td>On-Policy / Off-Policy</td><td>在策略 / 离策略</td><td>Ch 13：强化学习采样策略</td></tr>
+  </tbody>
+</table>

@@ -1,0 +1,146 @@
+<title>机器学习 Ch 07 — 无监督学习与聚类（K-Means 与层次聚类 HAC）（飞书导入版）</title>
+
+<callout background-color="light-blue" emoji="📌">
+  <p><b>本篇覆盖范围与考情定位</b></p>
+  <ul>
+    <li><b>资料来源</b>：SMIL 课程课件 <code>7 Clustering.pptx</code>（68 页）+ 飞书讲义（三）第七章 + <b>2025 期末计算大题第二题（12 分原题！）</b> + 2024 真题。</li>
+    <li><b>考情定位（重要度 ★★★★，计算送分大题！）</b>：2025 年刚考了 <b>12 分 K-Means 完整手算题</b>！务必吃透<b>距离度量（欧氏/编辑距离/汉明）</b>、<b>K-Means Lloyd 算法与损失函数/参数量/Elbow 选 K/线性边界局限</b>、<b>HAC 层次聚合聚类（4 种组间距离与链式效应/紧凑簇对比）</b>、<b>维度灾难</b>。</li>
+  </ul>
+</callout>
+
+<callout background-color="light-green" emoji="💡">
+  <p><b>小白通俗导读（Intuitive Overview）</b></p>
+  <p>给你一筐没有贴任何标签的水果照片，让你自己把“长得像的归成一堆”，这就是<b>无监督聚类（Clustering）</b>。<b>K-Means</b> 像选出 K 个队长，每轮让所有队员站到离自己最近的队长身边，然后每队重新算出新重心当队长，反复几轮就稳定了（但你得提前定好分 K 堆）。<b>HAC（层次聚合聚类）</b>更佛系：一开始每人自成一队，每次挑最亲近的两队合并，一直合并到全员成一棵“家族树（树状图 Dendrogram）”，事后想切几类就一刀切几类！</p>
+</callout>
+
+<hr/>
+
+<h1>一、聚类基础与常用距离度量</h1>
+
+<h2>1.1 聚类的目标与评价直觉</h2>
+<ul>
+  <li><b>聚类目标</b>：数据理解与探索（如基因调控、文档主题）、数据压缩/特征提取（如用簇中心替代样本）、无标签数据预处理。</li>
+  <li><b>好的聚类准则</b>：<b>簇内高相似（Intra-cluster similarity 高 / 距离小）</b>，<b>簇间低相似（Inter-cluster similarity 低 / 距离大）</b>。</li>
+</ul>
+
+<h2>1.2 三种常见距离 / 相似度度量</h2>
+<table>
+  <thead>
+    <tr>
+      <th>距离度量</th>
+      <th>适用数据类型</th>
+      <th>计算公式 / 含义</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><b>欧氏距离（Euclidean Distance）</b></td><td>连续实数向量 <latex>x, y ∈ ℝᵐ</latex></td><td><latex>d(x, y) = ‖x − y‖₂ = √( ∑ⱼ₌₁ᵐ (xⱼ − yⱼ)² )</latex>（K-Means 默认距离）</td></tr>
+    <tr><td><b>编辑距离（Edit Distance / Levenshtein）</b></td><td>字符串、DNA 序列</td><td>将一个字符串变成另一个所需的最少插入、删除、替换操作次数（经典 DP）</td></tr>
+    <tr><td><b>汉明距离（Hamming Distance）</b></td><td>等长二进制位向量 / 离散特征</td><td>两个等长向量在对应位置上<b>取值不同的比特数</b></td></tr>
+  </tbody>
+</table>
+
+<hr/>
+
+<h1>二、K-Means 聚类（Lloyd 算法 — 2025 必考计算！）</h1>
+
+<h2>2.1 目标函数与 Lloyd 迭代四步法</h2>
+<p>给定 <latex>N</latex> 个 <latex>m</latex> 维样本 <latex>{x₁, …, x_N}</latex> 与预设簇数 <latex>K</latex>，K-Means 最小化所有样本到其所属簇中心 <latex>μ_k</latex> 的平方误差和（SSE / Distortion）：</p>
+<latex>min_{r, μ}  J = ∑_{n=1}^N ∑_{k=1}^K r_{nk} · ‖x_n − μ_k‖₂²
+其中 r_{nk} = 1 表示样本 x_n 分配给簇 k，否则为 0。</latex>
+
+<ol>
+  <li><b>Step 1 初始化</b>：随机选择 <latex>K</latex> 个初始质心（Prototypes / Centroids）<latex>μ₁, …, μ_K</latex>。</li>
+  <li><b>Step 2 分配（Assignment，固定 μ 优化 r）</b>：计算每个样本到所有 <latex>K</latex> 个质心的欧氏距离，将样本归入<b>距离最近</b>的簇：
+    <latex>c(n) = argmin_k ‖x_n − μ_k‖₂²</latex>
+  </li>
+  <li><b>Step 3 更新质心（Update，固定 r 优化 μ）</b>：重新计算每个簇内所有样本的<b>算术均值</b>作为新质心：
+    <latex>μ_k' = (1 / |C_k|) ∑_{x_n ∈ C_k} x_n</latex>
+  </li>
+  <li><b>Step 4 迭代收敛</b>：重复 Step 2 和 Step 3，直至簇分配不再变化或质心移动小于阈值。</li>
+</ol>
+
+<img path="@./机器学习/飞书导入文档/figs_ch07/ch07_s017_1.png" caption="图 7-1：K-Means（Lloyd 算法）迭代步骤示意（源自 SMIL Ch 07 Slide 17）"/>
+
+<h2>2.2 K-Means 高频概念与性质考点（选择/判断必背！）</h2>
+<ul>
+  <li><b>有效参数量（Effective Parameters）</b>：共 <latex>K</latex> 个 <latex>m</latex> 维质心，参数总数为 <b><latex>m × K</latex></b>（与样本数 <latex>N</latex> 无关，属于参数化/原型聚类）。</li>
+  <li><b>时间复杂度</b>：每轮迭代需计算 <latex>N</latex> 个样本到 <latex>K</latex> 个质心的 <latex>m</latex> 维距离，复杂度为 <b><latex>O(N · K · m)</latex></b>，总耗时 <latex>O(I · N · K · m)</latex>（<latex>I</latex> 为迭代次数），高效可扩展！</li>
+  <li><b>收敛性与初始化敏感</b>：每步分配与更新都保证目标函数 <latex>J</latex> <b>单调不增</b>，因此必然收敛，但<b>只能保证收敛到局部最优（非全局最优）</b>，结果高度依赖初始质心（实战常多次随机初始化取最佳，或用 K-Means++）。</li>
+  <li><b>决策边界局限（常考图）</b>：K-Means 的簇划分等价于 Voronoi 图，<b>决策边界只能是分段线性的（Linear Decision Boundaries）</b>，因此无法正确切分非凸/同心圆/月牙形分布数据，且对异常值和不同尺度簇敏感。</li>
+  <li><b>如何选择 <latex>K</latex>？</b>：数据解释场景取较小 <latex>K</latex>，特征提取场景可取较大 <latex>K</latex>；经典启发式方法为 <b>拐点法 / 肘部法则（Knee / Elbow Method）</b>——绘制 Loss 随 <latex>K</latex> 变化曲线，选择下降速率突然变缓的“拐点”处 <latex>K</latex> 值。</li>
+</ul>
+
+<img path="@./机器学习/飞书导入文档/figs_ch07/ch07_s019_1.png" caption="图 7-2：K-Means 只能形成线性决策边界，难以处理非凸簇（源自 SMIL Ch 07 Slide 19）"/>
+
+<h2>2.3 2025 期末真题计算题二全解（12 分原题！）</h2>
+<callout background-color="light-orange" emoji="📝">
+  <p><b>【2025 真题第二题（12 分）】</b>给定 4 个样本 <latex>x₁(1,3), x₂(2,4), x₃(4,3), x₄(5,4)</latex> 与 2 个初始聚类中心 <latex>c₁(1,2), c₂(4,2)</latex>：（1）求每个样本与两个聚类中心的欧氏距离（5 分）；（2）根据距离分组；（3）重新计算新中心 <latex>c₁', c₂'</latex>。</p>
+  <p><b>标准解答</b>：</p>
+  <ul>
+    <li><b>（1）计算欧氏距离</b>：<latex>d((a,b),(c,d)) = √((a−c)² + (b−d)²)</latex>
+      <ul>
+        <li><latex>x₁(1,3)</latex>：到 <latex>c₁(1,2)</latex> 距离 = <latex>√(0²+1²) = 1</latex>；到 <latex>c₂(4,2)</latex> 距离 = <latex>√(9+1) = √10 ≈ 3.16</latex></li>
+        <li><latex>x₂(2,4)</latex>：到 <latex>c₁(1,2)</latex> 距离 = <latex>√(1+4) = √5 ≈ 2.24</latex>；到 <latex>c₂(4,2)</latex> 距离 = <latex>√(4+4) = √8 ≈ 2.83</latex></li>
+        <li><latex>x₃(4,3)</latex>：到 <latex>c₁(1,2)</latex> 距离 = <latex>√(9+1) = √10 ≈ 3.16</latex>；到 <latex>c₂(4,2)</latex> 距离 = <latex>√(0+1) = 1</latex></li>
+        <li><latex>x₄(5,4)</latex>：到 <latex>c₁(1,2)</latex> 距离 = <latex>√(16+4) = √20 ≈ 4.47</latex>；到 <latex>c₂(4,2)</latex> 距离 = <latex>√(1+4) = √5 ≈ 2.24</latex></li>
+      </ul>
+    </li>
+    <li><b>（2）样本分组（取最近中心）</b>：<latex>C₁ = { (1,3), (2,4) }</latex>；<latex>C₂ = { (4,3), (5,4) }</latex>。</li>
+    <li><b>（3）更新聚类中心（各维求平均）</b>：
+      <ul>
+        <li><latex>c₁' = ( (1+2)/2, (3+4)/2 ) = (1.5, 3.5)</latex></li>
+        <li><latex>c₂' = ( (4+5)/2, (3+4)/2 ) = (4.5, 3.5)</latex></li>
+      </ul>
+    </li>
+  </ul>
+</callout>
+
+<hr/>
+
+<h1>三、层次聚合聚类（HAC: Hierarchical Agglomerative Clustering）</h1>
+
+<h2>3.1 HAC 核心特点与三步算法</h2>
+<ul>
+  <li><b>四大特点（对比 K-Means）</b>：① <b>非参数/基于实例（Non-parametric / Instance-based）</b>；② 可产生<b>任意形状</b>的簇；③ <b>无需预先指定簇数 K</b>，一次生成完整的树状图（Dendrogram）；④ 算法是<b>确定性的（Deterministic）</b>（不依赖随机初始化）。</li>
+  <li><b>三步流程（自底向上）</b>：① 初始将每个样本单独视为一个簇（共 <latex>N</latex> 个簇）；② 每次找到当前<b>簇间距离最近</b>的两个簇并合并；③ 重复合并直到所有样本合并为 1 个总簇。</li>
+</ul>
+
+<h2>3.2 四种簇间距离度量（Linkage Criteria — 高频选择/判断！）</h2>
+<table>
+  <thead>
+    <tr>
+      <th>距离度量</th>
+      <th>公式定义</th>
+      <th>聚类特性与优缺点（必背！）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>Single Linkage（最小距离 Min）</b></td>
+      <td><latex>d_min(C₁, C₂) = min_{x∈C₁, y∈C₂} d(x, y)</latex></td>
+      <td>擅长处理非椭圆/弯月形簇，但极易产生<b>链式效应（Chain Effect）</b>——把两个本该分开的大簇通过少数桥接噪点连成长条状！</td>
+    </tr>
+    <tr>
+      <td><b>Complete Linkage（最大距离 Max）</b></td>
+      <td><latex>d_max(C₁, C₂) = max_{x∈C₁, y∈C₂} d(x, y)</latex></td>
+      <td>偏好生成<b>紧凑、球状（Compact）</b>的簇，抗链式效应；但对异常离群点敏感，容易打散大簇。</td>
+    </tr>
+    <tr>
+      <td><b>Average Linkage（平均距离 Average）</b></td>
+      <td><latex>d_avg(C₁, C₂) = (1 / |C₁||C₂|) ∑_{x∈C₁} ∑_{y∈C₂} d(x, y)</latex></td>
+      <td>在 Min 与 Max 之间取得<b>良好折中</b>，抗噪性较强。</td>
+    </tr>
+    <tr>
+      <td><b>Centroid Linkage（质心距离 Centroid）</b></td>
+      <td><latex>d_cen(C₁, C₂) = ‖μ_{C₁} − μ_{C₂}‖₂</latex></td>
+      <td>同样是 Min 与 Max 的折中，计算高效（但树状图可能出现轻微“倒置”）。</td>
+    </tr>
+  </tbody>
+</table>
+
+<img path="@./机器学习/飞书导入文档/figs_ch07/ch07_s041_1.png" caption="图 7-3：HAC 最小距离（Min）与最大距离（Max）定义对比（源自 SMIL Ch 07 Slide 41）"/>
+
+<h2>3.3 维度灾难（Curse of Dimensionality）</h2>
+<p>当特征维度 <latex>m</latex> 极高时，高维空间变得极其稀疏，<b>任意两个样本点之间的欧氏距离会高度趋同（最大距离与最小距离之比趋近 1）</b>，导致“最近邻”失去区分度——因此 HAC 与 K-Means 等基于距离的算法在高维空间表现显著退化（这正是下一章 <b>Ch 08 PCA 降维</b> 的核心动机！）。</p>
+
+<img path="@./机器学习/飞书导入文档/figs_ch07/ch07_s065_1.png" caption="图 7-4：维度灾难——随维度升高，样本间距离分布急剧收窄趋同（源自 SMIL Ch 07 Slide 65）"/>

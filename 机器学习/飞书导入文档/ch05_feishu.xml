@@ -1,0 +1,118 @@
+<title>机器学习 Ch 05 — 欠拟合、过拟合与交叉验证（飞书导入版）</title>
+
+<callout background-color="light-blue" emoji="📌">
+  <p><b>本篇覆盖范围与考情定位</b></p>
+  <ul>
+    <li><b>资料来源</b>：SMIL 课程课件 <code>5 underfitting and overfitting-V7.1.pptx</code>（33 页）+ 飞书讲义（二）第五章 + <b>今年实验二 5 折交叉验证</b> + 2024 真题。</li>
+    <li><b>考情定位（重要度 ★★★★★，简答/选择必考区！）</b>：必考 <b>Why We Need Validation Set（3 条商业理由 + 3 条数据科学理由）</b>、<b>欠拟合 vs 过拟合全方位对照（训练误差/泛化误差/Bias-Variance/解决对策）</b>、<b>K-Fold 交叉验证流程与选正则化系数 λ</b>。</li>
+  </ul>
+</callout>
+
+<callout background-color="light-green" emoji="💡">
+  <p><b>小白通俗导读（Intuitive Overview）</b></p>
+  <p>拿高考备考来类比本章再贴切不过：<b>训练集（Training Set）</b>是你平时刷的练习册，<b>验证集（Validation Set）</b>是考前用来查漏补缺、调整复习策略的“一模/二模”，而<b>测试集（Test Set）</b>是绝对不能提前偷看（Keep Secret）的“真正高考”！如果书都没看懂、平时练习册错一堆、高考也考砸，这叫<b>欠拟合（Underfitting，高偏差）</b>；如果把练习册每道题连同印刷错别字都死记硬背下来，平时满分但高考换个数字就懵了，这叫<b>过拟合（Overfitting，高方差）</b>！</p>
+</callout>
+
+<hr/>
+
+<h1>一、数据集划分与“为什么需要验证集”（必背简答！）</h1>
+
+<h2>1.1 三大集合的职责与划分原则</h2>
+<table>
+  <thead>
+    <tr>
+      <th>数据集</th>
+      <th>英文名称</th>
+      <th>常见比例</th>
+      <th>核心职责与纪律</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><b>训练集</b></td><td>Training Set</td><td>约 60%–70%</td><td>用于拟合模型参数（如权重 <latex>w, b</latex>），最小化训练误差。</td></tr>
+    <tr><td><b>验证集</b></td><td>Validation Set</td><td>约 15%–20%</td><td><b>不参与梯度更新</b>；专门用于挑选超参数（如 <latex>λ, C, K</latex>）、选择最佳模型结构及早停（Early Stopping）。</td></tr>
+    <tr><td><b>测试集</b></td><td>Test Set</td><td>约 15%–30%</td><td><b>严格保密（Keep Secret）</b>！仅在最终模型完全确定后评测一次，用于无偏估计真实泛化能力。</td></tr>
+  </tbody>
+</table>
+
+<h2>1.2 必考大问：Why We Need Validation Set?（背熟 3 + 3 条！）</h2>
+<callout background-color="light-orange" emoji="⚠️">
+  <p><b>考纲点名必考原题（简答/选择直接出原话！）</b>：为什么光有训练集和测试集不够，还需要验证集？</p>
+  <p><b>一、三个商业理由（3 Business Reasons）</b>：</p>
+  <ol>
+    <li><b>选出最好的模型</b>（To select the best model）；</li>
+    <li><b>评测被选模型的准确性与稳健性/强度</b>（To evaluate the accuracy and strength of the selected model）；</li>
+    <li><b>评估建模项目的投资回报率（ROI）</b>（To estimate the ROI of the modeling project）。</li>
+  </ol>
+  <p><b>二、三个数据科学理由（3 Data Science Reasons）</b>：</p>
+  <ol>
+    <li>模型构建的核心目标主要是为了<b>最小化“损失（Loss）”或“偏差（Error/Bias）”</b>；</li>
+    <li>模型在训练时<b>不仅会拟合真实“信号（Signal）”，也总是会拟合“噪声（Noise）”</b>；</li>
+    <li>仅仅局限在已知训练集上挑选“最好”的模型，会导致对模型性能的<b>过于乐观估计（Over-optimistic estimate）</b>，在未知数据上翻车。</li>
+  </ol>
+</callout>
+
+<img path="@./机器学习/飞书导入文档/figs_ch05/ch05_s013_1.png" caption="图 5-1：验证集在模型选型与评估中的核心地位（源自 SMIL Ch 05 Slide 13）"/>
+
+<hr/>
+
+<h1>二、欠拟合、过拟合与偏差-方差权衡（必考！）</h1>
+
+<h2>2.1 欠拟合 vs. 过拟合全方位对比表</h2>
+<p>奥卡姆剃刀口诀：<b>“若无必要，勿增实体（如无必要，无增其烦）”</b>。模型的本质是捕捉数据背后的真实规律，而非死记噪点。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>对比维度</th>
+      <th>欠拟合（Underfitting）</th>
+      <th>过拟合（Overfitting）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><b>本质定义</b></td><td>模型过于简单，<b>无法捕捉数据的底层真实趋势</b></td><td>模型过于复杂，<b>把随机噪声也当成规律拟合进来</b></td></tr>
+    <tr><td><b>训练集表现（Training Error）</b></td><td><b>误差很大（ERROR IS LARGE）</b></td><td><b>误差很小（error is relatively small）</b></td></tr>
+    <tr><td><b>泛化/测试表现（Generalization Error）</b></td><td><b>误差很大（ERROR IS LARGE）</b></td><td><b>误差很大（ERROR IS LARGE）</b></td></tr>
+    <tr><td><b>统计学标志（Signs）</b></td><td><b>高偏差（HIGH BIAS）</b>、低方差</td><td>低偏差、<b>高方差（HIGH VARIANCE）</b></td></tr>
+    <tr><td><b>大白话理解</b></td><td>模型太笨，根本学不会，预测整体偏离真相</td><td>模型死记硬背，换一组训练数据预测结果剧烈震荡</td></tr>
+    <tr><td><b>核心解决对策（Solutions）</b></td><td><b>⬆️ 提高模型容量/复杂度</b>（增加多项式次数、增加隐藏层/特征、减小正则化系数 <latex>λ</latex>、延长训练轮数）</td><td><b>⬇️ 降低模型复杂度</b>（特征选择、剪枝、<b>增大正则化 <latex>λ</latex></b>、Dropout、Early Stopping）；<b>⬆️ 增加训练数据量 / Data Augmentation</b>；集成学习（Bagging）</td></tr>
+  </tbody>
+</table>
+
+<img path="@./机器学习/飞书导入文档/figs_ch05/ch05_s017_1.jpg" caption="图 5-2：欠拟合（Underfitting）——模型太简单，无法捕捉趋势（源自 SMIL Ch 05 Slide 17）"/>
+
+<img path="@./机器学习/飞书导入文档/figs_ch05/ch05_s018_1.jpg" caption="图 5-3：过拟合（Overfitting）——模型过度复杂，拟合了噪声（源自 SMIL Ch 05 Slide 18）"/>
+
+<h2>2.2 偏差（Bias）与方差（Variance）的英文标准定义（选择/填空）</h2>
+<ul>
+  <li><b>Bias（偏差）</b>：<em>Error introduced by approximating a real-life problem by a much simpler model.</em>（用过于简单的模型去近似复杂真实问题所引入的误差——衡量“准不准”）。</li>
+  <li><b>Variance（方差）</b>：<em>Amount by which <latex>f̂</latex> would change if estimated using a different training data set.</em>（更换不同训练集重新估计模型时，预测函数 <latex>f̂</latex> 发生剧烈变化的程度——衡量“稳不稳”）。</li>
+  <li><b>偏差-方差分解直觉</b>：<latex>期望泛化误差 = Bias² + Variance + 不可约噪声</latex>。随模型复杂度增加，Bias 单调下降，Variance 单调上升，总泛化误差呈经典的 <b>U 型曲线</b>，最优复杂度位于 U 型谷底（Bias-Variance Trade-off）。</li>
+</ul>
+
+<hr/>
+
+<h1>三、K 折交叉验证（K-Fold Cross-Validation）与超参数选择</h1>
+
+<h2>3.1 K 折交叉验证标准流程</h2>
+<p>当数据量有限时，单次划分验证集的评估结果波动较大。<b>K 折交叉验证（K-Fold CV，常用 K=5 或 10）</b>步骤如下：</p>
+<ol>
+  <li>将可用数据集 <latex>S</latex> 随机均匀拆分为 <latex>K</latex> 个<b>互不相交、大小相等</b>的子集 <latex>T₁, T₂, …, T_K</latex>（分类任务常用<b>分层抽样 Stratified K-Fold</b> 保持各类比例一致）。</li>
+  <li>进行 <latex>K</latex> 轮循环：第 <latex>i</latex> 轮留出 <latex>T_i</latex> 作为验证集，用其余 <latex>K−1</latex> 份合并训练模型，记录在 <latex>T_i</latex> 上的验证误差 <latex>e_i</latex>。</li>
+  <li>取 <latex>K</latex> 轮验证误差的平均值作为该模型/超参数的最终评估得分：<latex>J_cv = (1/K) ∑ᵢ₌₁ᴷ e_i</latex>。</li>
+</ol>
+
+<img path="@./机器学习/飞书导入文档/figs_ch05/ch05_s026_1.png" caption="图 5-4：K-Fold 交叉验证划分与评估示意（源自 SMIL Ch 05 Slide 26）"/>
+
+<h2>3.2 利用交叉验证选择正则化参数 <latex>λ</latex>（必考逻辑！）</h2>
+<ul>
+  <li><b><latex>λ</latex> 过大</b>：所有参数 <latex>θ</latex> 被强烈压缩趋近于 0 → 模型退化为常数 → <b>欠拟合（高偏差）</b>。</li>
+  <li><b><latex>λ</latex> 适中</b>：在拟合能力与参数简洁之间取得平衡 → <b>泛化效果最佳</b>。</li>
+  <li><b><latex>λ</latex> 过小（或为 0）</b>：几乎无惩罚，高阶项权重放飞 → <b>过拟合（高方差）</b>。</li>
+  <li><b>调参标准流程</b>：设定候选集合（例如 <latex>λ ∈ {0, 0.02, 0.04, …, 0.24}</latex> 或对数网格 <latex>{10⁻³, 10⁻², …, 10²}</latex>）→ 对每个 <latex>λᵢ</latex> 在训练集上最小化带正则化目标函数学得 <latex>θᵢ</latex> → 用<b>不含正则项</b>的验证误差 <latex>J_cv(θᵢ)</latex> 选出最优 <latex>λ*</latex> → 最后在独立测试集上汇报 <latex>J_test(θ*)</latex>！</li>
+</ul>
+
+<img path="@./机器学习/飞书导入文档/figs_ch05/ch05_s031_1.png" caption="图 5-5：通过验证集筛选最优正则化系数 λ（源自 SMIL Ch 05 Slide 31）"/>
+
+<callout background-color="light-purple" emoji="🧪">
+  <p><b>今年实验二防数据泄露实战联动</b>：在实验二（Breast Cancer &amp; Iris 5 折交叉验证）中，<b>特征标准化（StandardScaler）必须在每一折的训练子集内部单独拟合（fit），再变换该折的验证子集（transform）</b>；若先对全量数据做标准化再切分，会把验证集的均值方差泄露给训练集，导致交叉验证结果虚高！</p>
+</callout>

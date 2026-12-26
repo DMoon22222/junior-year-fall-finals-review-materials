@@ -1,0 +1,135 @@
+<title>机器学习 Ch 04 — 逻辑回归与 Softmax 回归（飞书导入版）</title>
+
+<callout background-color="light-blue" emoji="📌">
+  <p><b>本篇覆盖范围与考情定位</b></p>
+  <ul>
+    <li><b>资料来源</b>：SMIL 课程课件 <code>4 logistic regression and softmax regression-V3.1.pptx</code>（77 页）+ 飞书讲义（二）第四章 + <b>今年实验二联动</b> + 2024/2025 真题。</li>
+    <li><b>考情定位（重要度 ★★★★★，计算与推导重头戏！）</b>：必考 <b>Sigmoid 函数性质与导数</b>、<b>逻辑回归 MLE 推导与梯度计算（考纲点名必考！）</b>、<b>SVM vs LR 对比与三大损失曲线</b>、<b>Softmax 函数定义、交叉熵损失与链式求导（2025 计算题一 &amp; 三直接考查！）</b>。</li>
+  </ul>
+</callout>
+
+<callout background-color="light-green" emoji="💡">
+  <p><b>小白通俗导读（Intuitive Overview）</b></p>
+  <p>SVM 只冷冰冰地告诉你“是正类还是负类”，但在医疗诊断里，医生更想知道<b>“这位病人患心脏病的概率是 85% 还是 52%？”</b>。线性打分 <latex>z = wᵀx</latex> 取值在 (−∞, +∞)，不能直接当概率，于是<b>逻辑回归（Logistic Regression）</b>用一条漂亮的 S 型曲线——<b>Sigmoid 函数</b>——把任意实数平滑压进 (0, 1) 变成概率！如果要分 3 类以上（如手写数字 0–9），就把 Sigmoid 升级成 <b>Softmax</b>：先对每类得分取指数变正数，再除以总和归一化，所有类别概率加起来正好等于 1！</p>
+</callout>
+
+<hr/>
+
+<h1>一、数据驱动机器学习的一般流程（Pipeline）</h1>
+<ul>
+  <li><b>训练阶段（Training Stage）</b>：数据采集与预处理 → 特征提取/特征工程与特征学习 → 模型学习（Learned Model）。</li>
+  <li><b>预测/推理阶段（Inference Stage）</b>：输入新数据经 Learned Model 推理（标注/匹配）→ 输出分类、分割、重构或生成结果。</li>
+</ul>
+
+<hr/>
+
+<h1>二、逻辑回归（Logistic Regression — 二分类）</h1>
+
+<h2>2.1 为什么用 Sigmoid 替代 Sign 函数？</h2>
+<p>硬阈值符号函数 <latex>sign(z)</latex> 在 <latex>z = 0</latex> 处跳变不连续、其余位置导数为 0，<b>无法使用梯度下降优化</b>。因此改用处处光滑可导的 <b>Logistic / Sigmoid 函数</b>：</p>
+<latex>g(z) = σ(z) = 1 / (1 + e⁻ᶻ)</latex>
+
+<ul>
+  <li><b>四大核心性质（务必背熟！）</b>：
+    <ol>
+      <li>值域严格落在 <latex>(0, 1)</latex>：当 <latex>z → +∞</latex> 时 <latex>σ(z) → 1</latex>；当 <latex>z → −∞</latex> 时 <latex>σ(z) → 0</latex>；<latex>σ(0) = 0.5</latex>。</li>
+      <li>中心对称性：<b><latex>σ(−z) = 1 − σ(z)</latex></b>（推导二分类合并概率的关键恒等式！）。</li>
+      <li>优美的求导公式：<b><latex>σ'(z) = σ(z) · (1 − σ(z))</latex></b>。</li>
+      <li>两端饱和特性（在深层网络中易导致梯度消失，因此 Ch 11 隐藏层多改用 ReLU）。</li>
+    </ol>
+  </li>
+</ul>
+
+<img path="@./机器学习/飞书导入文档/figs_ch04/ch04_s018_1.png" caption="图 4-1：Logistic (Sigmoid) 函数图像与渐近性质（源自 SMIL Ch 04 Slide 18）"/>
+
+<h2>2.2 最大似然估计（MLE）与两种等价损失形式（必考推导！）</h2>
+
+<h3>情况 A：标签记为 <latex>yᵢ ∈ {−1, +1}</latex>（课程 PPT 主推写法，方便与 SVM 对比）</h3>
+<p>由对称性 <latex>1 − σ(wᵀx) = σ(−wᵀx)</latex>，正负类条件概率可统一写为：<latex>P(yᵢ | xᵢ, w) = σ(yᵢ wᵀxᵢ) = 1 / (1 + exp(−yᵢ wᵀxᵢ))</latex>。</p>
+<p>样本独立同分布，最大化对数似然等价于最小化负对数似然（加 L2 正则化）：</p>
+<latex>min_w  L(w) = (λ/2)‖w‖₂² + (1/n) ∑ᵢ₌₁ⁿ log(1 + exp(−yᵢ wᵀxᵢ))</latex>
+
+<p><b>★ 逻辑回归梯度推导（标签 <latex>y ∈ {−1, +1}</latex> — 考纲必考！）</b>：</p>
+<latex>∂/∂w [ log(1 + e^(−yᵢ wᵀxᵢ)) ] = [ e^(−yᵢ wᵀxᵢ) / (1 + e^(−yᵢ wᵀxᵢ)) ] · (−yᵢ xᵢ) = −yᵢ xᵢ / (1 + e^(yᵢ wᵀxᵢ)) = −yᵢ xᵢ · σ(−yᵢ wᵀxᵢ)
+⟹   ∇_w L(w) = λw − (1/n) ∑ᵢ₌₁ⁿ [ yᵢ xᵢ / (1 + exp(yᵢ wᵀxᵢ)) ]</latex>
+
+<img path="@./机器学习/飞书导入文档/figs_ch04/ch04_s030_1.jpg" caption="图 4-2：逻辑回归（y ∈ {−1, +1}）梯度推导官方板书（源自 SMIL Ch 04 Slide 30）"/>
+
+<h3>情况 B：标签记为 <latex>yᵢ ∈ {0, 1}</latex>（交叉熵常见写法）</h3>
+<p>设 <latex>ŷᵢ = σ(wᵀxᵢ) = P(yᵢ = 1 | xᵢ)</latex>，伯努利似然为 <latex>P(yᵢ | xᵢ) = ŷᵢ^(yᵢ) · (1 − ŷᵢ)^(1 − yᵢ)</latex>，负对数似然即<b>二元交叉熵损失（Binary Cross-Entropy, BCE）</b>：</p>
+<latex>L(w) = −(1/n) ∑ᵢ₌₁ⁿ [ yᵢ log(ŷᵢ) + (1 − yᵢ) log(1 − ŷᵢ) ] + (λ/2)‖w‖₂²
+求导化简得极其简洁的形式：   ∇_w L(w) = (1/n) ∑ᵢ₌₁ⁿ (ŷᵢ − yᵢ) xᵢ + λw</latex>
+
+<callout background-color="light-yellow" emoji="⚠️">
+  <p><b>考场审题关键</b>：看到逻辑回归梯度计算题，<b>第一时间看清题干给的标签集合是 <latex>{−1, +1}</latex> 还是 <latex>{0, 1}</latex></b>！两套公式本质完全等价，但表达式形式不同，千万不要混用！</p>
+</callout>
+
+<h2>2.3 SVM vs. 逻辑回归 &amp; 三大经典损失函数对比</h2>
+<table>
+  <thead>
+    <tr>
+      <th>对比维度</th>
+      <th>支持向量机（SVM）</th>
+      <th>逻辑回归（Logistic Regression）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><b>相同点</b></td><td>有监督二分类线性模型，目标为“经验损失 + L2 正则化”</td><td>有监督二分类线性模型，目标为“经验损失 + L2 正则化”</td></tr>
+    <tr><td><b>损失函数</b></td><td><b>Hinge Loss</b>：<latex>max(0, 1 − y wᵀx)</latex>（分段线性，存在 0 损失平区）</td><td><b>Logistic Loss</b>：<latex>log(1 + exp(−y wᵀx))</latex>（处处光滑严格大于 0）</td></tr>
+    <tr><td><b>输出语义</b></td><td>几何间隔得分，直接给出硬分类决策</td><td>严格校准的<b>后验概率估计 P(y|x) ∈ (0,1)</b></td></tr>
+    <tr><td><b>样本影响（稀疏性）</b></td><td><b>仅由支持向量（少数边界点）决定</b>，远离边界点梯度为 0</td><td><b>所有样本均参与贡献梯度</b>，对全局数据分布更敏感</td></tr>
+  </tbody>
+</table>
+
+<img path="@./机器学习/飞书导入文档/figs_ch04/ch04_s029_1.png" caption="图 4-3：0-1 Loss、Hinge Loss 与 Logistic Loss 三大损失曲线对比（源自 SMIL Ch 04 Slide 29）"/>
+
+<hr/>
+
+<h1>三、Softmax 回归（多分类逻辑回归 — 必考！）</h1>
+
+<h2>3.1 模型定义与 Softmax 函数</h2>
+<p>对于 <latex>K</latex> 分类问题（<latex>yᵢ ∈ {0, 1, …, K−1}</latex> 或 <latex>{1, …, K}</latex>），为每个类别 <latex>j</latex> 维护一个权重向量 <latex>w_j ∈ ℝᵐ</latex>（合并成权重矩阵 <latex>W</latex>）。记各类原始得分（Logits）为 <latex>z_j = w_jᵀ x</latex>，通过 <b>Softmax 函数</b>将其映射为总和为 1 的概率分布：</p>
+<latex>y_j = P(y = j | x; W) = exp(z_j) / ∑_{k=1}^K exp(z_k) = exp(w_jᵀ x) / ∑_{k=1}^K exp(w_kᵀ x)</latex>
+<ul>
+  <li><b>为什么叫 Softmax 而不是直接用 Max？</b>——<b>Max 函数不光滑不可导且波动剧烈</b>，而 Softmax 是 Max 的光滑可微近似，既放大最大得分的优势，又能顺利反向传播梯度。</li>
+  <li><b>工程防溢出技巧（实验五手写 MLP 实测必备）</b>：分子分母同乘 <latex>e^(−M)</latex>（<latex>M = max_k z_k</latex>），概率值完全不变但彻底避免 <code>exp</code> 上溢 <code>NaN</code>！</li>
+</ul>
+
+<img path="@./机器学习/飞书导入文档/figs_ch04/ch04_s046_1.png" caption="图 4-4：Softmax 回归前向计算流程示意（源自 SMIL Ch 04 Slide 46）"/>
+
+<h2>3.2 Softmax 交叉熵损失与梯度推导（2025 计算大题核心！）</h2>
+<p>设样本真实标签的 One-Hot 编码为 <latex>p = [p₁, …, p_K]ᵀ</latex>（若真实类别为 <latex>c</latex>，则 <latex>p_c = 1</latex>，其余 <latex>p_j = 0</latex>；<latex>∑_j p_j = 1</latex>），Softmax 预测概率为 <latex>y = [y₁, …, y_K]ᵀ</latex>。单样本交叉熵损失为：</p>
+<latex>L = −∑_{j=1}^K p_j log(y_j) = −log(y_c) = −z_c + log( ∑_{k=1}^K e^(z_k) )</latex>
+
+<p><b>★ 逐项对 Logits <latex>z_m</latex> 求偏导（2025 期末计算题一 &amp; 三直接考这一步！）</b>：</p>
+<ol>
+  <li>若 <latex>m = c</latex>（真实类别）：<latex>∂L / ∂z_c = −1 + e^(z_c) / ∑_k e^(z_k) = y_c − 1 = y_c − p_c</latex></li>
+  <li>若 <latex>m ≠ c</latex>（非真实类别）：<latex>∂L / ∂z_m = 0 + e^(z_m) / ∑_k e^(z_k) = y_m − 0 = y_m − p_m</latex></li>
+</ol>
+<latex>统一向量结论（背死！）：  ∂L / ∂z = y − p  （预测概率 − 真实 One-Hot 标签！）
+进而对第 j 类权重向量：   ∂L / ∂w_j = (y_j − p_j) · x   （若含 L2 正则项则再加 λw_j）</latex>
+
+<callout background-color="light-green" emoji="✅">
+  <p><b>记忆神技</b>：无论是线性回归 MSE（<latex>(ŷ − y)x</latex>）、二分类逻辑回归 BCE（<latex>(ŷ − y)x</latex>），还是多分类 Softmax 交叉熵（<latex>(y_j − p_j)x</latex>），它们对线性输入 <latex>z</latex> 的梯度惊人地统一为 <b>“预测值 − 真实值”</b>！</p>
+</callout>
+
+<hr/>
+
+<h1>四、拓展了解：Large-Margin Softmax 与 A-Softmax（人脸识别背景）</h1>
+<p>在开集人脸识别（Open-set Face Recognition）中，传统 Softmax 仅追求把类别分开，不保证类内紧凑与类间角度间隔足够大。因此提出几何角度改进变体：</p>
+<ul>
+  <li><b>L-Softmax（Large-Margin Softmax）</b>：将内积写成 <latex>wᵀx = ‖w‖‖x‖ cos θ</latex>，将目标类的 <latex>cos θ</latex> 替换为更严格的 <latex>cos(mθ)</latex>（整数 <latex>m ≥ 2</latex>），强制要求类间留出更大的角度间隔。</li>
+  <li><b>A-Softmax（Angular Softmax / SphereFace）</b>：在 L-Softmax 基础上进一步归一化权重 <latex>‖w_j‖ = 1</latex> 且令偏置 <latex>b_j = 0</latex>，使决策边界完全落在单位超球面的纯角度空间上。</li>
+</ul>
+
+<img path="@./机器学习/飞书导入文档/figs_ch04/ch04_s072_1.jpg" caption="图 4-5：A-Softmax 角度大间隔几何解释（源自 SMIL Ch 04 Slide 72）"/>
+
+<hr/>
+
+<h1>五、本章计算题自测（对照 2025 真题热身）</h1>
+<p><b>【例题】</b>某 3 分类模型输出 Logits 为 <latex>z = [1, 2, 1]ᵀ</latex>，真实标签为第 2 类（<latex>p = [0, 1, 0]ᵀ</latex>）。求 Softmax 输出 <latex>y</latex>、交叉熵损失 <latex>L</latex> 及梯度 <latex>∂L/∂z</latex>。</p>
+<ul>
+  <li><b>解</b>：① 分子 <latex>[e¹, e², e¹] ≈ [2.718, 7.389, 2.718]</latex>，分母和 <latex>≈ 12.825</latex>；故 <latex>y ≈ [0.212, 0.576, 0.212]ᵀ</latex>（或保留精确式 <latex>[1/(2+e), e/(2+e), 1/(2+e)]ᵀ</latex>）。</li>
+  <li>② 交叉熵损失 <latex>L = −log(y₂) = −log(e/(2+e)) = log(2+e) − 1 ≈ 0.551</latex>。</li>
+  <li>③ 梯度 <latex>∂L/∂z = y − p ≈ [0.212, −0.424, 0.212]ᵀ</latex>（注意梯度各分量之和必为 0，可用来快速验算！）。</li>
+</ul>

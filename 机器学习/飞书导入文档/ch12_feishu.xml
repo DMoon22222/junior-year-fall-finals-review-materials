@@ -1,0 +1,143 @@
+<title>机器学习 Ch 12 — 序列建模：RNN、LSTM、Attention 与 Transformer（飞书导入版）</title>
+
+<callout background-color="light-blue" emoji="📌">
+  <p><b>本篇覆盖范围与考情定位</b></p>
+  <ul>
+    <li><b>资料来源</b>：SMIL 课程课件 <code>12 sequence modeling methods and applications-V7.3.pptx</code>（110 页）+ 飞书讲义（四）第十二章 + <b>今年实验七《GRU 注意力中译英》</b> + <b>2025 期末开放题第二问（6 分原题！）</b>。</li>
+    <li><b>考情定位（重要度 ★★★★，纯概念与开放论述大题！）</b>：历年真题明确说明<b>“不考 RNN 前反向传播公式推导”</b>，重点考查<b>填空/选择/简答/论述</b>：① 序列数据特点与为什么不用传统 CNN；② <b>RNN 的梯度消失/长距离依赖问题与 LSTM（考纲点名填空题例举 LSTM！）/ GRU 门控改进</b>；③ <b>Attention 注意力机制核心思想（打破固定上下文向量瓶颈）</b>；④ <b>Transformer 自注意力 6 步流程与位置编码（Positional Encoding）</b>；⑤ <b>2025 开放题：RNN / LSTM / Transformer 优缺点全面对比（6 分！）</b>。</li>
+  </ul>
+</callout>
+
+<callout background-color="light-green" emoji="💡">
+  <p><b>小白通俗导读（Intuitive Overview）</b></p>
+  <p>读句子、听语音、看股票走势，先后顺序极其重要——“狗咬人”和“人咬狗”字一样但意思全反，普通 CNN 只看局部窗口管不了前后文记忆！<b>RNN</b> 像拿着小本子从左往右逐字读，边读边更新“记忆状态（Hidden State）”，可惜本子太小，读到第 50 个字就把第 1 个字忘光了（<b>梯度消失 / 长距离依赖</b>）。<b>LSTM / GRU</b> 给小本子装了“橡皮擦和荧光笔（遗忘门、输入门、输出门）”，专门挑重点记下来，记性好多了，但还是得一个字一个字排队读，没法并行加速！<b>Transformer</b> 直接掀桌子：不要排队了，全句所有词一次性手拉手互相对话（<b>Self-Attention 自注意力</b>），既能 1 步直连千里之外的关键词，又能 GPU 满血并行，一举开启大模型时代！</p>
+</callout>
+
+<hr/>
+
+<h1>一、序列建模、RNN、LSTM 与 GRU</h1>
+
+<h2>1.1 序列数据与循环神经网络（RNN）</h2>
+<ul>
+  <li><b>典型应用</b>：语言建模与文本补全、神经机器翻译（NMT）、语音识别（ASR）、命名实体识别（NER）、视频字幕生成。</li>
+  <li><b>为什么传统 CNN 不擅长序列建模？</b>：传统 CNN 仅关注固定大小的局部窗口，难以灵活处理<b>不定长输入/输出</b>和<b>跨度极长的上下文时序依赖</b>。</li>
+  <li><b>RNN 核心循环结构</b>：在每个时间步 <latex>t</latex>，隐藏状态 <latex>h_t</latex> 同时接收当前输入 <latex>x_t</latex> 与上一时刻隐藏状态 <latex>h_{t−1}</latex>（参数跨时间步共享）：
+    <latex>h_t = tanh(W_{hh} h_{t−1} + W_{xh} x_t + b_h)，    y_t = Softmax(W_{hy} h_t + b_y)</latex>
+  </li>
+  <li><b>RNN 的核心痛点 —— 长距离依赖（Long-Term Dependencies）</b>：通过时间反向传播（<b>BPTT</b>）时，梯度需沿时间步连乘权重矩阵 <latex>W_{hh}</latex>，序列稍长就会导致<b>梯度消失（Vanishing Gradient，早期信息学不到）</b>或<b>梯度爆炸（Exploding Gradient，参数发散，可用梯度裁剪缓解）</b>。</li>
+</ul>
+
+<h2>1.2 LSTM 与 GRU（填空题高频点名！）</h2>
+<ul>
+  <li><b>LSTM（Long Short-Term Memory，长短期记忆网络）</b>：引入一条贯穿始终的<b>细胞状态（Cell State，记忆高速公路）</b>与三个精细门控——<b>遗忘门（Forget Gate，决定丢弃哪些旧记忆）、输入门（Input Gate，决定写入哪些新信息）、输出门（Output Gate，决定输出什么）</b>，利用加法更新细胞状态有效缓解梯度消失，能捕捉较长距离依赖。</li>
+  <li><b>GRU（Gated Recurrent Unit，门控循环单元，实验七使用！）</b>：LSTM 的精简高效变体，合并细胞状态与隐藏状态，仅保留<b>更新门（Update Gate）与重置门（Reset Gate）</b>，参数更少、训练更快，效果常与 LSTM 相当。</li>
+</ul>
+
+<hr/>
+
+<h1>二、注意力机制（Attention Mechanism）</h1>
+
+<h2>2.1 动机：打破传统 Encoder-Decoder 的信息瓶颈</h2>
+<p>传统 Seq2Seq 编码器把任意长的源句子强行压缩成<b>单个固定长度的上下文向量 <latex>c</latex></b>，句子一长信息严重丢失。<b>注意力机制</b>允许解码器在生成每一个目标词时，动态回看编码器<b>所有时间步的隐藏状态</b>，通过 Softmax 计算注意力权重 <latex>α_{ti}</latex>，加权求和得到专属的动态上下文向量 <latex>c_t = ∑_i α_{ti} h_i</latex>！</p>
+
+<h2>2.2 两种经典注意力打分函数（课件 Slide 45–46）</h2>
+<table>
+  <thead>
+    <tr>
+      <th>注意力类型</th>
+      <th>打分函数公式（Query q, Key k）</th>
+      <th>核心特点</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>加性注意力（Additive / Bahdanau Attention）</b></td>
+      <td><latex>a(q, k) = w_vᵀ · tanh(W_q q + W_k k)</latex></td>
+      <td>可处理 Query 与 Key 维度不同的情况，但需额外多层参数，矩阵并行效率略低于点积。</td>
+    </tr>
+    <tr>
+      <td><b>缩放点积注意力（Scaled Dot-Product Attention）</b></td>
+      <td><latex>Attention(Q, K, V) = Softmax( (Q Kᵀ) / √d_k ) · V</latex></td>
+      <td>计算极快（纯矩阵乘法），<b>除以 <latex>√d_k</latex> 防止高维点积数值过大导致 Softmax 进入梯度几乎为 0 的饱和区</b>！Transformer 标配。</td>
+    </tr>
+  </tbody>
+</table>
+<p><i>补充概念：<b>Soft Attention</b> 对所有位置做可微加权平均（端到端可导，最常用）；<b>Hard Attention</b> 随机采样单个位置（不可微，需强化学习训练）。</i></p>
+
+<img path="@./机器学习/飞书导入文档/figs_ch12/ch12_s046_1.png" caption="图 12-1：缩放点积注意力（Scaled Dot-Product Attention）（源自 SMIL Ch 12 Slide 46）"/>
+
+<hr/>
+
+<h1>三、Transformer 架构（全注意力革命！）</h1>
+
+<h2>3.1 Self-Attention（自注意力）标准六步流程（课件 Slide 68–72）</h2>
+<ol>
+  <li><b>Step 1 生成 Q, K, V</b>：将每个词向量 <latex>x_i</latex> 分别乘以三个可学习权重矩阵 <latex>W^Q, W^K, W^V</latex>，得到 <b>Query（查询向量 q）、Key（键向量 k）、Value（值向量 v）</b>。</li>
+  <li><b>Step 2 计算相似度得分</b>：用当前词的 <latex>q</latex> 与句子中所有词的 <latex>k</latex> 做点积 <latex>Score = q · k</latex>。</li>
+  <li><b>Step 3 缩放（Scale）</b>：将得分除以键向量维度的平方根 <b><latex>√d_k</latex></b>，稳定梯度。</li>
+  <li><b>Step 4 归一化（Softmax）</b>：对缩放后的得分做 Softmax，得到总和为 1 的注意力权重。</li>
+  <li><b>Step 5 加权 Value</b>：用每个词的 Softmax 权重乘以其对应的 <latex>v</latex> 向量。</li>
+  <li><b>Step 6 求和输出</b>：将所有加权后的 <latex>v</latex> 向量相加，得到融合全局上下文的新表征 <latex>z</latex>（并行扩展多组投影头即为 <b>Multi-Head Attention 多头注意力</b>，让模型同时关注不同子空间与不同位置的语义关系）。</li>
+</ol>
+
+<img path="@./机器学习/飞书导入文档/figs_ch12/ch12_s065_1.png" caption="图 12-2：Transformer 编码器-解码器整体架构（源自 SMIL Ch 12 Slide 65）"/>
+
+<img path="@./机器学习/飞书导入文档/figs_ch12/ch12_s072_1.png" caption="图 12-3：Self-Attention 加权求和输出计算示意（源自 SMIL Ch 12 Slide 72）"/>
+
+<h2>3.2 为什么需要位置编码（Positional Encoding）？</h2>
+<ul>
+  <li><b>原因</b>：Transformer 彻底抛弃了循环结构（RNN）与卷积，自注意力本质上是<b>集合运算（排列不变）</b>，本身分不清词的先后顺序！</li>
+  <li><b>做法</b>：在输入词嵌入（Word Embedding）上直接叠加固定（非学习）的正余弦位置编码（偶数维用 <code>sin</code>，奇数维用 <code>cos</code>），既给每个位置赋予唯一编码，又能通过三角恒等式线性表征词与词之间的<b>相对位置距离</b>。</li>
+  <li><b>预训练衍生模型（课件 Slide 95–102）</b>：<b>BERT</b> 基于 Transformer Encoder，采用“预训练（MLM 掩码语言模型 + NSP）+ 下游任务微调”范式；<b>GPT 系列</b> 基于 Transformer Decoder，采用自回归下一词预测。</li>
+</ul>
+
+<img path="@./机器学习/飞书导入文档/figs_ch12/ch12_s076_1.jpg" caption="图 12-4：Transformer 输入层叠加位置编码（Positional Encoding）（源自 SMIL Ch 12 Slide 76）"/>
+
+<hr/>
+
+<h1>四、★ 2025 期末开放题第二问满分答题模板（6 分必背！）</h1>
+
+<callout background-color="light-orange" emoji="🏆">
+  <p><b>【2025 真题开放题第二问（6 分）】比较 RNN、LSTM 和 Transformer 处理序列数据（Sequential Data）的优缺点。</b></p>
+  <p><i>考场直接按下面结构分三段或画对比表作答，关键词（并行计算、梯度消失、门控机制、自注意力、O(n²) 复杂度、位置编码）全覆盖稳拿 6 分！</i></p>
+</callout>
+
+<table>
+  <thead>
+    <tr>
+      <th>模型</th>
+      <th>核心优点（Pros）</th>
+      <th>核心缺点（Cons）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>RNN（循环神经网络）</b></td>
+      <td>① 结构简单、<b>参数量最少</b>、内存占用低；② 原生按时间顺序建模，无需额外位置编码，可处理任意长度序列。</td>
+      <td>① <b>严重的梯度消失/爆炸问题</b>，极难捕捉长距离依赖（Long-term Dependencies）；② 严格按时间步串行递归计算，<b>无法并行训练</b>，效率低。</td>
+    </tr>
+    <tr>
+      <td><b>LSTM（长短期记忆网络）</b></td>
+      <td>① 引入<b>遗忘门、输入门、输出门与细胞状态（Cell State）</b>，大幅缓解梯度消失，能有效学习较长距离的时序依赖；② 相比传统 RNN 训练更稳定，中小规模序列任务表现稳健。</td>
+      <td>① 依然属于顺序循环结构，<b>无法打破时间步串行依赖，难以大规模并行加速</b>；② 内部门控矩阵使参数量与计算开销约为普通 RNN 的 4 倍；③ 面对超长序列（数千 token）仍会出现记忆衰减。</td>
+    </tr>
+    <tr>
+      <td><b>Transformer</b></td>
+      <td>① 抛弃循环、完全基于<b>自注意力（Self-Attention）</b>，任意两位置直接交互（路径长度 <b>O(1)</b>），<b>极擅长捕捉超长距离全局依赖</b>；② 全序列可高度<b>并行计算</b>，极适合 GPU 集群训练超大规模预训练模型（如 BERT/GPT）。</td>
+      <td>① 自注意力时间与显存复杂度随序列长度呈平方增长 <b>O(n²)</b>，超长文本计算与显存成本高；② 本身无时序归纳偏置，必须额外引入<b>位置编码（Positional Encoding）</b>；③ 参数量庞大，在<b>小数据集上更容易过拟合</b>，对数据量与算力要求高。</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr/>
+
+<h1>五、今年实验七联动：GRU + 全局注意力中译英机器翻译</h1>
+
+<callout background-color="light-purple" emoji="🧪">
+  <p><b>本地实验七《GRU 注意力中译英》核心复盘（2025 开放题顶级素材！）</b></p>
+  <ul>
+    <li><b>任务与数据</b>：使用课程中英平行语料 <code>eng-cmn.txt</code>（24,026 条），以中文字符为源序列、英文词与标点为目标序列；按<b>规范化中文原句 7:3 分组划分</b>（6,613 条独立测试原句，防止同一中文句对应多条英文译文发生泄露），词表严格仅由训练集构建。</li>
+    <li><b>模型与实测指标</b>：PyTorch 搭建 128 维隐藏态 <b>GRU 编码器 + 带全局注意力（Global Attention）的 GRU 解码器</b>（Adam, lr=0.002, batch=96, 14 epochs）；在全部 6,613 测试原句上贪心解码达到 <b>语料级 BLEU-4 = 18.88</b>、<b>平均平滑句级 BLEU-4 = 18.28</b>，并可视化短句成功、长句部分匹配与 OOV 失败案例的注意力热力图。</li>
+    <li><b>工程难点与解决</b>：① 一句多译随机切分会导致严重数据泄露 → 按规范化中文原句分组切分；② 长句编码遗忘与词序倒装 → 加入全局注意力动态对齐源端各字状态，热力图清晰展现了中英文语序重排对齐关系。</li>
+  </ul>
+</callout>

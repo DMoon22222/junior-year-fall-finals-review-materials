@@ -1,0 +1,192 @@
+<title>机器学习 Ch 06 — 决策树与集成学习（Random Forest / AdaBoost / GBDT）（飞书导入版）</title>
+
+<callout background-color="light-blue" emoji="📌">
+  <p><b>本篇覆盖范围与考情定位</b></p>
+  <ul>
+    <li><b>资料来源</b>：SMIL 课程课件 <code>6 ensemble methods-V2.1.pptx</code>（54 页）+ 飞书讲义（二）第六章 + <b>今年实验四《基于 AdaBoost 算法的人脸检测》</b> + 2024/2025 真题。</li>
+    <li><b>考情定位（重要度 ★★★★★，大题必考双王炸！）</b>：考纲明确指出<b>“决策树（只考 ID3 分类树）已经决定考大题”</b>且<b>“AdaBoost 必考手算！”</b>。务必熟练手算<b>信息熵、信息增益（打网球例题）</b>、<b>AdaBoost 迭代权重更新与分类器系数 α_t</b>，并掌握 Bagging/RF/Boosting/GBDT 对比。</li>
+  </ul>
+</callout>
+
+<callout background-color="light-green" emoji="💡">
+  <p><b>小白通俗导读（Intuitive Overview）</b></p>
+  <p><b>决策树（Decision Tree）</b>就像玩“20 个问题猜人名”的游戏：每一问都挑最能把剩下候选人“劈得最干净（纯度提升最大 = 信息增益最大）”的特征来问，一直问到每个叶子全属于同一类为止。单棵树容易过拟合，于是诞生了<b>集成学习（Ensemble Learning）</b>——“三个臭皮匠顶个诸葛亮”！有两种流派：<b>Bagging / 随机森林</b>是让一群独立小树“并行抽签各自学、最后民主投票”（降方差）；<b>Boosting / AdaBoost</b>是让一群弱分类器“串行接力纠错”，前一轮谁做错了题就把错题权重调大，逼着下一轮死磕错题，最后按学霸/学渣表现加权投票（降偏差）！</p>
+</callout>
+
+<hr/>
+
+<h1>一、决策树（ID3 分类树 — 必考手算大题！）</h1>
+
+<h2>1.1 考试范围与 ID3 核心思想</h2>
+<ul>
+  <li><b>范围确认</b>：课程与考试<b>仅考查 ID3 决策树（适用于离散特征的分类问题）</b>，以<b>信息增益（Information Gain）</b>作为选择最优划分属性的准则。</li>
+  <li><b>划分原则</b>：好的划分让每个子节点尽可能“纯”（全正或全负，熵接近 0）；差的划分让正负例五五开（熵接近 1）。</li>
+</ul>
+
+<h2>1.2 信息熵与信息增益必背公式</h2>
+<p>设样本集合 <latex>D</latex> 中包含 <latex>K</latex> 个类别，第 <latex>k</latex> 类所占比例为 <latex>p_k = |D_k| / |D|</latex>（二分类记正例比例 <latex>p_+</latex>、负例比例 <latex>p_-</latex>）：</p>
+<latex>信息熵（Entropy）：   Ent(D) = −∑_{k=1}^K p_k · log₂(p_k)
+  （二分类口诀：负数 比例 A·log₂A − 比例 B·log₂B，约定 0·log₂0 = 0）
+
+信息增益（Information Gain）：
+  Gain(D, A) = Ent(D) − ∑_{v ∈ Values(A)} (|D_v| / |D|) · Ent(D_v)</latex>
+<p>其中 <latex>Values(A)</latex> 为属性 <latex>A</latex> 的所有可能取值，<latex>D_v</latex> 为 <latex>D</latex> 中属性 <latex>A</latex> 取值为 <latex>v</latex> 的子集。<b>每步选择使 <latex>Gain(D, A)</latex> 最大的属性作为当前节点划分属性！</b></p>
+
+<img path="@./机器学习/飞书导入文档/figs_ch06/ch06_s013_1.png" caption="图 6-1：二分类信息熵随正例比例变化曲线（p=0.5 处达最大值 1，源自 SMIL Ch 06 Slide 13）"/>
+
+<h2>1.3 经典例题手算全过程：打网球（Play Tennis, 14 样本）</h2>
+<p>总样本 <latex>|D| = 14</latex>：9 个 Yes（正），5 个 No（负）。四个候选属性：<code>Outlook</code>（天气）、<code>Temperature</code>（温度）、<code>Humidity</code>（湿度）、<code>Wind</code>（风力）。</p>
+<ol>
+  <li><b>Step 1 计算根节点总熵</b>：
+    <latex>Ent(D) = −(9/14)log₂(9/14) − (5/14)log₂(5/14) ≈ 0.940 bits</latex>
+  </li>
+  <li><b>Step 2 分别计算四个属性的信息增益</b>：
+    <ul>
+      <li><b>Outlook</b>：Sunny（5 条：2+, 3-，Ent=0.971）、Overcast（4 条：4+, 0-，<b>Ent=0</b>）、Rain（5 条：3+, 2-，Ent=0.971）<br/>
+        <latex>Gain(D, Outlook) = 0.940 − [(5/14)×0.971 + (4/14)×0 + (5/14)×0.971] = 0.940 − 0.693 = 0.247</latex></li>
+      <li><b>Humidity</b>：<latex>Gain(D, Humidity) = 0.152</latex></li>
+      <li><b>Wind</b>：<latex>Gain(D, Wind) = 0.048</latex></li>
+      <li><b>Temperature</b>：<latex>Gain(D, Temperature) = 0.029</latex></li>
+    </ul>
+    <b>结论</b>：<code>Outlook</code> 信息增益最大（0.247），选作根节点！
+  </li>
+  <li><b>Step 3 递归展开子节点</b>：
+    <ul>
+      <li><code>Outlook = Overcast</code>：4 条全为 Yes（已纯，Ent=0），直接生成叶节点 <b>Yes</b>！</li>
+      <li><code>Outlook = Sunny</code>（5 条：2+, 3-）：在剩余属性中计算，<b>Humidity</b> 信息增益最大（High→全 No，Normal→全 Yes），一次彻底纯化停止！</li>
+      <li><code>Outlook = Rain</code>（5 条：3+, 2-）：在剩余属性中计算，<b>Wind</b> 信息增益最大（Strong→全 No，Weak→全 Yes），一次彻底纯化停止！</li>
+    </ul>
+  </li>
+</ol>
+
+<img path="@./机器学习/飞书导入文档/figs_ch06/ch06_s021_1.png" caption="图 6-2：打网球数据集最终生成的完整 ID3 决策树（源自 SMIL Ch 06 Slide 21）"/>
+
+<h2>1.4 决策树递归停止的三种条件（TreeGenerate 伪代码考点）</h2>
+<ol>
+  <li>当前节点样本全属于同一类别（已纯，直接标为该类叶节点）；</li>
+  <li>当前属性集 <latex>A</latex> 为空，或所有样本在 <latex>A</latex> 上取值相同无法划分（标为样本中<b>多数类 Majority Class</b> 的叶节点）；</li>
+  <li>当前分支子集 <latex>D_v</latex> 为空（标为父节点样本中多数类的叶节点）。</li>
+</ol>
+
+<hr/>
+
+<h1>二、集成学习概览：Bagging、随机森林与 Boosting</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>方法</th>
+      <th>训练方式</th>
+      <th>数据/特征采样策略</th>
+      <th>组合方式</th>
+      <th>主要降低</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>Bagging（装袋法）</b></td>
+      <td><b>并行</b>独立训练 <latex>T</latex> 个基学习器</td>
+      <td>自助采样（<b>Bootstrap</b>：有放回随机抽取样本）</td>
+      <td>等权多数投票 / 平均</td>
+      <td><b>降低方差（Variance）</b>，抗过拟合</td>
+    </tr>
+    <tr>
+      <td><b>随机森林（Random Forest）</b></td>
+      <td>Bagging 的决策树扩展（并行）</td>
+      <td><b>双随机</b>：样本 Bootstrap + 每次节点分裂仅从 <latex>p</latex> 个特征中随机抽 <latex>m</latex> 个特征择优（结构随机、训练更快、树间相关性更低）</td>
+      <td>等权多数投票 / 平均</td>
+      <td><b>进一步降低方差</b></td>
+    </tr>
+    <tr>
+      <td><b>Boosting（提升法，如 AdaBoost/GBDT）</b></td>
+      <td><b>串行</b>迭代，后一轮依赖前一轮误差</td>
+      <td>不靠重采样，而是<b>动态调整样本权重</b>（AdaBoost）或<b>拟合前一轮残差</b>（GBDT）</td>
+      <td>按基学习器精度<b>加权线性组合</b></td>
+      <td><b>主要降低偏差（Bias）</b>，把弱分类器提升为强分类器</td>
+    </tr>
+  </tbody>
+</table>
+
+<img path="@./机器学习/飞书导入文档/figs_ch06/ch06_s027_1.png" caption="图 6-3：随机森林（Random Forest）样本+特征双随机流程（源自 SMIL Ch 06 Slide 27）"/>
+
+<hr/>
+
+<h1>三、AdaBoost 算法与手算全推导（期末必考！）</h1>
+
+<h2>3.1 核心思想与四大步骤公式（一字不差背熟！）</h2>
+<p>给定二分类训练集 <latex>D = {(x₁, y₁), …, (x_N, y_N)}</latex>，其中 <latex>yᵢ ∈ {−1, +1}</latex>，共迭代 <latex>T</latex> 轮：</p>
+
+<latex>Step 1  初始化样本权重（均匀分布）：
+        w₁(i) = 1 / N,    i = 1, 2, …, N
+
+Step 2  第 t 轮训练弱分类器 h_t(x) ∈ {−1, +1}，计算加权分类错误率：
+        e_t = ∑_{i: h_t(xᵢ) ≠ yᵢ} w_t(i)    （即所有被 h_t 分错的样本当前权重之和！）
+
+Step 3  计算弱分类器 h_t 的话语权（系数 α_t）：
+        α_t = (1 / 2) · ln( (1 − e_t) / e_t )
+        （注意：当 e_t &lt; 0.5 时 α_t &gt; 0，且错误率 e_t 越小，α_t 越大！）
+
+Step 4  更新并归一化下一轮样本权重：
+        w_{t+1}(i) = [ w_t(i) · exp(−α_t · yᵢ · h_t(xᵢ)) ] / Z_t
+        其中归一化因子 Z_t = ∑ᵢ w_t(i) · exp(−α_t · yᵢ · h_t(xᵢ))
+
+        ★ 手算神速等价规则（免算 Z_t 的考场神技！）：
+          • 若样本被分对（yᵢ h_t(xᵢ) = +1）：新权重乘以 exp(−α_t) = √(e_t / (1 − e_t))，权重变小！
+            直接缩放公式：w_{t+1}(对) = w_t(对) / [ 2(1 − e_t) ]
+          • 若样本被分错（yᵢ h_t(xᵢ) = −1）：新权重乘以 exp(+α_t) = √((1 − e_t) / e_t)，权重变大！
+            直接缩放公式：w_{t+1}(错) = w_t(错) / [ 2 e_t ]
+          （验算妙招：更新后所有分错样本的新权重之和恒等于 0.5，所有分对样本的新权重之和也恒等于 0.5！）
+
+Step 5  输出最终强分类器（非线性决策边界！）：
+        H(x) = sign( ∑_{t=1}^T α_t · h_t(x) )</latex>
+
+<img path="@./机器学习/飞书导入文档/figs_ch06/ch06_s031_1.png" caption="图 6-4：AdaBoost 完整算法流程（源自 SMIL Ch 06 Slide 31）"/>
+
+<h2>3.2 经典手算例题（课件 Slide 43–44 原题演练！）</h2>
+<p><b>题目</b>：给定 10 个一维样本 <latex>x = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]</latex>，对应标签 <latex>y = [+1, +1, +1, −1, −1, −1, +1, +1, +1, −1]</latex>。用阈值决策树桩作为弱分类器执行第 1 轮 AdaBoost：</p>
+<ol>
+  <li><b>初始化</b>：10 个样本初始权重均为 <latex>w₁(i) = 0.1</latex>。</li>
+  <li><b>找第 1 轮最优阈值</b>：取阈值 <latex>v = 2.5</latex>，规则 <latex>h₁(x) = +1 (x &lt; 2.5), −1 (x &gt; 2.5)</latex>。
+    <ul>
+      <li>被分错的样本为 <latex>x = 6, 7, 8</latex>（共 3 个），故加权错误率 <latex>e₁ = 3 × 0.1 = 0.3</latex>（最小）。</li>
+    </ul>
+  </li>
+  <li><b>计算 <latex>α₁</latex></b>：<latex>α₁ = (1/2) ln((1 − 0.3)/0.3) = (1/2) ln(7/3) ≈ 0.4236</latex>。</li>
+  <li><b>更新第 2 轮权重（直接用神速公式！）</b>：
+    <ul>
+      <li>7 个分对样本（x=0,1,2,3,4,5,9）：<latex>w₂ = 0.1 / (2 × 0.7) = 1/14 ≈ 0.0714</latex>（总和 7/14 = 0.5）；</li>
+      <li>3 个分错样本（x=6,7,8）：<latex>w₂ = 0.1 / (2 × 0.3) = 1/6 ≈ 0.1667</latex>（总和 3/6 = 0.5）；</li>
+      <li>总和刚好为 1.0！下一轮决策树桩将被迫重点照顾 x=6,7,8，选阈值 v=8.5！</li>
+    </ul>
+  </li>
+</ol>
+
+<img path="@./机器学习/飞书导入文档/figs_ch06/ch06_s043_1.png" caption="图 6-5：AdaBoost 一维样本迭代手算示例（源自 SMIL Ch 06 Slide 43）"/>
+
+<h2>3.3 使用 AdaBoost 的五大理由与主要局限（选择/简答）</h2>
+<ul>
+  <li><b>五大优点</b>：① 只需极简单的弱分类器（如单层决策树桩）；② 组合后能达到强分类器精度且可构造非线性边界（因外层有非线性 sign 函数）；③ 可与任意弱学习算法结合；④ 超参数极少（几乎只需选迭代轮数 T）；⑤ 可拓展至多分类问题。</li>
+  <li><b>主要局限</b>：过度依赖基学习器，且<b>对噪声数据和异常点（Outliers）非常敏感</b>（因为噪声点反复被分错，权重会指数级暴涨，干扰后续学习器）。</li>
+</ul>
+
+<hr/>
+
+<h1>四、GBDT（Gradient Boosting Decision Tree — 概念了解）</h1>
+<ul>
+  <li><b>核心思想</b>：不同于 AdaBoost 调样本权重，GBDT 让每一棵新回归树去拟合前面所有树累加预测后的<b>残差（Residual）</b>——而对于平方损失 <latex>L = (1/2)(y − F(x))²</latex>，残差 <latex>y − F(x)</latex> 恰好等于<b>损失函数的负梯度 <latex>−∂L/∂F</latex></b>！因此叫做“梯度提升决策树”。</li>
+</ul>
+
+<img path="@./机器学习/飞书导入文档/figs_ch06/ch06_s049_1.png" caption="图 6-6：GBDT 逐树拟合残差的核心思路（源自 SMIL Ch 06 Slide 49）"/>
+
+<hr/>
+
+<h1>五、今年实验四联动：基于 Haar 特征与手写 AdaBoost 的人脸检测</h1>
+
+<callout background-color="light-purple" emoji="🧪">
+  <p><b>本地实验四《基于 AdaBoost 算法的人脸检测》核心复盘（2025 开放题极佳素材！）</b></p>
+  <ul>
+    <li><b>数据集与特征</b>：165 张 Yale B 人脸 + 100 张 CIFAR-10 非人脸（32×32），固定划分为 185 训练 / 80 验证；手写<b>积分图（Integral Image）</b>实现 2000 个 <b>Haar-like 矩形特征</b>的 <latex>O(1)</latex> 快速提取。</li>
+    <li><b>算法与实测指标</b>：从零实现加权决策树桩弱分类器 + 50 轮手写 AdaBoost；验证集达到 <b>Precision 92.31%、Recall 96.00%、Accuracy 92.50%</b>；并与 OpenCV 预训练级联分类器对照。</li>
+    <li><b>工程难点与解决</b>：① 暴力计算 2000 个矩形像素和太慢 → 用积分图实现常数时间查表；② 穷举所有特征与阈值耗时 → 对特征值排序并结合样本权重前缀和一次扫描求出最优加权错误率；③ OpenCV 级联分类器在 32×32 小图上零检出、在复杂大图有误检 → 明确区分“单窗二分类评测”与“整图多尺度滑窗检测”的场景差异。</li>
+  </ul>
+</callout>

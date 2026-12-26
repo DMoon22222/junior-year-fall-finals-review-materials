@@ -1,0 +1,194 @@
+<title>机器学习 Ch 03 — 线性分类、SVM、随机梯度下降与多分类（飞书导入版）</title>
+
+<callout background-color="light-blue" emoji="📌">
+  <p><b>本篇覆盖范围与考情定位</b></p>
+  <ul>
+    <li><b>资料来源</b>：SMIL 课程课件 <code>3 Linear Classification and Support Vector Machine and Stochastic Gradient Descent and Multi-class Classification-V5.1.pptx</code>（69 页）+ 飞书讲义（一）第三章 + <b>今年实验二《分类算法对比》</b> + 2024 真题。</li>
+    <li><b>考情定位（重要度 ★★★★★，计算与概念双核心！）</b>：必考 <b>SVM 最大间隔原理与几何间隔推导</b>、<b>软间隔（松弛变量）与 Hinge Loss 梯度计算（考纲点名必考！）</b>、<b>GD / SGD / Mini-batch SGD / Adam / AdaGrad 对比</b>、<b>多分类三大策略（OvR / OvO / DDAG / KNN / Label Tree）</b>。</li>
+  </ul>
+</callout>
+
+<callout background-color="light-green" emoji="💡">
+  <p><b>小白通俗导读（Intuitive Overview）</b></p>
+  <p>线性回归是“画线串起数据点”，而<b>线性分类</b>是“画一条楚河汉界把红蓝两堆点分开”。无数条线都能分开，哪条最好？<b>SVM（支持向量机）</b>的哲学非常硬核：<b>“把马路修得越宽越好！”</b>——离两边最近的点（支持向量）越远，新来的样本稍微抖动一点也不会分错（泛化最强）。现实中数据往往混杂噪点没法完美分开，于是允许少数点“越界”但要交罚款（<b>松弛变量 + Hinge Loss</b>）。面对海量数据，每次算全量梯度太慢，改用抽一个或一小批样本估算梯度（<b>SGD / Mini-batch SGD</b>），就像一边走路一边看局部路牌，快得飞起！</p>
+</callout>
+
+<hr/>
+
+<h1>一、线性分类与支持向量机（SVM）</h1>
+
+<h2>1.1 二分类线性分类器</h2>
+<p>给定训练集 <latex>{(xᵢ, yᵢ)}</latex>，其中 <latex>xᵢ ∈ ℝᵐ</latex>，标签 <latex>yᵢ ∈ {−1, +1}</latex>。线性分类器定义超平面 <latex>wᵀx + b = 0</latex>（2D 为直线，3D 为平面，高维为超平面；<latex>w</latex> 为法向量，<latex>b</latex> 为偏置）：</p>
+<latex>f(x) = sign(wᵀx + b) = { +1, 若 wᵀx + b ≥ 0；  −1, 若 wᵀx + b &lt; 0 }</latex>
+
+<h2>1.2 硬间隔 SVM（Maximum Margin Solution）推导</h2>
+<p>在所有能正确分开正负样本的超平面中，SVM 选择使两类支持超平面 <latex>H₁: wᵀx + b = +1</latex> 与 <latex>H₂: wᵀx + b = −1</latex> 之间<b>几何间隔（Geometric Margin）最大</b>的超平面——在输入扰动下最稳定！</p>
+<ul>
+  <li>两平行超平面 <latex>H₁</latex> 与 <latex>H₂</latex> 之间的距离（间隔宽度）为：<latex>Margin = 2 / ‖w‖₂</latex>（单侧间隔为 <latex>1 / ‖w‖₂</latex>）。</li>
+  <li>将所有正样本约束在 <latex>wᵀxᵢ + b ≥ +1</latex>、负样本约束在 <latex>wᵀxᵢ + b ≤ −1</latex>，合并写为：<b><latex>yᵢ(wᵀxᵢ + b) ≥ 1</latex></b>（同号相乘必 ≥ 1）。</li>
+  <li>最大化 <latex>2 / ‖w‖₂</latex> 等价于最小化 <latex>(1/2)‖w‖₂²</latex>，得到<b>硬间隔 SVM 原问题</b>：</li>
+</ul>
+<latex>min_{w, b}  (1/2) ‖w‖₂²
+s.t.        yᵢ(wᵀxᵢ + b) ≥ 1,    i = 1, 2, …, n</latex>
+
+<img path="@./机器学习/飞书导入文档/figs_ch03/ch03_s009_1.png" caption="图 3-1：最大间隔决策边界（源自 SMIL Ch 03 Slide 9）"/>
+
+<img path="@./机器学习/飞书导入文档/figs_ch03/ch03_s011_1.png" caption="图 3-2：SVM 支持向量与间隔几何推导（源自 SMIL Ch 03 Slide 11）"/>
+
+<h2>1.3 软间隔 SVM、松弛变量与 Hinge Loss（必考计算！）</h2>
+<p>现实数据常存在异常点（Outliers）或线性不可分情况。引入非负<b>松弛变量（Slack Variable）</b><latex>ξᵢ ≥ 0</latex> 表示第 i 个样本违背间隔约束的程度，并引入惩罚系数 <latex>C &gt; 0</latex> 权衡“大间隔”与“少犯错”：</p>
+<latex>min_{w, b, ξ}  (1/2) ‖w‖₂² + C ∑ᵢ₌₁ⁿ ξᵢ
+s.t.           yᵢ(wᵀxᵢ + b) ≥ 1 − ξᵢ,   ξᵢ ≥ 0</latex>
+
+<p>由约束等价得到 <latex>ξᵢ = max(0, 1 − yᵢ(wᵀxᵢ + b))</latex>，代入目标函数即转为<b>无约束的 Hinge Loss（铰链损失）+ L2 正则化形式</b>（与课程梯度计算直接对应！）：</p>
+<latex>L(w, b) = (1/2) ‖w‖₂² + C ∑ᵢ₌₁ⁿ max(0, 1 − yᵢ(wᵀxᵢ + b))</latex>
+<p><i>注：有时也写作 <latex>(λ/2)‖w‖₂² + (1/n)∑ max(0, 1 − yᵢ(wᵀxᵢ + b))</latex>，两者仅差常数倍，求导方法完全相同！</i></p>
+
+<img path="@./机器学习/飞书导入文档/figs_ch03/ch03_s020_1.png" caption="图 3-3：Hinge Loss 铰链损失函数曲线（源自 SMIL Ch 03 Slide 20）"/>
+
+<h2>1.4 SVM 梯度计算（考纲点名必考！背熟分段求导！）</h2>
+<p>记单个样本的间隔函数值 <latex>zᵢ = yᵢ(wᵀxᵢ + b)</latex>，对分段函数 <latex>h(zᵢ) = max(0, 1 − zᵢ)</latex> 求次梯度：</p>
+<ul>
+  <li>若 <latex>1 − yᵢ(wᵀxᵢ + b) &gt; 0</latex>（即 <latex>yᵢ(wᵀxᵢ + b) &lt; 1</latex>，落在间隔内或分错）：该样本激活损失，对 <latex>w</latex> 的偏导为 <b><latex>−yᵢ xᵢ</latex></b>，对 <latex>b</latex> 的偏导为 <b><latex>−yᵢ</latex></b>。</li>
+  <li>若 <latex>1 − yᵢ(wᵀxᵢ + b) ≤ 0</latex>（即 <latex>yᵢ(wᵀxᵢ + b) ≥ 1</latex>，正确分类且在安全间隔外）：损失恒为 0，对 <latex>w</latex> 和 <latex>b</latex> 的偏导均为 <b><latex>0</latex></b>！</li>
+</ul>
+
+<latex>∂L / ∂w = w + C ∑ᵢ₌₁ⁿ g_w(i)，其中 g_w(i) = { −yᵢ xᵢ, 若 yᵢ(wᵀxᵢ + b) &lt; 1；   0, 若 yᵢ(wᵀxᵢ + b) ≥ 1 }
+∂L / ∂b =     C ∑ᵢ₌₁ⁿ g_b(i)，其中 g_b(i) = { −yᵢ,    若 yᵢ(wᵀxᵢ + b) &lt; 1；   0, 若 yᵢ(wᵀxᵢ + b) ≥ 1 }</latex>
+
+<img path="@./机器学习/飞书导入文档/figs_ch03/ch03_s025_1.png" caption="图 3-4：SVM Hinge Loss 梯度计算官方公式（源自 SMIL Ch 03 Slide 25）"/>
+
+<callout background-color="light-yellow" emoji="⚠️">
+  <p><b>拓展概念速记（核函数 Kernel Trick）</b>：线性不可分数据时，可通过非线性映射 <latex>φ(x)</latex> 映射到高维空间使其线性可分，而核函数 <latex>K(xᵢ, xⱼ) = φ(xᵢ)ᵀφ(xⱼ)</latex> 避免了显式计算高维特征内积。常见核函数：<b>线性核（Linear，高维稀疏如文本）</b>、<b>多项式核（Poly）</b>、<b>径向基/高斯核（RBF，最通用，实验二/三均用到）</b>。</p>
+</callout>
+
+<hr/>
+
+<h1>二、随机梯度下降（SGD）与优化器家族</h1>
+
+<h2>2.1 为什么需要 SGD？（四大驱动力）</h2>
+<ol>
+  <li>样本之间存在大量<b>信息冗余</b>（相似样本提供的梯度几乎一致，没必要每次都扫全集）。</li>
+  <li>海量样本允许我们承受带噪声的近似梯度更新。</li>
+  <li>流式/在线数据永不停止，不可能等所有数据到齐再更新。</li>
+  <li>非平稳（Non-stationary）数据分布随时间变化，需要快速跟踪更新。</li>
+</ol>
+
+<h2>2.2 GD vs. SGD vs. Mini-Batch SGD 全面对比（2024 真题考点）</h2>
+<table>
+  <thead>
+    <tr>
+      <th>优化方法</th>
+      <th>每次使用样本数</th>
+      <th>核心优点</th>
+      <th>核心缺点</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>批量梯度下降（BGD / GD）</b></td>
+      <td>全部 <latex>n</latex> 个样本</td>
+      <td>梯度方向精确、更新平稳、易收敛到精确解</td>
+      <td>大数据下每步计算极慢、内存开销极大、无法在线学习</td>
+    </tr>
+    <tr>
+      <td><b>随机梯度下降（SGD）</b></td>
+      <td>随机 <b>1</b> 个样本</td>
+      <td>计算极快、内存占用极少、噪声有助于<b>跳出局部极小值/鞍点</b>、适合大数据与复杂模型</td>
+      <td>梯度<b>方差大（Variance is large）</b>、迭代振荡不稳定、难以收敛到极高精度</td>
+    </tr>
+    <tr>
+      <td><b>小批量梯度下降（Mini-Batch SGD）</b></td>
+      <td>随机子集 <latex>S_k</latex>（常用 <latex>2³–2⁶</latex> 如 32/64/128）</td>
+      <td><b>兼顾效率与稳定</b>：大幅降低方差 + 充分利用 GPU 矩阵并行加速，深度学习默认标配</td>
+      <td>引入新超参数 <code>batch_size</code>（批量越大单步越慢但收敛步数越少）</td>
+    </tr>
+  </tbody>
+</table>
+
+<img path="@./机器学习/飞书导入文档/figs_ch03/ch03_s038_1.png" caption="图 3-5：Mini-batch 大小对计算耗时与迭代次数的影响（源自 SMIL Ch 03 Slide 38）"/>
+
+<h2>2.3 自适应优化器与 SGD 工程实践建议</h2>
+<ul>
+  <li><b>AdaGrad（Adaptive Gradient）</b>：累积每个参数历史梯度的平方和作为学习率分母——频繁更新的参数学习率变小，稀疏参数学习率较大（适合稀疏数据）；<b>缺点</b>是分母单调递增，后期学习率趋近 0 导致训练过早停滞。</li>
+  <li><b>Adam（Adaptive Moment Estimation）</b>：结合 <b>Momentum（一阶矩/梯度均值）</b> 与 <b>RMSprop（二阶矩/梯度方差指数移动平均）</b> 并做偏差修正，为每个参数自适应调节学习率；收敛快、对初始学习率较不敏感（实验五/六/七均采用 Adam）。</li>
+  <li><b>SGD 工程 5 条黄金建议（讲义原话）</b>：① 训练前<b>随机打乱（Shuffle）</b>样本；② 监控训练损失与留出验证集误差；③ 用<b>有限差分（数值梯度）</b>校验梯度代码；④ 充分利用样本稀疏性；⑤ 先在小样本子集上快速调试学习率。</li>
+</ul>
+
+<hr/>
+
+<h1>三、多类别分类问题（Multi-class Classification）</h1>
+
+<h2>3.1 三种分类问题辨析</h2>
+<ul>
+  <li><b>二分类（Binary Classification）</b>：每个样本属于 2 个互斥类之一（如垃圾邮件识别）。</li>
+  <li><b>多类别分类（Multi-class Classification）</b>：每个样本仅属于 <latex>K &gt; 2</latex> 个互斥类中的<b>恰好一类</b>（经典数据集：MNIST、CIFAR-10、CIFAR-100）。</li>
+  <li><b>多标签分类（Multi-label Classification）</b>：一个样本可同时拥有多个标签（如一张图片同时含“猫”和“沙发”）。</li>
+</ul>
+
+<h2>3.2 多分类三大通用策略（2024 真题考点！）</h2>
+<table>
+  <thead>
+    <tr>
+      <th>策略大类</th>
+      <th>代表方法</th>
+      <th>核心机制</th>
+      <th>优点</th>
+      <th>缺点</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>一、二分类转换</b></td>
+      <td><b>One-vs-Rest（OvR，一对多）</b></td>
+      <td>为 <latex>K</latex> 类训练 <latex>K</latex> 个二分类器（第 k 类 vs 其余所有类），预测取置信度最高者</td>
+      <td>只需训练 <latex>K</latex> 个分类器，实现简单</td>
+      <td>① 正负样本分布<b>严重不平衡</b>（1 vs K-1）；② 存在模糊区导致决策失误</td>
+    </tr>
+    <tr>
+      <td><b>一、二分类转换</b></td>
+      <td><b>One-vs-One（OvO，一对一）</b></td>
+      <td>任意两类间训练一个二分类器，共 <latex>K(K−1)/2</latex> 个，预测时多数投票</td>
+      <td>每个分类器类别均衡、训练数据子集小</td>
+      <td>① 分类器数量随 <latex>K²</latex> 爆炸，计算复杂；② 可能出现平票模糊</td>
+    </tr>
+    <tr>
+      <td><b>一、二分类转换</b></td>
+      <td><b>DDAG（决策有向无环图）</b></td>
+      <td>训练同 OvO，测试时沿 DAG 从根向下每次淘汰 1 类，只需走 <latex>K−1</latex> 步</td>
+      <td>大幅加速 OvO 的测试推理速度</td>
+      <td>节点顺序可能影响边界样本决策</td>
+    </tr>
+    <tr>
+      <td><b>二、二分类扩展（Extension）</b></td>
+      <td><b>KNN、Softmax、决策树、神经网络</b></td>
+      <td>模型原生支持输出多类（如 KNN 找最近 K 个邻居多数表决）</td>
+      <td>KNN <b>无参数（Non-parametric）</b>、无需显式训练、天然支持多分类</td>
+      <td>KNN 预测时计算与内存开销极大（需保存全量训练集），非欧氏距离难定义</td>
+    </tr>
+    <tr>
+      <td><b>三、层级分类（Hierarchy）</b></td>
+      <td><b>Label Tree（标签树）</b></td>
+      <td>将类别聚类成树形结构，预测从根走到叶节点（复杂度降至 <latex>O(log K)</latex>）</td>
+      <td>类别数极大时显著降低预测成本</td>
+      <td>严重依赖前期层次聚类的质量，上层分错无法挽回</td>
+    </tr>
+  </tbody>
+</table>
+
+<img path="@./机器学习/飞书导入文档/figs_ch03/ch03_s052_1.png" caption="图 3-6：One-vs-One 多分类投票机制（源自 SMIL Ch 03 Slide 52）"/>
+
+<img path="@./机器学习/飞书导入文档/figs_ch03/ch03_s060_1.jpg" caption="图 3-7：Label Tree 层级多分类示意（源自 SMIL Ch 03 Slide 60）"/>
+
+<hr/>
+
+<h1>四、今年实验二联动：Breast Cancer &amp; Iris 分类算法对比</h1>
+
+<callout background-color="light-purple" emoji="🧪">
+  <p><b>本地实验二《分类算法对比》核心复盘</b></p>
+  <ul>
+    <li><b>任务</b>：在二分类 <code>Breast Cancer</code> 与三分类 <code>Iris</code> 上，采用固定 70/30 分层划分 + 训练集内部 5 折交叉验证（每折独立预处理防泄露），系统对比 <b>Logistic Regression、Linear SVM、RBF SVM</b>。</li>
+    <li><b>结果</b>：Breast Cancer 上三模型均正确分类 197/205（准确率 <code>96.10%</code>，AUC <code>0.9918–0.9929</code>）；Iris 三分类上 Linear SVM 达 <code>93.33%</code>（42/45），LR 与 RBF SVM 均达 <code>91.11%</code>（41/45）。</li>
+    <li><b>关键发现</b>：参数敏感性曲线表明，增大惩罚系数 <code>C</code> 或核参数 <code>γ</code> 虽能持续提升训练拟合度，但并不一定提高验证准确率，印证了软间隔 C 的正则化权衡作用。</li>
+  </ul>
+</callout>

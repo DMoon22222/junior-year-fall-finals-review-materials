@@ -1,0 +1,100 @@
+<title>机器学习 Ch 08 — 主成分分析（PCA 降维）（飞书导入版）</title>
+
+<callout background-color="light-blue" emoji="📌">
+  <p><b>本篇覆盖范围与考情定位</b></p>
+  <ul>
+    <li><b>资料来源</b>：SMIL 课程课件 <code>8 Principal Component Analysis-V2-2023.pptx</code>（30 页）+ 飞书讲义（三）第八章 + <b>今年实验三《PCA 降维与可视化》</b> + 2024 真题。</li>
+    <li><b>考情定位（重要度 ★★★★）</b>：重点考查 <b>PCA 的动机（去冗余/去噪/可视化/降维）</b>、<b>PCA 五步法流程</b>、<b>最大方差准则的拉格朗日推导（得到特征方程 S w = λ w）</b>、<b>最小重构误差等价视角</b>以及<b>PCA 与线性自编码器的联系</b>。</li>
+  </ul>
+</callout>
+
+<callout background-color="light-green" emoji="💡">
+  <p><b>小白通俗导读（Intuitive Overview）</b></p>
+  <p>想象你要给一只三维立体茶壶拍一张二维照片（降维），从哪个角度拍最能保留茶壶的信息？肯定不是从正上方拍成一团圆，而是从侧面拍——让茶嘴、壶身、壶把在画面上<b>展开得最开（投影后的方差最大）</b>，同时还原回三维时的<b>失真最小（重构误差最小）</b>！<b>PCA（主成分分析）</b>就是用线性代数（协方差矩阵的特征分解）自动帮你找到这组互相垂直的“最佳拍摄视角（主成分）”，把 784 维的 MNIST 图像压成 171 维仍保留 95% 信息，让后续分类器跑得快一倍还不掉点！</p>
+</callout>
+
+<hr/>
+
+<h1>一、为什么需要降维（PCA 四大动机）</h1>
+<ol>
+  <li><b>消除数据冗余（Data Redundancy）</b>：现实特征间往往高度线性相关（如身高与腿长、相邻像素值），存在大量重复信息。</li>
+  <li><b>去噪（Noise Reduction）</b>：微小方差方向往往对应随机噪声，丢弃次要成分可起到平滑降噪效果。</li>
+  <li><b>数据可视化（Data Visualization）</b>：人类只能直观观察 2D/3D，将高维数据投影到前 2–3 个主成分可观察聚类分布。</li>
+  <li><b>缓解维度灾难与加速建模</b>：大幅减少特征数，降低存储、计算开销与过拟合风险。</li>
+</ol>
+
+<img path="@./机器学习/飞书导入文档/figs_ch08/ch08_s004_2.png" caption="图 8-1：高度相关数据的冗余性与主方向示意（源自 SMIL Ch 08 Slide 4）"/>
+
+<hr/>
+
+<h1>二、PCA 两大等价数学推导（核心重点！）</h1>
+
+<h2>2.1 视角一：最大方差准则（Maximum Variance Formulation — 必懂！）</h2>
+<p>设 <latex>N</latex> 个 <latex>D</latex> 维样本 <latex>{x₁, …, x_N}</latex> 已完成中心化（均值 <latex>x̄ = (1/N)∑x_n = 0</latex>），样本协方差矩阵为：</p>
+<latex>S = (1 / N) ∑_{n=1}^N (x_n − x̄)(x_n − x̄)ᵀ = (1 / N) X_centered · X_centeredᵀ   （对称半正定矩阵）</latex>
+
+<p>寻找第一个单位主成分方向（列向量）<latex>w₁</latex>（约束 <latex>w₁ᵀ w₁ = 1</latex>），使样本在该方向上的投影 <latex>z_n = w₁ᵀ x_n</latex> 的方差最大化：</p>
+<latex>投影方差：   Var(w₁ᵀ x) = (1 / N) ∑_{n=1}^N (w₁ᵀ x_n − w₁ᵀ x̄)² = w₁ᵀ S w₁
+
+构造优化问题： max_{w₁}  w₁ᵀ S w₁     s.t.  w₁ᵀ w₁ = 1
+
+引入拉格朗日乘子 λ₁：
+  L(w₁, λ₁) = w₁ᵀ S w₁ + λ₁ (1 − w₁ᵀ w₁)
+
+对 w₁ 求导并令其为 0：
+  ∂L / ∂w₁ = 2 S w₁ − 2 λ₁ w₁ = 0   ⟹   S w₁ = λ₁ w₁   （标准特征值方程！）
+
+两边左乘 w₁ᵀ（利用 w₁ᵀ w₁ = 1）：
+  w₁ᵀ S w₁ = λ₁</latex>
+
+<callout background-color="light-yellow" emoji="⚠️">
+  <p><b>绝美结论（务必背牢！）</b>：样本在单位特征向量 <latex>w_k</latex> 方向上的投影方差，<b>恰好就等于其对应的特征值 <latex>λ_k</latex></b>！因此：</p>
+  <ul>
+    <li><b>第 1 主成分</b> = 协方差矩阵 <latex>S</latex> <b>最大特征值 <latex>λ₁</latex></b> 对应的单位特征向量 <latex>w₁</latex>；</li>
+    <li><b>前 <latex>k</latex> 个主成分</b> = 前 <latex>k</latex> 大特征值对应的<b>两两正交的单位特征向量</b>组成的投影矩阵 <latex>W = [w₁, w₂, …, w_k]</latex>；</li>
+    <li><b>方差贡献率（Explained Variance Ratio）</b> = <latex>λ_j / ∑ᵢ₌₁ᴰ λᵢ</latex>；前 <latex>k</latex> 维<b>累计方差贡献率</b> = <latex>(∑ⱼ₌₁ᵏ λⱼ) / (∑ᵢ₌₁ᴰ λᵢ)</latex>（工程常取 ≥ 95% 或 99%）；</li>
+    <li><b>去相关性（Decorrelation）</b>：投影后的新特征协方差矩阵变成<b>对角矩阵</b> <latex>diag(λ₁, …, λ_k)</latex>，各新维度之间线性不相关！</li>
+  </ul>
+</callout>
+
+<img path="@./机器学习/飞书导入文档/figs_ch08/ch08_s010_1.png" caption="图 8-2：PCA 最大方差投影公式框架（源自 SMIL Ch 08 Slide 10）"/>
+
+<h2>2.2 视角二：最小重构误差准则（Minimum Reconstruction Error）</h2>
+<p>若将样本投影到 <latex>k</latex> 维子空间后再映射回原 <latex>D</latex> 维空间 <latex>x̃_n = ∑ⱼ₌₁ᵏ (wⱼᵀ x_n) wⱼ</latex>，最小化平均重构平方误差 <latex>(1/N)∑‖x_n − x̃_n‖₂²</latex> 的最优解，与最大方差准则<b>完全等价</b>！丢弃后 <latex>D−k</latex> 维所损失的重构误差恰好等于被丢弃特征值之和 <latex>∑_{j=k+1}^D λ_j</latex>。</p>
+
+<hr/>
+
+<h1>三、PCA 标准实施五步法 &amp; 与神经网络的联系</h1>
+
+<h2>3.1 标准五步法（简答/写步骤必背）</h2>
+<ol>
+  <li><b>数据预处理（标准化 / 去中心化）</b>：对每个特征减去均值（量纲不同时除以标准差标准化），避免数值量级大的特征主导主成分。</li>
+  <li><b>计算协方差矩阵</b>：<latex>S = (1/N) ∑ (xᵢ − x̄)(xᵢ − x̄)ᵀ</latex>（或等价对中心化矩阵做奇异值分解 SVD）。</li>
+  <li><b>特征值分解（Eigendecomposition）</b>：求解 <latex>S</latex> 的特征值 <latex>λ₁ ≥ λ₂ ≥ … ≥ λ_D</latex> 与对应单位正交特征向量 <latex>w₁, …, w_D</latex>。</li>
+  <li><b>选择前 <latex>k</latex> 个主成分</b>：按降维目标或累计方差贡献率（如 95%）选取前 <latex>k</latex> 个特征向量构成投影矩阵 <latex>W ∈ ℝ^(D×k)</latex>。</li>
+  <li><b>投影降维</b>：计算低维表示 <latex>zᵢ = Wᵀ xᵢ</latex>（批量矩阵形式 <latex>Z = X W</latex>）。</li>
+</ol>
+
+<img path="@./机器学习/飞书导入文档/figs_ch08/ch08_s024_1.png" caption="图 8-3：MNIST 手写数字取前 30 个主成分的重构效果（源自 SMIL Ch 08 Slide 24）"/>
+
+<img path="@./机器学习/飞书导入文档/figs_ch08/ch08_s025_1.png" caption="图 8-4：人脸识别中的特征脸（Eigen-face）主成分可视化（源自 SMIL Ch 08 Slide 25）"/>
+
+<h2>3.2 PCA 的局限与拓展（选择/简答）</h2>
+<ul>
+  <li><b>与神经网络的联系（讲义考点）</b>：PCA 在数学上等价于一个<b>单隐藏层、使用纯线性激活函数、最小化 MSE 重构损失的自编码器（Linear Autoencoder）</b>。</li>
+  <li><b>PCA 局限性</b>：① <b>无监督</b>（不利用类别标签，方差最大方向未必最利于分类，有监督线性降维用 LDA）；② <b>纯线性变换</b>，无法捕捉非线性流形结构（非线性可视化常用 <b>t-SNE</b>，见课件 Slide 28 对比）。</li>
+</ul>
+
+<hr/>
+
+<h1>四、今年实验三联动：MNIST 数据集 PCA 降维与分类加速</h1>
+
+<callout background-color="light-purple" emoji="🧪">
+  <p><b>本地实验三《PCA 降维与可视化》核心复盘（可作 2025 开放题素材）</b></p>
+  <ul>
+    <li><b>数据集</b>：MNIST 均衡子集 1000 张（0–9 每类 100 张，28×28 = 784 维），700/300 分层划分，标准化与 PCA 严格仅在训练集拟合防泄露。</li>
+    <li><b>方差分析结果</b>：前 20 个主成分累计保留 <code>48.41%</code> 训练方差；达到 <b>95% 累计方差</b>仅需 <b>171 维</b>（维度压缩 78%！）。</li>
+    <li><b>下游分类性能与效率对比</b>：相同配置的 RBF SVM 在原始 784 维上测试准确率 <code>83.00%</code>、中位拟合耗时 <code>67.66 ms</code>；在 PCA 171 维上测试准确率反微升至 <code>83.67%</code>，中位拟合耗时降至 <code>29.21 ms</code>（<b>训练提速 2.32 倍</b>！）。</li>
+    <li><b>困难与洞察</b>：2D 散点图因仅保留极低比例方差导致部分数字重叠，验证了“可视化降维（2D）”与“保信息建模降维（95% 阈值 171D）”需分别定维。</li>
+  </ul>
+</callout>

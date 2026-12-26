@@ -1,0 +1,109 @@
+<title>机器学习 Ch 09 — 推荐系统（协同过滤与矩阵分解）（飞书导入版）</title>
+
+<callout background-color="light-blue" emoji="📌">
+  <p><b>本篇覆盖范围与考情定位（补齐原飞书讲义缺失章节！）</b></p>
+  <ul>
+    <li><b>资料来源</b>：SMIL 课程课件 <code>9 Recommender System.pptx</code>（28 页）+ <b>2024 历年真题回忆</b>（明确考到了 Memory-based CF 与 Model-based CF！）。</li>
+    <li><b>考情定位（重要度 ★★★）</b>：虽然老版飞书 4 份讲义跳过了本章，但 <b>2024 期末真题和考点表均明确覆盖了本章</b>！核心掌握<b>推荐系统作用、协同过滤两大流派（Memory-based vs Model-based）、矩阵分解（MF）思想、ALS vs SGD 优化对比、MAE 与 RMSE 评价指标</b>。</li>
+  </ul>
+</callout>
+
+<callout background-color="light-green" emoji="💡">
+  <p><b>小白通俗导读（Intuitive Overview）</b></p>
+  <p>打开网易云、B 站或淘宝，它怎么知道你喜欢哪部电影或哪件商品？核心思想叫<b>协同过滤（Collaborative Filtering，物以类聚、人以群分）</b>：<b>基于记忆（Memory-based）</b>的做法很直接——找跟你口味最像的“同好”（User-based）或者找跟你喜欢的电影最像的“同类片”（Item-based）来猜你的评分；<b>基于模型（Model-based，以矩阵分解 MF 为代表）</b>更聪明——它把庞大的残缺评分表拆成“用户兴趣向量 × 物品属性向量”，自动学出电影背后的隐含基因（比如科幻度、搞笑度），一乘就能补全所有空白评分！</p>
+</callout>
+
+<hr/>
+
+<h1>一、推荐系统概述与协同过滤两大流派（2024 真题考点！）</h1>
+
+<h2>1.1 推荐系统的三大商业价值</h2>
+<ul>
+  <li><b>提升转化率（Improve conversion rate）</b>：帮助用户快速发现想买的商品。</li>
+  <li><b>交叉销售（Cross-selling）</b>：推荐关联附加商品。</li>
+  <li><b>提升客户忠诚度（Improve customer loyalty）</b>：建立长期增值粘性（案例：Netflix 2/3 观看量、Amazon 35% 销售额、Google News 38% 额外点击来自推荐）。</li>
+</ul>
+
+<h2>1.2 协同过滤（Collaborative Filtering, CF）两大核心类别（必背！）</h2>
+<table>
+  <thead>
+    <tr>
+      <th>CF 类别</th>
+      <th>英文名称</th>
+      <th>核心机制</th>
+      <th>子类 / 代表算法</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>基于记忆的协同过滤</b></td>
+      <td><b>Memory-based CF</b></td>
+      <td>直接利用整个“用户-物品”历史评分数据库，通过启发式相似度计算来预测未知评分</td>
+      <td>① <b>User-based CF</b>（找相似用户预测评分）；② <b>Item-based CF</b>（找相似物品预测评分）</td>
+    </tr>
+    <tr>
+      <td><b>基于模型的协同过滤</b></td>
+      <td><b>Model-based CF</b></td>
+      <td>从底层评分数据中训练参数化机器学习模型（而非启发式规则），再用模型预测缺失评分</td>
+      <td><b>矩阵分解（Matrix Factorization，最广泛使用）</b>、聚类/分类模型、关联规则、深度学习方法</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr/>
+
+<h1>二、矩阵分解（Matrix Factorization, MF）原理与优化</h1>
+
+<h2>2.1 矩阵分解核心建模</h2>
+<p>给定极其稀疏的用户-物品评分矩阵 <latex>R ∈ ℝ^(U × I)</latex>（<latex>U</latex> 个用户，<latex>I</latex> 个物品，仅观测到子集 <latex>Ω</latex> 中的评分 <latex>r_{ui}</latex>）。假设 <latex>R</latex> 可近似分解为两个低秩隐特征矩阵的乘积（秩/隐维度 <latex>K ≪ min(U, I)</latex>）：</p>
+<latex>R ≈ Pᵀ Q     （其中用户矩阵 P ∈ ℝ^(K×U)，物品矩阵 Q ∈ ℝ^(K×I)）
+用户 u 对物品 i 的预测评分：  r̂_{ui} = p_uᵀ q_i</latex>
+
+<p>带 L2 正则化的平方误差目标函数（防止稀疏矩阵过拟合）：</p>
+<latex>min_{P, Q}  ∑_{(u,i) ∈ Ω} (r_{ui} − p_uᵀ q_i)² + λ ( ‖P‖_F² + ‖Q‖_F² )</latex>
+
+<img path="@./机器学习/飞书导入文档/figs_ch09/ch09_s011_1.png" caption="图 9-1：稀疏评分矩阵的低秩矩阵分解示意（源自 SMIL Ch 09 Slide 11）"/>
+
+<h2>2.2 两大求解算法：ALS vs. SGD（核心对比！）</h2>
+
+<h3>一、交替最小二乘法（ALS, Alternating Least Squares）</h3>
+<p>由于 <latex>p_uᵀ q_i</latex> 中 <latex>P</latex> 与 <latex>Q</latex> 耦合导致目标函数非凸，ALS 采用<b>固定一方、优化另一方</b>的交替策略：</p>
+<ol>
+  <li><b>固定 <latex>Q</latex>，优化 <latex>P</latex></b>：此时问题变为标准的岭回归（RLS）凸二次问题，直接求闭式解更新每个用户向量 <latex>p_u = (Q Qᵀ + λI)⁻¹ Q r_uᵀ</latex>；</li>
+  <li><b>固定 <latex>P</latex>，优化 <latex>Q</latex></b>：同样求闭式解更新每个物品向量 <latex>q_i = (P Pᵀ + λI)⁻¹ P r_i</latex>；</li>
+  <li>重复上述交替更新直至收敛。</li>
+</ol>
+
+<h3>二、随机梯度下降法（SGD for MF）</h3>
+<p>每次从观测集合 <latex>Ω</latex> 中随机抽取一条已知评分 <latex>(u, i)</latex>，计算预测残差 <latex>e_{ui} = r_{ui} − p_uᵀ q_i</latex>，直接沿负梯度更新对应的行/列向量：</p>
+<latex>p_u ← p_u + η · (e_{ui} q_i − λ₁ p_u)
+q_i ← q_i + η · (e_{ui} p_u − λ₂ q_i)</latex>
+
+<h3>三、ALS vs. SGD 全方位对比表（课件 Slide 18 &amp; 24 重点！）</h3>
+<table>
+  <thead>
+    <tr>
+      <th>对比维度</th>
+      <th>ALS（交替最小二乘）</th>
+      <th>SGD（随机梯度下降）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><b>每轮时间复杂度</b></td><td>含矩阵求逆与矩阵乘法，在大规模数据集上<b>扩展性较差</b></td><td>仅遍历观测样本 <latex>O(|Ω| · K)</latex>，<b>计算复杂度更低、极易扩展到大规模数据</b></td></tr>
+    <tr><td><b>存储复杂度</b></td><td>较高（需保存完整交互结构用于矩阵运算）</td><td><b>存储复杂度更低</b></td></tr>
+    <tr><td><b>收敛速度</b></td><td><b>收敛轮数更少、收敛更快</b></td><td>需要较多迭代步数</td></tr>
+    <tr><td><b>并行化能力</b></td><td><b>更容易并行化</b>（固定 Q 时所有用户 p_u 彼此独立可并行求解）</td><td>串行更新耦合强，并行化较难</td></tr>
+  </tbody>
+</table>
+
+<img path="@./机器学习/飞书导入文档/figs_ch09/ch09_s024_1.png" caption="图 9-2：矩阵分解中 SGD 与 ALS 官方对比总结（源自 SMIL Ch 09 Slide 24）"/>
+
+<hr/>
+
+<h1>三、推荐系统精度评估指标（MAE vs. RMSE）</h1>
+<p>设测试观测评分集合为 <latex>Ω</latex>，样本数为 <latex>|Ω|</latex>，真实评分为 <latex>r_{ui}</latex>，预测评分为 <latex>r̂_{ui}</latex>：</p>
+<latex>MAE  （平均绝对误差） = (1 / |Ω|) ∑_{(u,i)∈Ω} | r_{ui} − r̂_{ui} |
+RMSE （均方根误差）   = √[ (1 / |Ω|) ∑_{(u,i)∈Ω} ( r_{ui} − r̂_{ui} )² ]</latex>
+<ul>
+  <li><b>核心区别</b>：两者越小越好；由于平方项的放大效应，<b>RMSE 对大误差（较大偏差）的惩罚比 MAE 更重</b>！</li>
+</ul>

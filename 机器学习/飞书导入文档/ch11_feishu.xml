@@ -1,0 +1,197 @@
+<title>机器学习 Ch 11 — 神经网络与卷积神经网络 CNN（飞书导入版）</title>
+
+<callout background-color="light-blue" emoji="📌">
+  <p><b>本篇覆盖范围与考情定位</b></p>
+  <ul>
+    <li><b>资料来源</b>：SMIL 课程课件 <code>11 neural networks and deep learning-V5.1.pptx</code>（107 页）+ 飞书讲义（四）第十一章 + <b>今年实验五（MNIST 手写 MLP vs CNN）&amp; 实验六（MTCNN）</b> + <b>2025 期末计算题一 &amp; 计算题三（15 分原题！）</b>。</li>
+    <li><b>考情定位（重要度 ★★★★★，绝对霸主章节！）</b>：几乎占据计算大题的半壁江山！必考：① <b>Representation Learning（表征学习）特点</b>（2025 选择题）；② <b>CNN 卷积数值与 Padding/Stride/Pooling/FC 输出维度手算</b>（年年必考）；③ <b>MLP/CNN 前向传播与反向传播（ReLU + Softmax + 交叉熵链式求导，2025 15 分大题！）</b>；④ <b>ReLU 及其梯度、Pooling、BN、ResNet 与经典 CNN 概念</b>。</li>
+  </ul>
+</callout>
+
+<callout background-color="light-green" emoji="💡">
+  <p><b>小白通俗导读（Intuitive Overview）</b></p>
+  <p>传统机器学习需要人类专家先费劲设计特征（比如边缘、Haar 特征），再喂给简单分类器；而<b>深度学习（Deep Learning）</b>把多层神经元叠在一起，让机器直接吃原始像素，自己从底层的点线边→中层的眼睛鼻子→高层的整张人脸逐级自动学会<b>表征（Representation Learning）</b>！如果直接用全连接 MLP 处理高清大图，参数会爆炸到几千万个还丢失空间位置；<b>CNN（卷积神经网络）</b>靠两大绝招——<b>局部连接（每次只看一小块）+ 权值共享（同一个小手电筒扫全图）</b>，参数量骤降几十倍，还自带平移不变性，成了图像识别的绝对王者！</p>
+</callout>
+
+<hr/>
+
+<h1>一、表征学习与神经网络核心理论</h1>
+
+<h2>1.1 传统方法 vs. 深度学习（2025 选择题原题考点！）</h2>
+<ul>
+  <li><b>传统方法</b>：人工手工特征工程（Hand-crafted Features）与线性分类器分离，泛化能力受限于人类专家经验。</li>
+  <li><b>表征学习（Representation Learning / Deep Learning）的核心特点</b>：<b>无需人工设计特征</b>，直接从原始输入数据中通过多层非线性变换<b>自动学习由浅入深、分层次的抽象特征表示</b>，并将特征提取与任务分类<b>端到端（End-to-End）联合优化</b>。</li>
+</ul>
+
+<img path="@./机器学习/飞书导入文档/figs_ch11/ch11_s006_1.jpg" caption="图 11-1：传统手工特征识别 vs. 深度学习端到端表征学习（源自 SMIL Ch 11 Slide 6）"/>
+
+<h2>1.2 神经网络两大基础定理与激活函数</h2>
+<ul>
+  <li><b>万能近似定理（Universal Approximation Theorem, Kurt Hornik 1991）</b>：只要包含<b>单个足够宽的隐藏层</b>（有限个神经元）且配非线性激活函数，前馈神经网络即可在紧集上以任意精度近似任意连续函数。</li>
+  <li><b>为什么还要做“深”网络（Shiyu Liang 2017）？</b>：浅层网络虽然理论上能拟合，但拟合复杂函数所需的神经元数量会呈<b>指数级爆炸</b>；深层网络通过分层复合，能以少得多的参数高效表达复杂函数。</li>
+  <li><b>为什么必须有非线性激活函数？</b>：若没有非线性激活函数，无论堆叠多少个线性层，矩阵连乘 <latex>W_L … W₂ W₁ x</latex> 依然等价于<b>单个线性变换</b>，彻底丧失非线性拟合能力！</li>
+</ul>
+
+<h2>1.3 常用激活函数与 ReLU 梯度（考纲点名必考！）</h2>
+<table>
+  <thead>
+    <tr>
+      <th>激活函数</th>
+      <th>数学表达式</th>
+      <th>导数 / 梯度（必背！）</th>
+      <th>特点与优缺点</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>Sigmoid</b></td>
+      <td><latex>σ(x) = 1 / (1 + e⁻ˣ)</latex></td>
+      <td><latex>σ'(x) = σ(x)(1 − σ(x))</latex></td>
+      <td>输出在 (0,1) 可解释为概率；但最大导数仅 0.25，深层连乘极易<b>梯度消失</b>。</td>
+    </tr>
+    <tr>
+      <td><b>ReLU（必考！）</b></td>
+      <td><latex>ReLU(x) = max(0, x)</latex></td>
+      <td><b><latex>ReLU'(x) = { 1, x &gt; 0； 0, x ≤ 0 }</latex></b>（0 点次梯度取 0）</td>
+      <td>计算极快、正区间梯度恒为 1 <b>有效缓解梯度消失</b>、带来稀疏激活；缺点是负区间可能出现“神经元死亡（Dead ReLU）”。</td>
+    </tr>
+    <tr>
+      <td><b>Leaky ReLU</b></td>
+      <td><latex>max(αx, x)</latex>（如 α=0.01）</td>
+      <td><latex>1 (x&gt;0), α (x≤0)</latex></td>
+      <td>给负半轴留微小斜率，解决 Dead ReLU 问题。</td>
+    </tr>
+    <tr>
+      <td><b>Softplus</b></td>
+      <td><latex>ln(1 + eˣ)</latex></td>
+      <td><latex>σ(x) = 1 / (1 + e⁻ˣ)</latex></td>
+      <td>ReLU 的处处光滑近似版本。</td>
+    </tr>
+  </tbody>
+</table>
+
+<img path="@./机器学习/飞书导入文档/figs_ch11/ch11_s073_1.png" caption="图 11-2：ReLU 与 Softplus 激活函数对比曲线（源自 SMIL Ch 11 Slide 73）"/>
+
+<hr/>
+
+<h1>二、前向传播与反向传播（2025 计算大题 15 分原题全解！）</h1>
+
+<h2>2.1 核心思想</h2>
+<ul>
+  <li><b>前向传播（Forward Propagation）</b>：逐层计算复合函数（上一层输出作为下一层输入），最终得到预测值 <latex>ŷ</latex> 与损失值 <latex>L</latex>。</li>
+  <li><b>反向传播（Backpropagation）</b>：利用<b>多元微积分链式法则（Chain Rule）+ 动态规划复用中间梯度</b>，从输出损失 <latex>L</latex> 出发，自后向前逐层高效算出每个权重矩阵 <latex>W</latex> 与偏置 <latex>b</latex> 的偏导数，再交给 GD/SGD/Adam 更新参数。</li>
+</ul>
+
+<img path="@./机器学习/飞书导入文档/figs_ch11/ch11_s038_1.png" caption="图 11-3：神经网络前向与反向传播算法框架（源自 SMIL Ch 11 Slide 38）"/>
+
+<h2>2.2 ★ 2025 期末真题计算题三完整解答（15 分原题，必会！）</h2>
+<callout background-color="light-orange" emoji="📝">
+  <p><b>【2025 真题第三题（15 分）】</b>给定数据集 <latex>D = {(x, p)}</latex>，输入向量 <latex>x ∈ ℝ^d</latex>（如 <latex>x = [x₁, x₂]ᵀ</latex>，对应权重 <latex>W ∈ ℝ^(3×d)</latex>，偏置 <latex>B = [b₁, b₂, b₃]ᵀ</latex>；注：回忆版笔误写 <latex>W ∈ ℝ^(3×3)</latex>，实际必与 <latex>x</latex> 维度相容，设 <latex>W ∈ ℝ^(K×d)</latex> 通用推导对任意维度均成立！）。网络结构：</p>
+  <p><latex>u = W x + B</latex>（线性全连接） → <latex>z = ReLU(u)</latex> → <latex>y = Softmax(z)</latex>，交叉熵损失 <latex>L(W, B) = −∑_{i=1}^K p_i log(y_i)</latex>。</p>
+  <p><b>（1）第一问：前向传播写出 <latex>y</latex> 关于 <latex>x</latex> 的函数关系</b>：</p>
+  <ul>
+    <li>记第 <latex>i</latex> 个线性输出 <latex>u_i = ∑_j W_{ij} x_j + b_i</latex>，经 ReLU 得 <latex>z_i = max(0, u_i)</latex>；</li>
+    <li>经 Softmax 得最终输出向量第 <latex>i</latex> 分量：<b><latex>y_i = exp(max(0, w_iᵀ x + b_i)) / ∑_{k=1}^K exp(max(0, w_kᵀ x + b_k))</latex></b>，即矩阵形式 <latex>y = Softmax(ReLU(W x + B))</latex>。</li>
+  </ul>
+  <p><b>（2）第二问：代入具体数值求中间值 <latex>z</latex> 与输出 <latex>y</latex></b>：按步骤先算 <latex>u = Wx + B</latex> → 负数归零得 <latex>z = max(0, u)</latex> → 每项取指数再归一化得 <latex>y</latex>（验算 <latex>∑ y_i = 1</latex>）。</p>
+  <p><b>（3）第三问：反向传播求梯度 <latex>∂L/∂W</latex> 与 <latex>∂L/∂B</latex>（逐层链式法则满分写法！）</b>：</p>
+  <ol>
+    <li><b>Step 1 Softmax + 交叉熵合并求导（最关键！）</b>：<br/>
+      <latex>∂L / ∂z_i = y_i − p_i</latex>  ⟹  向量形式：<b><latex>δ_z = ∂L / ∂z = y − p</latex></b></li>
+    <li><b>Step 2 穿过 ReLU 层求导</b>：<br/>
+      因 <latex>z_i = ReLU(u_i)</latex>，其导数指示函数 <latex>I(u_i &gt; 0) = { 1 (若 u_i &gt; 0)； 0 (若 u_i ≤ 0) }</latex>，故：<br/>
+      <latex>δ_i = ∂L / ∂u_i = (∂L / ∂z_i) · (∂z_i / ∂u_i) = (y_i − p_i) · I(u_i &gt; 0)</latex><br/>
+      向量形式（<latex>⊙</latex> 表示逐元素乘）：<b><latex>δ = ∂L / ∂u = (y − p) ⊙ I(Wx + B &gt; 0)</latex></b></li>
+    <li><b>Step 3 穿过全连接层 <latex>u = Wx + B</latex> 求参数梯度</b>：<br/>
+      逐元素写法：<latex>∂L / ∂W_{ij} = (∂L / ∂u_i) · (∂u_i / ∂W_{ij}) = δ_i · x_j = (y_i − p_i) · I(u_i &gt; 0) · x_j</latex>；<latex>∂L / ∂b_i = δ_i = (y_i − p_i) · I(u_i &gt; 0)</latex>。<br/>
+      矩阵简洁形式（维度必吻合：<latex>W ∈ ℝ^(K×d)</latex> 与 <latex>δ xᵀ ∈ ℝ^(K×1)·ℝ^(1×d) = ℝ^(K×d)</latex>）：<br/>
+      <b><latex>∂L / ∂W = δ · xᵀ = [ (y − p) ⊙ I(Wx + B &gt; 0) ] · xᵀ</latex></b><br/>
+      <b><latex>∂L / ∂B = δ = (y − p) ⊙ I(Wx + B &gt; 0)</latex></b></li>
+  </ol>
+</callout>
+
+<hr/>
+
+<h1>三、卷积神经网络（CNN — 必考手算与核心架构！）</h1>
+
+<h2>3.1 为什么用 CNN 代替全连接 MLP？（三大核心优势）</h2>
+<ol>
+  <li><b>参数量暴降（避免过拟合与显存爆炸）</b>：靠两大核心机制——<b>局部连接（Local Connectivity，每个神经元只连一小块感受野）</b>与<b>权值共享（Weight Sharing，同一个卷积核扫遍整张图）</b>。</li>
+  <li><b>保留空间局部拓扑结构</b>：MLP 展平图像破坏相邻像素空间关系，CNN 直接在二维空间提取局部纹理与形状。</li>
+  <li><b>平移不变性（Translation Invariance）与抗噪性</b>：结合权值共享与池化层，无论猫出现在图片左上角还是右下角都能被同一卷积核识别。</li>
+</ol>
+
+<img path="@./机器学习/飞书导入文档/figs_ch11/ch11_s044_1.png" caption="图 11-4：从全连接（MLP）到局部连接（CNN）的参数压缩（源自 SMIL Ch 11 Slide 44）"/>
+
+<img path="@./机器学习/飞书导入文档/figs_ch11/ch11_s049_1.png" caption="图 11-5：权值共享——同一卷积核扫描整张图像（源自 SMIL Ch 11 Slide 49）"/>
+
+<h2>3.2 ★ CNN 卷积层手算公式（Padding / Stride / 参数量 — 年年必考！）</h2>
+<p>设输入特征图尺寸为 <latex>H_in × W_in × C_in</latex>，使用 <latex>C_out</latex> 个大小为 <latex>K_h × K_w</latex>（正方形常记为 <latex>K × K</latex>）的卷积核，填充 <b>Padding = P</b>（四周各补 P 圈 0），步长 <b>Stride = S</b>：</p>
+
+<latex>输出特征图尺寸公式（背死！）：
+  H_out = ⌊ (H_in − K_h + 2P) / S ⌋ + 1
+  W_out = ⌊ (W_in − K_w + 2P) / S ⌋ + 1
+  输出通道数 = 卷积核个数 C_out
+
+卷积层参数量公式（含偏置 vs 不含偏置）：
+  单核参数量 = K_h × K_w × C_in （+ 1 个 bias）
+  总参数量   = C_out × (K_h × K_w × C_in + 1)   （若无 bias 则去掉 +1）</latex>
+
+<callout background-color="light-yellow" emoji="⚠️">
+  <p><b>卷积手算高频避坑（3 条铁律！）</b></p>
+  <ul>
+    <li><b>单点数值计算是“逐元素相乘再求和”（Element-wise multiply then sum）</b>，不是矩阵乘法！且多通道输入时，<b>所有输入通道分别对应卷积后再全部相加（加偏置）</b>得到 1 个输出通道的值。</li>
+    <li><b>Padding 作用</b>：① 保护边缘像素信息不被严重忽略；② 控制输出特征图尺寸（如 <latex>K=3, S=1, P=1</latex> 时输出尺寸与输入完全相同，称 Same Padding）。</li>
+    <li><b>Stride 作用</b>：增大步长 <latex>S</latex> 会<b>缩小输出特征图尺寸、降低计算量、增大单位步长的感受野覆盖</b>，但过大易丢失细粒度空间信息。</li>
+  </ul>
+</callout>
+
+<img path="@./机器学习/飞书导入文档/figs_ch11/ch11_s047_1.png" caption="图 11-6：卷积层滑动窗口逐元素乘加操作示意（源自 SMIL Ch 11 Slide 47）"/>
+
+<h2>3.3 池化层（Pooling）、BatchNorm、ResNet 与经典 CNN 演进</h2>
+<ul>
+  <li><b>池化层（Pooling Layer）</b>：对局部窗口做下采样（<b>不引入可学习参数！</b>），尺寸计算同卷积公式 <latex>O = ⌊(W − K) / S⌋ + 1</latex>（通道数不变）。
+    <ul>
+      <li><b>Max-Pooling（最大池化）</b>：取窗口最大值——最常用，保留最显著局部特征、增强平移不变性与抗微小形变能力；</li>
+      <li><b>Average-Pooling（平均池化）</b>：取窗口均值——保留背景平滑信息（如 ResNet 末尾全局平均池化 GAP）。</li>
+    </ul>
+  </li>
+  <li><b>批归一化（Batch Normalization, BN）</b>：<i>（注：考纲提及概念了解/面试常考）</i>对小批量数据在每个特征通道上归一化为均值 0、方差 1，再乘可学习缩放 <latex>γ</latex> 加平移 <latex>β</latex>；缓解<b>内部协变量偏移（Internal Covariate Shift）</b>、加速收敛、允许更大学习率并具轻微正则化效果。</li>
+  <li><b>残差网络（ResNet &amp; Shortcut Connection）</b>：学习残差映射 <latex>F(x) = H(x) − x</latex>，通过恒等跳跃连接输出 <latex>y = F(x) + x</latex>，让梯度无损直通浅层，彻底解决超深网络的<b>退化问题（Degradation）与梯度消失</b>！</li>
+  <li><b>经典 CNN 演进速记</b>：<b>LeNet-5</b>（手写数字开山之作）→ <b>AlexNet</b>（2012 ImageNet 冠军，首用 ReLU/Dropout/GPU）→ <b>VGGNet</b>（全部堆叠小卷积核 3×3 替代大核，深度 16/19 层）→ <b>GoogLeNet</b>（Inception 多尺度并行分支 + 1×1 卷积降维）→ <b>ResNet</b>（残差连接突破百层）。</li>
+</ul>
+
+<img path="@./机器学习/飞书导入文档/figs_ch11/ch11_s077_1.png" caption="图 11-7：最大池化（Max Pooling）与平均池化（Average Pooling）计算示例（源自 SMIL Ch 11 Slide 77）"/>
+
+<img path="@./机器学习/飞书导入文档/figs_ch11/ch11_s079_1.png" caption="图 11-8：ResNet 残差块与跳跃连接结构（源自 SMIL Ch 11 Slide 79）"/>
+
+<h2>3.4 ★ 2025 计算题一类型演练（Conv + Pool + FC 逐层尺寸与数值）</h2>
+<p><b>【典型套题】</b>输入灰度图 <latex>6 × 6 × 1</latex>，经过：① 卷积层（4 个 <latex>3×3</latex> 核，<code>P=1, S=1</code>）；② <code>2×2 MaxPool</code>（<code>S=2</code>）；③ 展平后接全连接层输出 10 类 + Softmax。求各层输出尺寸与总参数量（含偏置）。</p>
+<ul>
+  <li><b>① Conv 层输出</b>：<latex>H = ⌊(6 − 3 + 2×1)/1⌋ + 1 = 6</latex> → 输出 <b><latex>6 × 6 × 4</latex></b>；参数量 = <latex>4 × (3×3×1 + 1) = 40</latex>。</li>
+  <li><b>② MaxPool 层输出</b>：<latex>H = ⌊(6 − 2)/2⌋ + 1 = 3</latex> → 输出 <b><latex>3 × 3 × 4</latex></b>；参数量 = <b>0</b>。</li>
+  <li><b>③ Flatten + FC 层</b>：展平维度 = <latex>3 × 3 × 4 = 36</latex>；输出 <b>10 维</b>；参数量 = <latex>10 × (36 + 1) = 370</latex>。</li>
+  <li><b>总参数量</b> = <latex>40 + 0 + 370 = 410</latex>。（随后接 Softmax 与交叉熵求导直接套用 Ch 04 / 本章 2.2 节公式！）</li>
+</ul>
+
+<hr/>
+
+<h1>四、今年实验五 &amp; 实验六深度联动（2025 开放题黄金素材！）</h1>
+
+<callout background-color="light-purple" emoji="🧪">
+  <p><b>实验五《MNIST 手写数字识别：手写 NumPy MLP vs PyTorch CNN》</b></p>
+  <ul>
+    <li><b>同数据对照</b>：官方 MNIST 60,000 训练 / 10,000 测试（28×28 灰度图）。</li>
+    <li><b>惊人对比数据</b>：手写 NumPy MLP（784→128→10，手推交叉熵与反向传播梯度）测试准确率 <b>90.78%</b>，参数量高达 <b>101,770</b>；PyTorch CNN（卷积+池化+全连接+Adam）测试准确率飙升至 <b>99.17%</b>，参数量却仅有 <b>28,938</b>（参数少 3.5 倍、错误率降低超 10 倍）——完美印证了局部连接与权值共享的威力！</li>
+    <li><b>工程难点</b>：手写反向传播矩阵维度对齐与 Softmax 指数溢出 → 减去每行最大值实现数值稳定 Softmax，并记录训练曲线逐层核对参数量。</li>
+  </ul>
+</callout>
+
+<callout background-color="light-purple" emoji="🧪">
+  <p><b>实验六《MTCNN 人脸检测与五点关键点定位》</b></p>
+  <ul>
+    <li><b>三级级联 CNN 架构（由粗到细）</b>：<b>PNet</b>（12×12 全卷积网络在图像金字塔上高速生成候选框）→ <b>RNet</b>（24×24 过滤大量假阳性并回归边框）→ <b>ONet</b>（48×48 精细输出最终人脸框 + 双眼/鼻尖/双嘴角五点关键点）。</li>
+    <li><b>多任务损失与实测结果</b>：人脸分类用二元交叉熵（BCE），边框与五点定位用 L2 回归损失；WIDER FACE 61 张留出测试集端到端 <b>AP50 = 24.80%</b>，ONet 五点眼距归一化误差 <b>NME = 17.92%</b>。</li>
+    <li><b>工程难点</b>：同一原图裁剪样本分到不同集合会泄露 → 按原图级划分训练/验证集，并冻结前级网络逐级挖掘难样本与构造多任务掩码损失。</li>
+  </ul>
+</callout>
